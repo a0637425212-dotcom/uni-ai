@@ -11,7 +11,8 @@ export const REPO_URL = (process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com
 export const VERSION = "0.1.0";
 export const LINKS = {
   repo: REPO_URL,
-  download: `${REPO_URL}/releases/latest`,
+  // A pre-release is never "latest" on GitHub, so link the version itself.
+  download: `${REPO_URL}/releases/tag/v${VERSION}`,
   install: `${REPO_URL}/blob/main/docs/install.md`,
   troubleshooting: `${REPO_URL}/blob/main/docs/troubleshooting.md`,
 };
