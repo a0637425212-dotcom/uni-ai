@@ -1,0 +1,21 @@
+{
+  "about": "Routing holdout, written 2026-11-25 after the keyword fixes for the benchmark gaps and before running it. New wording, not copied from cases_multilingual.json. expect: domain skills that must be routed; forbid: skills that must not be. Measured once before any further change; see evaluations/results/routing-holdout-2026-11-25.md.",
+  "cases": [
+    {"id": "en-csv", "lang": "en", "prompt": "Write a Python script that merges three CSV exports from Shopify and removes rows with the same order number.", "expect": ["development.scripting-automation"], "forbid": ["marketing.copywriting"]},
+    {"id": "fr-excel", "lang": "fr", "prompt": "Je veux automatiser le nettoyage d'un fichier Excel de 20 000 lignes avec des doublons.", "expect": ["development.scripting-automation"], "forbid": []},
+    {"id": "ar-script", "lang": "ar", "prompt": "اكتب سكريبت بايثون يحول ملف csv إلى json.", "expect": ["development.scripting-automation"], "forbid": []},
+    {"id": "ary-latin-script", "lang": "ary", "prompt": "bghit script dyal python ybeddel smiyat dyal tsawer b tarikh.", "expect": ["development.scripting-automation"], "forbid": []},
+    {"id": "en-market", "lang": "en", "prompt": "Give me an overview of the market for plant-based milk in France, with growth figures and the main competitors.", "expect": ["business.market-research"], "forbid": []},
+    {"id": "fr-market", "lang": "fr", "prompt": "Analyse le marché des vélos électriques au Maroc et ses principaux concurrents.", "expect": ["business.market-research"], "forbid": []},
+    {"id": "ar-market", "lang": "ar", "prompt": "أريد دراسة سوق لمقهى جديد في طنجة.", "expect": ["business.market-research"], "forbid": []},
+    {"id": "en-audience", "lang": "en", "prompt": "Who should I target with my new running shoes for women aged 30 to 45?", "expect": ["marketing.audience-research"], "forbid": []},
+    {"id": "ary-audience", "lang": "ary", "prompt": "chkoun homa nass li khasni nstahdef b l'application dyali dyal l9raya?", "expect": ["marketing.audience-research"], "forbid": []},
+    {"id": "en-poster", "lang": "en", "prompt": "Describe a cinematic poster for a jazz night in Essaouira, warm color palette, 2:3.", "expect": ["creative.image-generation"], "forbid": []},
+    {"id": "fr-image", "lang": "fr", "prompt": "Crée une illustration minimaliste d'un chameau dans le désert pour un logo de café.", "expect": ["creative.image-generation"], "forbid": []},
+    {"id": "ar-blank", "lang": "ar", "prompt": "موقعي في Next.js يظهر صفحة بيضاء بعد النشر، ساعدني في إيجاد السبب.", "expect": ["development.debugging"], "forbid": []},
+    {"id": "en-500", "lang": "en", "prompt": "My Flask API returns error 500 when I upload a file larger than 2 MB.", "expect": ["development.debugging"], "forbid": []},
+    {"id": "ary-brand", "lang": "ary", "prompt": "عاوني نلقى سمية لماركة ديال الحلويات المغربية.", "expect": ["marketing.brand-strategy"], "forbid": []},
+    {"id": "neg-budget", "lang": "en", "prompt": "Write an Instagram caption for our gym. We have 500 members and a 300 MAD monthly plan.", "expect": ["marketing.copywriting"], "forbid": ["development.debugging", "development.scripting-automation"]},
+    {"id": "neg-shopping", "lang": "ar", "prompt": "اكتب رسالة شكر قصيرة لصديقتي التي ساعدتني في التسوق.", "expect": [], "forbid": ["business.market-research"]}
+  ]
+}

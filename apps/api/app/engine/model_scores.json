@@ -1,0 +1,157 @@
+{
+  "about": "Measured by evaluations/benchmark_providers.py. Composite 0-100; latency is per compile call.",
+  "measured_at": "2026-11-25T13-24-08Z",
+  "source": "evaluations/results/benchmark-2026-11-25T13-24-08Z.json",
+  "models": {
+    "nvidia/nemotron-3.5-bolt-e4b": {
+      "composite": 91.2,
+      "by_lang": {
+        "en": {
+          "composite": 94.8,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "fr": {
+          "composite": 96.0,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "ar": {
+          "composite": 89.7,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "ary": {
+          "composite": 84.3,
+          "output_language_ok": 1.0,
+          "facts_kept": 0.792
+        }
+      },
+      "ai_ok": 1.0,
+      "latency_p50_ms": 5013,
+      "latency_p95_ms": 7690,
+      "evaluate_p50_ms": 4809,
+      "cases": 16
+    },
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "composite": 79.6,
+      "by_lang": {
+        "en": {
+          "composite": 89.8,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "fr": {
+          "composite": 84.0,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "ar": {
+          "composite": 75.3,
+          "output_language_ok": 0.75,
+          "facts_kept": 0.875
+        },
+        "ary": {
+          "composite": 69.2,
+          "output_language_ok": 0.5,
+          "facts_kept": 0.875
+        }
+      },
+      "ai_ok": 1.0,
+      "latency_p50_ms": 3284,
+      "latency_p95_ms": 7471,
+      "evaluate_p50_ms": 4108,
+      "cases": 16
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "composite": 91.2,
+      "by_lang": {
+        "en": {
+          "composite": 92.2,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "fr": {
+          "composite": 94.1,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "ar": {
+          "composite": 89.9,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "ary": {
+          "composite": 88.6,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        }
+      },
+      "ai_ok": 1.0,
+      "latency_p50_ms": 8197,
+      "latency_p95_ms": 21238,
+      "evaluate_p50_ms": 4313,
+      "cases": 16
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "composite": 69.9,
+      "by_lang": {
+        "en": {
+          "composite": 86.0,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "fr": {
+          "composite": 77.3,
+          "output_language_ok": 0.5,
+          "facts_kept": 1.0
+        },
+        "ar": {
+          "composite": 56.4,
+          "output_language_ok": 0.0,
+          "facts_kept": 1.0
+        },
+        "ary": {
+          "composite": 60.0,
+          "output_language_ok": 0.0,
+          "facts_kept": 1.0
+        }
+      },
+      "ai_ok": 0.312,
+      "latency_p50_ms": 23661,
+      "latency_p95_ms": 25823,
+      "evaluate_p50_ms": 13824,
+      "cases": 16
+    },
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "composite": 86.1,
+      "by_lang": {
+        "en": {
+          "composite": 87.8,
+          "output_language_ok": 1.0,
+          "facts_kept": 0.917
+        },
+        "fr": {
+          "composite": 88.6,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "ar": {
+          "composite": 85.8,
+          "output_language_ok": 1.0,
+          "facts_kept": 1.0
+        },
+        "ary": {
+          "composite": 82.2,
+          "output_language_ok": 0.75,
+          "facts_kept": 1.0
+        }
+      },
+      "ai_ok": 1.0,
+      "latency_p50_ms": 5883,
+      "latency_p95_ms": 7499,
+      "evaluate_p50_ms": 5863,
+      "cases": 16
+    }
+  }
+}

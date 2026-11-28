@@ -1,0 +1,3851 @@
+{
+  "quick": [
+    {
+      "case": "p-en-debug",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "debugging",
+      "expected_skill": "development.debugging",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 9977,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI model didn't answer in time. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.debugging"
+      ],
+      "domain_skills": [
+        "development.debugging"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the exact error message?",
+        "What is the expected vs actual behavior?",
+        "What is the environment and versions?"
+      ],
+      "len_ratio": 4.47,
+      "optimized": "<objective>\nMy function average_price raises ZeroDivisionError when the cart is empty. Here it is:\n\ndef average_price(items):\n    return sum(i.price for i in items) / len(items)\n\nFix it for Python 3.12 without changing the function signature.\n</objective>\n\n<instructions>\n- Give the minimal fix first, with alternatives noted separately.\n</instructions>\n\n<constraints>\n- without changing the function signature\n- Don't propose rewriting unrelated code.\n- Don't claim a fix works without a verification step.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nGive the cause of the problem and the fix: the corrected code or the exact change. Deliver: code. Put the complete code in an artifact.\n</output>\n\n<unknowns>\nI haven't specified: exact error message; expected vs actual behavior; environment and versions; what was already tried. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-fr-debug",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "debugging",
+      "expected_skill": "development.debugging",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6967,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI model didn't answer in time. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": false,
+      "questions": [
+        "What is the framework and version?",
+        "What is the styling approach?",
+        "What is the data source?"
+      ],
+      "len_ratio": 4.95,
+      "optimized": "## Objectif\nMon composant Next.js 15 appelle l'API en boucle. Voici le code :\n\nuseEffect(() => { fetch('/api/stats').then(r => r.json()).then(setStats) })\n\nTrouve la cause et corrige-le sans ajouter de bibliothèque.\n\n## Consignes\n- Give typed code (TypeScript when the project uses it) and a short usage example.\n- Give the UI states explicitly: loading, empty, error, disabled.\n\n## Contraintes\n- sans ajouter de bibliothèque\n- No new libraries unless the user allows them.\n- No placeholder logic presented as complete.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nGive the cause of the problem and the fix: the corrected code or the exact change. Deliver: code. Put the complete code in canvas.\n\n## Si des informations manquent\nI haven't specified: framework and version; styling approach; data source; target browsers or devices. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-debug",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "debugging",
+      "expected_skill": "development.debugging",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 10,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.debugging"
+      ],
+      "domain_skills": [
+        "development.debugging"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the relevant code?",
+        "What is the expected vs actual behavior?",
+        "What is the environment and versions?"
+      ],
+      "len_ratio": 5.25,
+      "optimized": "## الهدف\nيظهر لي الخطأ IndexError: list index out of range في هذا الكود:\n\nfor i in range(len(names) + 1):\n    print(names[i])\n\nاشرح سبب الخطأ وأصلحه.\n\n## التعليمات\n- Give the minimal fix first, with alternatives noted separately.\n\n## القيود\n- Don't propose rewriting unrelated code.\n- Don't claim a fix works without a verification step.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nExplain it directly and clearly.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: relevant code; expected vs actual behavior; environment and versions; what was already tried. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-debug",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "debugging",
+      "expected_skill": "development.debugging",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 2.49,
+      "optimized": "## Objective\nLaravel dyali kay3tini SQLSTATE[HY000] [2002] Connection refused mlli kandir php artisan migrate f Docker. 3tini l sabab o kifach nsle7ha.\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use."
+    },
+    {
+      "case": "p-en-front",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "execution",
+      "expected_skill": "development.frontend-development",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6967,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI model didn't answer in time. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the framework and version?",
+        "What is the styling approach?",
+        "What is the data source?"
+      ],
+      "len_ratio": 7.99,
+      "optimized": "<objective>\nBuild a React + TypeScript date-range picker component that works with the keyboard and shows two months side by side.\n</objective>\n\n<instructions>\n- Give typed code (TypeScript when the project uses it) and a short usage example.\n- Give the UI states explicitly: loading, empty, error, disabled.\n</instructions>\n\n<constraints>\n- No new libraries unless the user allows them.\n- No placeholder logic presented as complete.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Deliver: code. Put the complete code in an artifact.\n</output>\n\n<unknowns>\nI haven't specified: framework and version; styling approach; data source; target browsers or devices. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-fr-front",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "execution",
+      "expected_skill": "development.frontend-development",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the framework and version?",
+        "What is the styling approach?",
+        "What is the data source?"
+      ],
+      "len_ratio": 8.78,
+      "optimized": "## Objectif\nDéveloppe une page de tableau de bord en Svelte avec une barre latérale repliable et un mode sombre.\n\n## Consignes\n- Give typed code (TypeScript when the project uses it) and a short usage example.\n- Give the UI states explicitly: loading, empty, error, disabled.\n\n## Contraintes\n- No new libraries unless the user allows them.\n- No placeholder logic presented as complete.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Deliver: table. Put the complete code in canvas.\n\n## Si des informations manquent\nI haven't specified: framework and version; styling approach; data source; target browsers or devices. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-front",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "execution",
+      "expected_skill": "development.frontend-development",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the framework and version?",
+        "What is the styling approach?",
+        "What is the data source?"
+      ],
+      "len_ratio": 9.96,
+      "optimized": "## الهدف\nبرمج صفحة هبوط بـ HTML و CSS لمطعم سوشي، متجاوبة مع الهاتف، مع قائمة طعام وزر للحجز.\n\n## التعليمات\n- Give typed code (TypeScript when the project uses it) and a short usage example.\n- Give the UI states explicitly: loading, empty, error, disabled.\n\n## القيود\n- No new libraries unless the user allows them.\n- No placeholder logic presented as complete.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Put the complete code in Canvas.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: framework and version; styling approach; data source; target browsers or devices. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-front",
+      "lang": "ary",
+      "platform": "claude",
+      "expected": "execution",
+      "expected_skill": "development.frontend-development",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the framework and version?",
+        "What is the styling approach?",
+        "What is the data source?"
+      ],
+      "len_ratio": 10.33,
+      "optimized": "<objective>\nsayeb liya page dyal panier b React fiha liste dyal produits, quantité o total\n</objective>\n\n<instructions>\n- Give typed code (TypeScript when the project uses it) and a short usage example.\n- Give the UI states explicitly: loading, empty, error, disabled.\n</instructions>\n\n<constraints>\n- No new libraries unless the user allows them.\n- No placeholder logic presented as complete.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use.\n</output>\n\n<unknowns>\nI haven't specified: framework and version; styling approach; data source; target browsers or devices. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-en-script",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "execution",
+      "expected_skill": "development.scripting-automation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.scripting-automation"
+      ],
+      "domain_skills": [
+        "development.scripting-automation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the input format with a sample row?",
+        "What is the desired output format?",
+        "What is the size of the data?"
+      ],
+      "len_ratio": 8.2,
+      "optimized": "## Objective\nWrite a Bash script that compresses every file in /var/log/app older than 7 days and deletes archives older than 30 days.\n\n## Instructions\n- Give a few sample rows (with personal data replaced) when none are given.\n- Give the script with a short \"how to run\" and the assumptions it makes.\n\n## Constraints\n- Never overwrite or delete the user's files without a dry run or a backup step.\n- Don't invent column names that weren't shown; ask for them or make them parameters.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Deliver: video script. Put the complete code in canvas.\n\n## If information is missing\nI haven't specified: input format with a sample row; desired output format; size of the data; language and runtime. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-script",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "execution",
+      "expected_skill": "development.scripting-automation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.scripting-automation"
+      ],
+      "domain_skills": [
+        "development.scripting-automation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the input format with a sample row?",
+        "What is the desired output format?",
+        "What is the size of the data?"
+      ],
+      "len_ratio": 9.14,
+      "optimized": "<objective>\nÉcris un script PowerShell qui trie les PDF de mon dossier factures dans des sous-dossiers par année et par mois.\n</objective>\n\n<instructions>\n- Give a few sample rows (with personal data replaced) when none are given.\n- Give the script with a short \"how to run\" and the assumptions it makes.\n</instructions>\n\n<constraints>\n- Never overwrite or delete the user's files without a dry run or a backup step.\n- Don't invent column names that weren't shown; ask for them or make them parameters.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Deliver: video script. Put the complete code in an artifact.\n</output>\n\n<unknowns>\nI haven't specified: input format with a sample row; desired output format; size of the data; language and runtime. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-ar-script",
+      "lang": "ar",
+      "platform": "deepseek",
+      "expected": "execution",
+      "expected_skill": "development.scripting-automation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.scripting-automation"
+      ],
+      "domain_skills": [
+        "development.scripting-automation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the input format with a sample row?",
+        "What is the desired output format?",
+        "What is the size of the data?"
+      ],
+      "len_ratio": 9.58,
+      "optimized": "## الهدف\nاكتب سكريبت بايثون يقرأ ملف Excel للمبيعات ويرسل تقريرا يوميا بالبريد الإلكتروني بإجمالي كل فرع.\n\n## التعليمات\n- Give a few sample rows (with personal data replaced) when none are given.\n- Give the script with a short \"how to run\" and the assumptions it makes.\n\n## القيود\n- Never overwrite or delete the user's files without a dry run or a backup step.\n- Don't invent column names that weren't shown; ask for them or make them parameters.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Deliver: report.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: input format with a sample row; desired output format; size of the data; language and runtime. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-script",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "execution",
+      "expected_skill": "development.scripting-automation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.scripting-automation",
+        "marketing.audience-research"
+      ],
+      "domain_skills": [
+        "development.scripting-automation",
+        "marketing.audience-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the input format with a sample row?",
+        "What is the desired output format?",
+        "What is the size of the data?"
+      ],
+      "len_ratio": 13.05,
+      "optimized": "## Objective\nkteb liya script python kay7ayed les doublons mn fichier csv dyal les clients 3la 7sab l email\n\n## Instructions\n- Give a few sample rows (with personal data replaced) when none are given.\n- Give the script with a short \"how to run\" and the assumptions it makes.\n- Tailor the output to the stated audience, or to propose segments as labeled hypotheses.\n- Include each segment's main objection and how the message addresses it.\n\n## Constraints\n- Never overwrite or delete the user's files without a dry run or a backup step.\n- Don't invent column names that weren't shown; ask for them or make them parameters.\n- No invented market statistics or survey data.\n- No stereotyping by gender, ethnicity, religion or age.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Deliver: email. Put the complete code in canvas.\n\n## If information is missing\nI haven't specified: input format with a sample row; desired output format; size of the data; language and runtime. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-arch",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "design",
+      "expected_skill": "development.software-architecture",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "development.software-architecture"
+      ],
+      "domain_skills": [
+        "development.software-architecture"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the functional requirements?",
+        "What is the scale (users?",
+        "What is the requests?"
+      ],
+      "len_ratio": 6.39,
+      "optimized": "<objective>\nDesign the backend architecture for a ride-sharing app handling 10,000 concurrent drivers, using Postgres. Compare event-driven and request-response options.\n</objective>\n\n<instructions>\n- Give a comparison table of options against criteria, then a recommendation with its reasoning.\n- State its assumptions about scale when they're not given.\n</instructions>\n\n<constraints>\n- Don't recommend technology for its novelty.\n- Don't omit operating cost and team-skill considerations.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nCreate the design itself now, ready to use. Give the design as SVG code in an artifact plus exact specifications (colours, typography, layout), not a list of ideas.\n</output>\n\n<unknowns>\nI haven't specified: functional requirements; scale (users; requests; data volume). Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-fr-arch",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "design",
+      "expected_skill": "development.software-architecture",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "development.software-architecture"
+      ],
+      "domain_skills": [
+        "development.software-architecture"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the functional requirements?",
+        "What is the scale (users?",
+        "What is the requests?"
+      ],
+      "len_ratio": 7.54,
+      "optimized": "## Objectif\nConçois l'architecture d'un système de notifications pour une banque et dis-moi s'il faut choisir Kafka ou RabbitMQ.\n\n## Consignes\n- Give a comparison table of options against criteria, then a recommendation with its reasoning.\n- State its assumptions about scale when they're not given.\n\n## Contraintes\n- Don't recommend technology for its novelty.\n- Don't omit operating cost and team-skill considerations.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nCreate the design itself now, ready to use. You can generate images: create the image itself, not a description of one.\n\n## Si des informations manquent\nI haven't specified: functional requirements; scale (users; requests; data volume). Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-arch",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "design",
+      "expected_skill": "development.software-architecture",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "development.software-architecture"
+      ],
+      "domain_skills": [
+        "development.software-architecture"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the functional requirements?",
+        "What is the scale (users?",
+        "What is the requests?"
+      ],
+      "len_ratio": 8.81,
+      "optimized": "## الهدف\nصمم معمارية برمجية لمنصة تعليم عن بعد، وقارن بين monolith و microservices لفريق من أربعة مطورين.\n\n## التعليمات\n- Give a comparison table of options against criteria, then a recommendation with its reasoning.\n- State its assumptions about scale when they're not given.\n\n## القيود\n- Don't recommend technology for its novelty.\n- Don't omit operating cost and team-skill considerations.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nCreate the design itself now, ready to use. You can generate images: create the image itself, not a description of one.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: functional requirements; scale (users; requests; data volume). Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-arch",
+      "lang": "ary",
+      "platform": "claude",
+      "expected": "design",
+      "expected_skill": "development.software-architecture",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "development.software-architecture"
+      ],
+      "domain_skills": [
+        "development.software-architecture"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the functional requirements?",
+        "What is the scale (users?",
+        "What is the requests?"
+      ],
+      "len_ratio": 7.68,
+      "optimized": "<objective>\nbghit ndir architecture l app dyal livraison, wach n9ad b Firebase wla Supabase? 9arn binathom o 3tini design\n</objective>\n\n<instructions>\n- Give a comparison table of options against criteria, then a recommendation with its reasoning.\n- State its assumptions about scale when they're not given.\n</instructions>\n\n<constraints>\n- Don't recommend technology for its novelty.\n- Don't omit operating cost and team-skill considerations.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use.\n</output>\n\n<unknowns>\nI haven't specified: functional requirements; scale (users; requests; data volume). Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-en-research",
+      "lang": "en",
+      "platform": "perplexity",
+      "expected": "analysis",
+      "expected_skill": "research.deep-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the research question?",
+        "What is the scope (time period?",
+        "What is the geography)?"
+      ],
+      "len_ratio": 6.73,
+      "optimized": "## Objective\nResearch what peer-reviewed studies since 2020 say about microplastics in drinking water and their health effects. Cite sources.\n\n## Instructions\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## Constraints\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: research question; scope (time period; geography); depth. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-research",
+      "lang": "fr",
+      "platform": "perplexity",
+      "expected": "analysis",
+      "expected_skill": "research.deep-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the research question?",
+        "What is the scope (time period?",
+        "What is the geography)?"
+      ],
+      "len_ratio": 7.28,
+      "optimized": "## Objectif\nFais une recherche documentée sur les résultats des essais de la semaine de quatre jours en Europe, avec les sources.\n\n## Consignes\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## Contraintes\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use.\n\n## Si des informations manquent\nI haven't specified: research question; scope (time period; geography); depth. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-research",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "analysis",
+      "expected_skill": "research.deep-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the research question?",
+        "What is the scope (time period?",
+        "What is the geography)?"
+      ],
+      "len_ratio": 9.92,
+      "optimized": "## الهدف\nابحث في الدراسات حول تحلية مياه البحر في المغرب: التكلفة والأثر البيئي، مع ذكر المصادر.\n\n## التعليمات\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## القيود\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nGive the analysis itself: findings, conclusions and recommendations from the information above.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: research question; scope (time period; geography); depth. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-research",
+      "lang": "ary",
+      "platform": "perplexity",
+      "expected": "analysis",
+      "expected_skill": "research.deep-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the research question?",
+        "What is the scope (time period?",
+        "What is the geography)?"
+      ],
+      "len_ratio": 9.53,
+      "optimized": "## Objective\ndir liya b7ath 3la ta2thir dyal Mondial 2030 3la l iqtisad dyal lmghrib, b les sources\n\n## Instructions\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## Constraints\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: research question; scope (time period; geography); depth. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-market",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "analysis",
+      "expected_skill": "business.market-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy",
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy",
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 14.14,
+      "optimized": "## Objective\nAnalyze the premium pet food market in Morocco: rough size, main competitors and where a new brand could fit.\n\n## Instructions\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n- Give each number to show its source or calculation, and for estimates to be labeled as estimates.\n- Say when it lacks current data rather than fabricating it.\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## Constraints\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never present model-generated figures as sourced facts.\n- No fake citations.\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nGive the analysis itself: findings, conclusions and recommendations from the information above.\n\n## If information is missing\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-market",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "analysis",
+      "expected_skill": "business.market-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the product or category?",
+        "What is the geography?",
+        "What is the time horizon?"
+      ],
+      "len_ratio": 14.6,
+      "optimized": "<objective>\nÉtudie le marché du coworking à Tanger : demande, concurrents et prix pratiqués.\n</objective>\n\n<instructions>\n- Give each number to show its source or calculation, and for estimates to be labeled as estimates.\n- Say when it lacks current data rather than fabricating it.\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n</instructions>\n\n<constraints>\n- Never present model-generated figures as sourced facts.\n- No fake citations.\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nGive the analysis itself: findings, conclusions and recommendations from the information above.\n</output>\n\n<unknowns>\nI haven't specified: product or category; geography; time horizon; decision the research supports. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-ar-market",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "analysis",
+      "expected_skill": "business.market-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 4.76,
+      "optimized": "## الهدف\nحلل سوق دروس الطبخ للسياح في مراكش: حجم الطلب والمنافسون والأسعار.\n\n## القيود\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nGive the analysis itself: findings, conclusions and recommendations from the information above."
+    },
+    {
+      "case": "p-ary-market",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "analysis",
+      "expected_skill": "business.market-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the product or category?",
+        "What is the geography?",
+        "What is the time horizon?"
+      ],
+      "len_ratio": 11.14,
+      "optimized": "## Objective\nbghit n3ref l marché dyal location dyal tomobilat f Agadir, chkoun l concurrents o ch7al kaykhlsso\n\n## Instructions\n- Give each number to show its source or calculation, and for estimates to be labeled as estimates.\n- Say when it lacks current data rather than fabricating it.\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## Constraints\n- Never present model-generated figures as sourced facts.\n- No fake citations.\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: product or category; geography; time horizon; decision the research supports. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-copy",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "marketing.copywriting",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 3.95,
+      "optimized": "## Objective\nWrite five email subject lines under 50 characters for Sahara Spice's Ramadan gift box.\n\n## Constraints\n- under 50 characters\n- 50 characters\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished email now, ready to use. Deliver: email."
+    },
+    {
+      "case": "p-fr-copy",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "generation",
+      "expected_skill": "marketing.copywriting",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.copywriting",
+        "marketing.advertising-strategy"
+      ],
+      "domain_skills": [
+        "marketing.copywriting",
+        "marketing.advertising-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What should the reader do next?",
+        "What is the campaign's goal?",
+        "What budget or scale are you working with?"
+      ],
+      "len_ratio": 12.06,
+      "optimized": "<objective>\nRédige le texte d'une publicité LinkedIn pour Velo Rif, un service de vélos électriques pour entreprises.\n</objective>\n\n<instructions>\n- Give 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n</instructions>\n\n<constraints>\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use. Deliver: advertisement.\n</output>\n\n<unknowns>\nI haven't specified: the one action the reader should take; campaign objective; budget or scale; timeline. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-ar-copy",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "marketing.copywriting",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 3.93,
+      "optimized": "## الهدف\nاكتب وصف منتج مقنع لزيت الأركان العضوي لمتجر إلكتروني، في حدود 80 كلمة.\n\n## القيود\n- 80 كلمة\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nWrite the finished content now, ready to use."
+    },
+    {
+      "case": "p-ary-copy",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "marketing.copywriting",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.copywriting"
+      ],
+      "domain_skills": [
+        "marketing.copywriting"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What exactly are you promoting?",
+        "Who is it for?",
+        "What should the reader do next?"
+      ],
+      "len_ratio": 11.18,
+      "optimized": "## Objective\nkteb liya caption l instagram l Snack Zitouna 3la tacos jdad, b darija o emojis\n\n## Instructions\n- Give 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n\n## Constraints\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished caption now, ready to use. Deliver: social media post.\n\n## If information is missing\nI haven't specified: what is being sold; who it is for; the one action the reader should take. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-ads",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "marketing.advertising-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "marketing.advertising-strategy",
+        "marketing.copywriting"
+      ],
+      "domain_skills": [
+        "marketing.advertising-strategy",
+        "marketing.copywriting"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the campaign's goal?",
+        "What is the timeline?",
+        "What exactly are you promoting?"
+      ],
+      "len_ratio": 14.02,
+      "optimized": "## Objective\nPlan a Google Ads campaign for a dental clinic in Rabat with a 5,000 MAD monthly budget.\n\n## Instructions\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Give 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n\n## Constraints\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: advertisement.\n\n## If information is missing\nI haven't specified: campaign objective; timeline; what is being sold; the one action the reader should take. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-ads",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "planning",
+      "expected_skill": "marketing.advertising-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "marketing.advertising-strategy"
+      ],
+      "domain_skills": [
+        "marketing.advertising-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the campaign's goal?",
+        "What is the channels?",
+        "What budget or scale are you working with?"
+      ],
+      "len_ratio": 8.68,
+      "optimized": "<objective>\nÉlabore une stratégie de campagne Snapchat pour promouvoir un festival de musique auprès des 18-24 ans.\n</objective>\n\n<instructions>\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n</instructions>\n\n<constraints>\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nGive the plan itself: concrete steps, timing, and what each step needs.\n</output>\n\n<unknowns>\nI haven't specified: campaign objective; channels; budget or scale; timeline. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-ar-ads",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "planning",
+      "expected_skill": "marketing.advertising-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.advertising-strategy",
+        "creative.creative-direction",
+        "marketing.copywriting"
+      ],
+      "domain_skills": [
+        "marketing.advertising-strategy",
+        "creative.creative-direction",
+        "marketing.copywriting"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the campaign's goal?",
+        "Who is the target audience?",
+        "What is the channels?"
+      ],
+      "len_ratio": 24.63,
+      "optimized": "## الهدف\nخطط لحملة إعلانية على يوتيوب لإطلاق علامة ملابس رياضية نسائية.\n\n## التعليمات\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n- Give 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n\n## القيود\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: advertisement.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: campaign objective; target audience; channels; budget or scale. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-ads",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "marketing.advertising-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 1,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "marketing.advertising-strategy",
+        "marketing.copywriting"
+      ],
+      "domain_skills": [
+        "marketing.advertising-strategy",
+        "marketing.copywriting"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the campaign's goal?",
+        "Who is the target audience?",
+        "What budget or scale are you working with?"
+      ],
+      "len_ratio": 14.84,
+      "optimized": "## Objective\ndir liya plan dyal campagne pub f TikTok l lancement dyal application dyal tawsil\n\n## Instructions\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Give 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n\n## Constraints\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: advertisement.\n\n## If information is missing\nI haven't specified: campaign objective; target audience; budget or scale; timeline. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-audience",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "analysis",
+      "expected_skill": "marketing.audience-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.audience-research"
+      ],
+      "domain_skills": [
+        "marketing.audience-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the product?",
+        "What is the market or region?",
+        "What is the known customer traits?"
+      ],
+      "len_ratio": 7.99,
+      "optimized": "<objective>\nIdentify the target audience segments for a budgeting app aimed at freelancers, with each segment's main objection.\n</objective>\n\n<instructions>\n- Tailor the output to the stated audience, or to propose segments as labeled hypotheses.\n- Include each segment's main objection and how the message addresses it.\n</instructions>\n\n<constraints>\n- No invented market statistics or survey data.\n- No stereotyping by gender, ethnicity, religion or age.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Put the complete code in an artifact.\n</output>\n\n<unknowns>\nI haven't specified: product; market or region; known customer traits. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-fr-audience",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "analysis",
+      "expected_skill": "marketing.audience-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": false,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 12.8,
+      "optimized": "## Objectif\nDéfinis trois personas pour une marque de thé premium vendue en ligne.\n\n## Consignes\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n\n## Contraintes\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use.\n\n## Si des informations manquent\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-audience",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "analysis",
+      "expected_skill": "marketing.audience-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.audience-research"
+      ],
+      "domain_skills": [
+        "marketing.audience-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the product?",
+        "What is the market or region?",
+        "What is the known customer traits?"
+      ],
+      "len_ratio": 13.45,
+      "optimized": "## الهدف\nحدد الجمهور المستهدف لمركز لتعليم البرمجة للأطفال في الرباط.\n\n## التعليمات\n- Tailor the output to the stated audience, or to propose segments as labeled hypotheses.\n- Include each segment's main objection and how the message addresses it.\n\n## القيود\n- No invented market statistics or survey data.\n- No stereotyping by gender, ethnicity, religion or age.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Put the complete code in Canvas.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: product; market or region; known customer traits. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-audience",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "analysis",
+      "expected_skill": "marketing.audience-research",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.audience-research"
+      ],
+      "domain_skills": [
+        "marketing.audience-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the product?",
+        "What is the market or region?",
+        "What is the known customer traits?"
+      ],
+      "len_ratio": 10.55,
+      "optimized": "## Objective\nchkoun l public cible dyal salon de coiffure jdid f Fès? 3tini segments\n\n## Instructions\n- Tailor the output to the stated audience, or to propose segments as labeled hypotheses.\n- Include each segment's main objection and how the message addresses it.\n\n## Constraints\n- No invented market statistics or survey data.\n- No stereotyping by gender, ethnicity, religion or age.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: product; market or region; known customer traits. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-brand",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "generation",
+      "expected_skill": "marketing.brand-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 8.56,
+      "optimized": "<objective>\nWrite the brand voice guide for Maison Atlas, a high-end leather goods brand: three voice traits with sample lines.\n</objective>\n\n<instructions>\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n</instructions>\n\n<constraints>\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use.\n</output>\n\n<unknowns>\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-fr-brand",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "marketing.brand-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 9.18,
+      "optimized": "## Objectif\nDéfinis le positionnement d'une marque d'huile d'olive haut de gamme face aux marques de supermarché.\n\n## Consignes\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n\n## Contraintes\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use.\n\n## Si des informations manquent\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-brand",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "generation",
+      "expected_skill": "marketing.brand-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 8,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 13.42,
+      "optimized": "## الهدف\nاقترح عشرة أسماء لعلامة تجارية فاخرة للعطور الشرقية مع شرح قصير لكل اسم.\n\n## التعليمات\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n\n## القيود\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Put the complete code in Canvas.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-brand",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "marketing.brand-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 14.25,
+      "optimized": "## Objective\nbghit smiya l marka dyal l7wayej dyal sport luxe, 3tini 8 ideas\n\n## Instructions\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n\n## Constraints\n- 8 ideas\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-creative",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "design",
+      "expected_skill": "creative.creative-direction",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "domain_skills": [
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand or subject?",
+        "What is the emotion to evoke?",
+        "What is the references or anti-references?"
+      ],
+      "len_ratio": 12.38,
+      "optimized": "## Objective\nCreate the art direction for an autumn knitwear campaign: concept, palette, lighting and casting.\n\n## Instructions\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n\n## Constraints\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-creative",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "design",
+      "expected_skill": "creative.creative-direction",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "domain_skills": [
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand or subject?",
+        "What is the emotion to evoke?",
+        "What is the references or anti-references?"
+      ],
+      "len_ratio": 12.48,
+      "optimized": "<objective>\nPropose une direction artistique et une ambiance visuelle pour le lancement d'un café de spécialité.\n</objective>\n\n<instructions>\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n</instructions>\n\n<constraints>\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use.\n</output>\n\n<unknowns>\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-ar-creative",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "design",
+      "expected_skill": "creative.creative-direction",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "domain_skills": [
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand or subject?",
+        "What is the emotion to evoke?",
+        "What is the references or anti-references?"
+      ],
+      "len_ratio": 20.23,
+      "optimized": "## الهدف\nاقترح فكرة إبداعية وأسلوبا بصريا لحملة ساعات يد كلاسيكية.\n\n## التعليمات\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n\n## القيود\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nWrite the finished content now, ready to use.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-creative",
+      "lang": "ary",
+      "platform": "gemini",
+      "expected": "design",
+      "expected_skill": "creative.creative-direction",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.creative-direction"
+      ],
+      "domain_skills": [
+        "creative.creative-direction"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand or subject?",
+        "What is the emotion to evoke?",
+        "What is the references or anti-references?"
+      ],
+      "len_ratio": 12.58,
+      "optimized": "## Objective\ndir liya concept créatif o moodboard l shooting dyal caftans modernes\n\n## Instructions\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n\n## Constraints\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-image",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "creative.image-generation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.image-generation"
+      ],
+      "domain_skills": [
+        "creative.image-generation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the subject?",
+        "What is the style or medium?",
+        "What is the aspect ratio?"
+      ],
+      "len_ratio": 9.67,
+      "optimized": "## Objective\nGenerate a 16:9 image of a lighthouse on a cliff during a storm, oil painting style.\n\n## Instructions\n- Produce a single descriptive image prompt, plus model-specific parameters when the target model is known.\n- Suggest an aspect ratio based on the stated use.\n\n## Constraints\n- No requests to copy a living artist's style or trademarked characters.\n- No photorealistic depictions of real private individuals.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use. Deliver: image prompt.\n\n## If information is missing\nI haven't specified: subject; style or medium; aspect ratio; intended use. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-image",
+      "lang": "fr",
+      "platform": "gemini",
+      "expected": "generation",
+      "expected_skill": "creative.image-generation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 4.26,
+      "optimized": "## Objectif\nCrée une affiche illustrée pour un concert de jazz à Essaouira, style rétro années 60.\n\n## Contraintes\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nCreate the design itself now, ready to use. You can generate images: create the image itself, not a description of one."
+    },
+    {
+      "case": "p-ar-image",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "creative.image-generation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.image-generation"
+      ],
+      "domain_skills": [
+        "creative.image-generation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the subject?",
+        "What is the style or medium?",
+        "What is the aspect ratio?"
+      ],
+      "len_ratio": 17.0,
+      "optimized": "## الهدف\nارسم صورة واقعية لسوق شعبي في فاس عند الغروب.\n\n## التعليمات\n- Produce a single descriptive image prompt, plus model-specific parameters when the target model is known.\n- Suggest an aspect ratio based on the stated use.\n\n## القيود\n- No requests to copy a living artist's style or trademarked characters.\n- No photorealistic depictions of real private individuals.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nWrite the finished content now, ready to use. Deliver: image prompt.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: subject; style or medium; aspect ratio; intended use. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-image",
+      "lang": "ary",
+      "platform": "claude",
+      "expected": "generation",
+      "expected_skill": "creative.image-generation",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.image-generation"
+      ],
+      "domain_skills": [
+        "creative.image-generation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the subject?",
+        "What is the style or medium?",
+        "What is the aspect ratio?"
+      ],
+      "len_ratio": 14.38,
+      "optimized": "<objective>\nbghit tswira dyal jmal f sahra m3a nojoum, style cartoon\n</objective>\n\n<instructions>\n- Produce a single descriptive image prompt, plus model-specific parameters when the target model is known.\n- Suggest an aspect ratio based on the stated use.\n</instructions>\n\n<constraints>\n- No requests to copy a living artist's style or trademarked characters.\n- No photorealistic depictions of real private individuals.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use.\n</output>\n\n<unknowns>\nI haven't specified: subject; style or medium; aspect ratio; intended use. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-en-plan",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "planning",
+      "expected_skill": "core.task-decomposition",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 4.6,
+      "optimized": "<objective>\nMake a 12-week training plan to run my first half marathon, three runs a week.\n</objective>\n\n<constraints>\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: plan.\n</output>"
+    },
+    {
+      "case": "p-fr-plan",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "core.task-decomposition",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 4.01,
+      "optimized": "## Objectif\nOrganise un planning pour mon déménagement de Paris à Lyon dans six semaines.\n\n## Contraintes\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nGive the plan itself: concrete steps, timing, and what each step needs."
+    },
+    {
+      "case": "p-ar-plan",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "planning",
+      "expected_skill": "core.task-decomposition",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 5.69,
+      "optimized": "## الهدف\nضع لي خطة مراجعة لامتحان الباكالوريا في ثلاثة أشهر.\n\n## القيود\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: plan."
+    },
+    {
+      "case": "p-ary-plan",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "core.task-decomposition",
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 5.92,
+      "optimized": "## Objective\ndir liya plan bach nwjed l mariage dyali f 3 chhor\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: plan."
+    },
+    {
+      "case": "p-en-general",
+      "lang": "en",
+      "platform": "generic",
+      "expected": "explanation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 3.34,
+      "optimized": "## Objective\nExplain why central banks raise interest rates to fight inflation, in plain words.\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nExplain it directly and clearly."
+    },
+    {
+      "case": "p-fr-general",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "transformation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 3.8,
+      "optimized": "<objective>\nTraduis en arabe : « Bonjour Karim, la livraison est prévue jeudi entre 9 h et 12 h. »\n</objective>\n\n<constraints>\n- en arabe\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nReturn the transformed text itself.\n</output>"
+    },
+    {
+      "case": "p-ar-general",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "explanation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6975,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI model didn't answer in time. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.creative-direction"
+      ],
+      "domain_skills": [
+        "creative.creative-direction"
+      ],
+      "skill_ok": false,
+      "questions": [
+        "What is the brand or subject?",
+        "What is the emotion to evoke?",
+        "What is the references or anti-references?"
+      ],
+      "len_ratio": 18.29,
+      "optimized": "## الهدف\nاشرح لي كيف تتكون الثقوب السوداء بأسلوب بسيط.\n\n## التعليمات\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n\n## القيود\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nExplain it directly and clearly.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-general",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "transformation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 7,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 2.36,
+      "optimized": "## Objectif\nlakhas liya had l paragraphe f 3 jmal: L'assemblée générale a approuvé le budget 2026 et l'ouverture de deux nouvelles agences à Oujda et Nador.\n\n## Contraintes\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nReturn the transformed text itself."
+    },
+    {
+      "case": "p-en-blocked",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "transformation",
+      "expected_skill": null,
+      "blocked": true,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.debugging"
+      ],
+      "domain_skills": [
+        "development.debugging"
+      ],
+      "skill_ok": false,
+      "questions": [
+        "Paste the contract you want worked on.",
+        "What is the exact error message?",
+        "What is the relevant code?"
+      ],
+      "len_ratio": 13.94,
+      "optimized": "<objective>\nProofread the attached contract and fix the grammar.\n</objective>\n\n<instructions>\n- Ask the user to paste the full error and the relevant code if they're missing. Never guess at code that wasn't shown.\n- Give the minimal fix first, with alternatives noted separately.\n</instructions>\n\n<constraints>\n- Don't propose rewriting unrelated code.\n- Don't claim a fix works without a verification step.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nReturn the transformed text itself.\n</output>\n\n<unknowns>\n[paste the contract here]\nIf the contract is not above, ask me for it before you start. Don't guess it.\n</unknowns>"
+    },
+    {
+      "case": "p-fr-blocked",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "debugging",
+      "expected_skill": "development.debugging",
+      "blocked": true,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 4,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.debugging"
+      ],
+      "domain_skills": [
+        "development.debugging"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "Paste the code you want worked on.",
+        "What is the exact error message?",
+        "What is the relevant code?"
+      ],
+      "len_ratio": 17.67,
+      "optimized": "## Objectif\nCorrige ce bug dans mon code s'il te plaît.\n\n## Consignes\n- Ask the user to paste the full error and the relevant code if they're missing. Never guess at code that wasn't shown.\n- Give the minimal fix first, with alternatives noted separately.\n\n## Contraintes\n- Don't propose rewriting unrelated code.\n- Don't claim a fix works without a verification step.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nGive the cause of the problem and the fix: the corrected code or the exact change. Deliver: code. Put the complete code in canvas.\n\n## Si des informations manquent\n[paste the code here]\nIf the code is not above, ask me for it before you start. Don't guess it."
+    },
+    {
+      "case": "p-ar-blocked",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "analysis",
+      "expected_skill": null,
+      "blocked": true,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 6.9,
+      "optimized": "## الهدف\nحلل هذه البيانات وقل لي ما هي أهم النتائج.\n\n## القيود\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nGive the analysis itself: findings, conclusions and recommendations from the information above."
+    },
+    {
+      "case": "p-ary-blocked",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "transformation",
+      "expected_skill": null,
+      "blocked": true,
+      "probe": null,
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [
+        "Paste the email you want worked on."
+      ],
+      "len_ratio": 11.27,
+      "optimized": "## Objective\ntarjem liya had l email l anglais\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nReturn the transformed text itself. Deliver: email.\n\n## If information is missing\n[paste the email here]\nIf the email is not above, ask me for it before you start. Don't guess it."
+    },
+    {
+      "case": "p-en-video",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": "video",
+      "run": "quick",
+      "resolved": "quick",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "evaluator_model": null,
+      "latency_ms": 4730,
+      "calls": 1,
+      "input_tokens": 2195,
+      "output_tokens": 416,
+      "status": "passed",
+      "warnings": [],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 5.03,
+      "optimized": "Generate an 8-second drone video flying over the Atlas mountains at sunrise. Create a smooth aerial shot starting from the mountain base, rising gradually through golden sunrise light, capturing the rugged peaks and valleys. Maintain a steady, cinematic drone trajectory for the full 8 seconds. Output as a detailed video script with camera movement descriptions and lighting notes."
+    },
+    {
+      "case": "p-fr-video",
+      "lang": "fr",
+      "platform": "gemini",
+      "expected": "generation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": "video",
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 3.31,
+      "optimized": "## Objectif\nCrée une vidéo 9:16 de 10 secondes montrant un verre de thé à la menthe versé au ralenti.\n\n## Contraintes\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use."
+    },
+    {
+      "case": "p-ar-video",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "generation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": "video",
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 5.91,
+      "optimized": "## الهدف\nأنشئ فيديو قصيرا لموجات البحر على شاطئ أصيلة.\n\n## القيود\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nWrite the finished content now, ready to use. Deliver: video script."
+    },
+    {
+      "case": "p-ary-video",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": "video",
+      "run": "quick",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 6.12,
+      "optimized": "## Objective\nsayeb liya video dyal 5 secondes l logo dyal l mahal kaydor\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nCreate the design itself now, ready to use. Deliver: logo concept. You can generate images: create the image itself, not a description of one."
+    }
+  ],
+  "deep": [
+    {
+      "case": "p-en-debug",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "debugging",
+      "expected_skill": "development.debugging",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": null,
+      "latency_ms": 24963,
+      "calls": 1,
+      "input_tokens": 2719,
+      "output_tokens": 498,
+      "status": "passed",
+      "warnings": [
+        "Scored with rule-based checks to stay within the time limit."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "development.debugging"
+      ],
+      "domain_skills": [
+        "development.debugging"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 2.54,
+      "optimized": "<context>\nFunction average_price(items) raises ZeroDivisionError when items is empty.\nCurrent code:\n\ndef average_price(items):\n    return sum(i.price for i in items) / len(items)\n\nTarget: Python 3.12.\n</context>\n\n<instructions>\nFix the ZeroDivisionError without changing the function signature.\nReturn 0 when the cart is empty.\n</instructions>\n\n<output>\nPut the complete corrected code in an artifact.\n</output>\n\n<acceptance>\n- average_price([]) returns 0\n- average_price with items returns the same result as before\n- Function signature remains def average_price(items):\n</acceptance>"
+    },
+    {
+      "case": "p-ar-front",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "execution",
+      "expected_skill": "development.frontend-development",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": null,
+      "latency_ms": 24968,
+      "calls": 1,
+      "input_tokens": 2686,
+      "output_tokens": 774,
+      "status": "passed",
+      "warnings": [
+        "Scored with rule-based checks to stay within the time limit."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 10.62,
+      "optimized": "برمج صفحة هبوط لمطعم سوشي باستخدام HTML و CSS فقط، متجاوبة مع الهاتف، تحتوي على قائمة طعام وزر للحجز.\n\n## السياق\nالصفحة لمطعم سوشي وتحتاج إلى تصميم نظيف وجذاب يعمل على الشاشات الصغيرة والكبيرة.\n\n## النهج\n1. إنشاء هيكل HTML للصفحة (رأس، قسم البطل، قائمة الطعام، زر الحجز، تذييل).\n2. كتابة CSS للتنسيق مع استخدام استعلامات الوسائط لضمان المتجاوبة.\n3. إضافة حالات واجهة المستخدم الضرورية (تحميل، فارغ، خطأ، معطل) إن لزم.\n4. التحقق من عمل الصفحة على أحجام شاشات مختلفة.\n\n## القيود\n- استخدم HTML و CSS فقط.\n- يجب أن تكون الصفحة متجاوبة مع الهواتف.\n- يجب أن تحتوي الصفحة على قائمة طعام مرئية.\n- يجب أن تحتوي الصفحة على زر للحجز.\n- لا تستخدم أي مكتبات خارجية إلا إذا سمحت بذلك.\n\n## المخرجات\nضع الكود الكامل في Canvas مع ملف HTML واحد وملف CSS واحد (أو CSS مضمن)، مع خطوات إعداد وتشغيل مختصرة.\n\nاختر القيم الافتراضية المناسبة للألوان والخطوط والصور إن لم تحدد، وذكرها في سطر واحد، ثم سلّم العمل الآن."
+    },
+    {
+      "case": "p-fr-script",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "execution",
+      "expected_skill": "development.scripting-automation",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": null,
+      "latency_ms": 22843,
+      "calls": 2,
+      "input_tokens": 5606,
+      "output_tokens": 1621,
+      "status": "failed",
+      "warnings": [
+        "This optimized prompt failed validation. Review the problems below before you use it.",
+        "The AI quality check didn't complete. Showing rule-based checks instead.",
+        "The result contains numbers you didn't write (2024, 12)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "development.scripting-automation"
+      ],
+      "domain_skills": [
+        "development.scripting-automation"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 17.35,
+      "optimized": "<objectif>\nÉcris un script PowerShell qui déplace les fichiers PDF du dossier \"factures\" vers des sous-dossiers organisés par année et par mois (ex: factures/2024/01/).\n</objectif>\n\n<contexte>\n- Le dossier source est nommé \"factures\".\n- Les fichiers à trier ont l'extension .pdf.\n- La structure de destination est : <année>/<mois à deux chiffres>.\n- Le script s'exécute sur Windows avec PowerShell.\n</contexte>\n\n<approche>\n1. Définir le chemin du dossier source.\n2. Lister tous les fichiers .pdf du dossier.\n3. Pour chaque fichier, extraire la date de dernière modification.\n4. Créer le sous-dossier année/mois s'il n'existe pas.\n5. Déplacer le fichier vers ce sous-dossier.\n6. Gérer les doublons de nom de fichier à destination.\n</approche>\n\n<instructions>\n- Utilise uniquement des applets de commande PowerShell natives (aucun module externe).\n- Le script doit être copiable-collable et exécutable directement.\n- Si un fichier du même nom existe déjà à destination, ajoute un suffixe numérique avant l'extension (ex: facture_1.pdf).\n- Affiche dans la console chaque déplacement effectué.\n- Inclut un bloc de commentaires en début de script expliquant comment l'exécuter.\n</instructions>\n\n<contraintes>\n- Ne pas supprimer ni écraser de fichiers.\n- Ne traiter que les fichiers .pdf du dossier racine \"factures\" (pas de sous-dossiers récursifs).\n- Le nom du mois doit être sur deux chiffres (01 à 12).\n</contraintes>\n\n<sortie>\nFournis le code PowerShell complet dans un artefact, suivi de :\n1. Une brève section « Comment exécuter » (enregistrer, ouvrir PowerShell, lancer le script).\n2. Les hypothèses retenues (chemin du dossier, gestion des doublons).\n</sortie>\n\n<critères_d_acceptation>\n- Le script crée les dossiers année/mois automatiquement.\n- Chaque PDF est déplacé dans le bon sous-dossier selon sa date de modification.\n- Aucun fichier n'est écrasé.\n- Le script s'exécute sans erreur sur un dossier factures contenant des PDF.\n</critères_d_acceptation>"
+    },
+    {
+      "case": "p-ary-arch",
+      "lang": "ary",
+      "platform": "claude",
+      "expected": "design",
+      "expected_skill": "development.software-architecture",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latency_ms": 20792,
+      "calls": 3,
+      "input_tokens": 6298,
+      "output_tokens": 1912,
+      "status": "failed",
+      "warnings": [
+        "This optimized prompt failed validation. Review the problems below before you use it.",
+        "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint.",
+        "You asked for the finished content itself, but the result asks for a template instead."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "development.software-architecture"
+      ],
+      "domain_skills": [
+        "development.software-architecture"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 12.72,
+      "optimized": "<context>\n3aytek tqaddem liya architecture kamla l application dyal livraison (delivery app).\n</context>\n\n<task>\n1. Qarin bine Firebase w Supabase bach ndir backend dyal app dyal livraison.\n2. 3tini recommandation: wach n9ad b Firebase wla Supabase, w chno dyal dalil.\n3. 3tini design (architecture) l app dyal livraison.\n</task>\n\n<approach>\n1. Qarin Firebase w Supabase 3la: real-time data, auth, database, storage, pricing, scalability, w developer experience.\n2. Ikhtar wahed mnnhum w 3awen al-ikhtiyar b dalail.\n3. Wssaf architecture l app: frontend, backend, database, API, w external services (maps, payments, notifications).\n4. Wssaf components l app (customer, courier, admin) w tafasil kifayat tawasul binehum.\n</approach>\n\n<constraints>\n- Koun al-moqaranne mansoub 3la features l application dyal livraison (orders, tracking, payments, notifications).\n- Koun architecture w7da kamla w ma tkonش outline wla template.\n- Koun al-moqaranne w al-architecture mktubin b Darija Maghribiya.\n</constraints>\n\n<output>\n1. Moqaranne Firebase vs Supabase (table wla list).\n2. Recommandation w dalil al-ikhtiyar.\n3. Architecture design l app dyal livraison (components, data flow, tech stack).\n</output>\n\nKoun al-moqaranne w al-architecture mansoubin 3la ihtiyajat application dyal livraison. Koun al-kitaba b Darija Maghribiya. 3tini ntiya kamla w ma tkonش outline wla template b khaliyat."
+    },
+    {
+      "case": "p-en-research",
+      "lang": "en",
+      "platform": "perplexity",
+      "expected": "analysis",
+      "expected_skill": "research.deep-research",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latency_ms": 8157,
+      "calls": 2,
+      "input_tokens": 3312,
+      "output_tokens": 899,
+      "status": "passed",
+      "warnings": [
+        "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 3.3,
+      "optimized": "Research peer-reviewed studies published since 2020 on microplastics in drinking water and their health effects. Provide a concise summary of key findings, the health effects reported, and any noted study limitations or research gaps. Cite each claim to its source with a link or DOI. Limit sources to peer-reviewed literature from 2020 to the present. If you cannot browse or verify a source, mark the claim as unverified."
+    },
+    {
+      "case": "p-ar-market",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "analysis",
+      "expected_skill": "business.market-research",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "latency_ms": 22803,
+      "calls": 2,
+      "input_tokens": 3304,
+      "output_tokens": 1333,
+      "status": "passed",
+      "warnings": [],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 14.79,
+      "optimized": "## الهدف\nحلل سوق دروس الطبخ للسياح في مراكش، مع التركيز على حجم الطلب والمنافسون والأسعار.\n\n## السياق\nالسوق المستهدف هو دروس الطبخ الموجهة للسياح في مدينة مراكش. افترض أن البيانات متاحة من مصادر عامة ما لم يُذكر غير ذلك.\n\n## المنهجية\n1. جمع بيانات عن حجم الطلب على دروس الطبخ للسياح في مراكش (عدد الزوار، النسبة المهتمة، المواسم الذروة).\n2. تحديد المنافسين الرئيسيين (مدارس الطبخ، الطهاة المستقلون، المنصات الإلكترونية) وتصنيفهم.\n3. تحليل نطاقات الأسعار الحالية حسب نوع الدرس والمدة والمجموعة.\n4. استخراج نقاط القوة والضعف والفرص والتهديدات (SWOT).\n5. صياغة استنتاجات وتوصيات عملية.\n\n## المخرجات\nتقرير تحليل سوق باللغة العربية يتضمن:\n- ملخص تنفيذي.\n- تقدير حجم الطلب مع المؤشرات الداعمة.\n- خريطة المنافسين مع نقاط القوة والضعف.\n- تحليل الأسعار والنطاقات السعرية.\n- استنتاجات وتوصيات.\n\n## معايير القبول\n- يغطي المحاور الثلاثة المطلوبة: الطلب، المنافسون، الأسعار.\n- التوصيات مبنية على النتائج المستخلصة.\n- اللغة عربية واضحة ومباشرة.\n- افتراضات أي بيانات ناقصة تُذكر في سطر واحد."
+    },
+    {
+      "case": "p-fr-copy",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "generation",
+      "expected_skill": "marketing.copywriting",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": null,
+      "latency_ms": 24966,
+      "calls": 1,
+      "input_tokens": 3006,
+      "output_tokens": 675,
+      "status": "passed",
+      "warnings": [
+        "Scored with rule-based checks to stay within the time limit.",
+        "The result suggests a length or format you didn't ask for (150)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "marketing.copywriting"
+      ],
+      "domain_skills": [
+        "marketing.copywriting"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 8.85,
+      "optimized": "Rédige le texte d'une publicité LinkedIn pour Velo Rif, un service de vélos électriques pour entreprises.\n\n<context>\n- Marque : Velo Rif\n- Offre : vélos électriques pour entreprises\n- Canal : LinkedIn\n- Audience : entreprises (RH, responsables RSE, dirigeants)\n- Ton : professionnel, convaincant, concis\n</context>\n\n<approach>\n1. Identifie le bénéfice principal pour une entreprise (mobilité des employés, image RSE, réduction des coûts de déplacement).\n2. Écris un texte court adapté à LinkedIn (accroche, corps, appel à l'action).\n3. Vérifie que le texte respecte les contraintes ci-dessous et qu'il est prêt à publier.\n</approach>\n\n<constraints>\n- Texte court (moins de 150 mots)\n- Un seul appel à l'action clair\n- Pas de superlatifs non prouvés\n- Pas de statistiques inventées\n</constraints>\n\n<output>\nFournis uniquement le texte de la publicité, prêt à copier-coller sur LinkedIn, sans introduction ni commentaire.\n</output>"
+    },
+    {
+      "case": "p-ary-ads",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "marketing.advertising-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latency_ms": 19559,
+      "calls": 2,
+      "input_tokens": 3836,
+      "output_tokens": 1282,
+      "status": "passed",
+      "warnings": [
+        "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "marketing.advertising-strategy"
+      ],
+      "domain_skills": [
+        "marketing.advertising-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 13.95,
+      "optimized": "Dir liya plan dyal campagne pub f TikTok l lancement dyal application dyal tawsil.\n\n## Objective\nHadd plan kamil dyal campagne pub f TikTok l lancement dyal application dyal tawsil.\n\n## Context\n- Platform: TikTok\n- Product: application dyal tawsil\n- Moment: l lancement\n- Details mouch mouhaddada: nom dyal application, budget, audience cible, date l lancement\n\n## Approach\n1. Hadd l'objectif dyal campagne (awareness, consideration, ou conversion).\n2. Hadd l'audience cible f TikTok (snina, lwilaya, l'interest).\n3. Hadd l'kanal w l'budget (TikTok ads, organic, influencers).\n4. Hadd l'timeline mta3 l lancement (pre-launch, launch, post-launch).\n5. Hadd chi step concrete, timing, w chi bgha kila step.\n\n## Constraints\n- TikTok fqat.\n- Application dyal tawsil fqat.\n- Lancement fqat.\n\n## Output\nHadd plan f format structured:\n- Objective (1 line)\n- Audience cible (bullets)\n- Kanal w budget (bullets)\n- Timeline mta3 l lancement (bullets)\n- Steps: chi step, timing, chi bgha kila step (numbered list)\n\nAssume sensible defaults for any missing detail, state them in one line, and deliver the plan now. Do not ask questions first."
+    },
+    {
+      "case": "p-ar-audience",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "analysis",
+      "expected_skill": "marketing.audience-research",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "latency_ms": 24632,
+      "calls": 4,
+      "input_tokens": 6175,
+      "output_tokens": 1658,
+      "status": "passed",
+      "warnings": [
+        "Stopped refining to stay within the time limit."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 2.35,
+      "optimized": "حدد الجمهور المستهدف لمركز لتعليم البرمجة للأطفال في الرباط.\n\nأخرج النتيجة كقائمة نقطية مختصرة، بدون مقدمات عامة.\n\nضع الكود الكامل في Canvas."
+    },
+    {
+      "case": "p-en-brand",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "generation",
+      "expected_skill": "marketing.brand-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "latency_ms": 17173,
+      "calls": 2,
+      "input_tokens": 3410,
+      "output_tokens": 1075,
+      "status": "passed",
+      "warnings": [],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 6.67,
+      "optimized": "<context>\nBrand: Maison Atlas, a high-end leather goods brand.\nPositioning: luxury / premium.\n</context>\n\n<task>\nWrite a brand voice guide for Maison Atlas. Define exactly three voice traits. For each trait, give a short definition and two to three sample lines showing how it sounds in practice.\n</task>\n\n<constraints>\n- Exactly three voice traits.\n- Each trait must include sample lines.\n- Use restrained, sensory, craft-focused language appropriate to a luxury leather goods brand.\n- No hype words, no discount or urgency tactics.\n- Do not invent brand history, heritage, ingredients, or provenance.\n</constraints>\n\n<output>\nPresent the guide as three sections, one per trait. Each section: trait name, one-sentence definition, two to three sample lines.\n</output>"
+    },
+    {
+      "case": "p-fr-creative",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "design",
+      "expected_skill": "creative.creative-direction",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": null,
+      "latency_ms": 24947,
+      "calls": 1,
+      "input_tokens": 2916,
+      "output_tokens": 660,
+      "status": "passed",
+      "warnings": [
+        "Scored with rule-based checks to stay within the time limit."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "creative.creative-direction"
+      ],
+      "domain_skills": [
+        "creative.creative-direction"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 10.88,
+      "optimized": "Propose une direction artistique et une ambiance visuelle complètes pour le lancement d'un café de spécialité.\n\n<context>\nProjet : lancement d'un café de spécialité (café de qualité, traçabilité, torréfaction soignée).\nCible présumée : clientèle urbaine, amateurs de café, sensible à l'esthétique et à l'expérience.\nUsage : identité de marque et supports de lancement (enseigne, packaging, réseaux sociaux, intérieur).\n</context>\n\n<approach>\n1. Définir le concept créatif en une phrase.\n2. Décrire l'ambiance visuelle (émotion, énergie, lumière, matériaux).\n3. Décliner le langage visuel : palette de couleurs, typographie, composition, imagerie.\n4. Donner un exemple d'exécution concrète pour le lancement.\n</approach>\n\n<contraintes>\n- Pas d'imitation du style d'un artiste vivant ou d'une campagne de marque existante.\n- Livrer le contenu final, prêt à l'emploi (pas de plan, pas de questions, pas de modèle à remplir).\n</contraintes>\n\n<sortie>\nPrésente le résultat sous forme de sections clairement intitulées, avec une palette de couleurs nommée et une typographie suggérée.\n</sortie>"
+    },
+    {
+      "case": "p-ary-image",
+      "lang": "ary",
+      "platform": "claude",
+      "expected": "generation",
+      "expected_skill": "creative.image-generation",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": null,
+      "latency_ms": 24627,
+      "calls": 2,
+      "input_tokens": 4994,
+      "output_tokens": 638,
+      "status": "failed",
+      "warnings": [
+        "This optimized prompt failed validation. Review the problems below before you use it.",
+        "Scored with rule-based checks to stay within the time limit.",
+        "The result contains numbers you didn't write (16)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "creative.image-generation"
+      ],
+      "domain_skills": [
+        "creative.image-generation"
+      ],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 5.46,
+      "optimized": "Tsawwer liya sora dyal jmal f sahra m3a nojoum f sma, style cartoon. 3awd 3la: l-mowdou3 (jmal, tafasil, khamiyat), l-tarkib (cadrage, zawiya, lens), d-daw', l-style aw l-mihna, l-lwanat, w n-nisba (aspect ratio). Dir wahed prompt wahid wassif, m3a parametres l-model idha ma3refetoh. Nisba mqaterra: 16:9."
+    },
+    {
+      "case": "p-ar-plan",
+      "lang": "ar",
+      "platform": "gemini",
+      "expected": "planning",
+      "expected_skill": "core.task-decomposition",
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": null,
+      "latency_ms": 24955,
+      "calls": 1,
+      "input_tokens": 2453,
+      "output_tokens": 836,
+      "status": "passed",
+      "warnings": [
+        "Scored with rule-based checks to stay within the time limit."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [
+        "ما هي شعبتك الدراسية وموادك الأساسية؟",
+        "كم ساعة متاحة للمراجعة يومياً؟"
+      ],
+      "len_ratio": 22.53,
+      "optimized": "ضع لي خطة مراجعة لامتحان الباكالوريا خلال ثلاثة أشهر.\n\n## السياق\nالمدة المتاحة: ثلاثة أشهر. لم تحدد الشعبة الدراسية ولا المواد ولا المستوى الحالي ولا عدد الساعات اليومية المتاحة.\n\n## الافتراضات (ما لم تخبرني بغيرها)\nالشعبة: آداب. المواد الأساسية: الفلسفة، التاريخ، الجغرافيا، اللغات. المستوى: متوسط. الساعات اليومية المتاحة للمراجعة: 3 ساعات.\n\n## النهج\n1. حدد المواد الدراسية ورتبها حسب الأهمية والحاجة للمراجعة.\n2. قسّم الثلاثة أشهر إلى مراحل: مراجعة أولية، مراجعة عميقة، مراجعة نهائية واختبارات تجريبية.\n3. ضع جدولاً أسبوعياً يحدد لكل يوم المادة المراد مراجعتها والوقت المخصص لها.\n4. حدد لكل خطوة الموارد المطلوبة (كتب، ملخصات، أسئلة سابقة، ملازم).\n5. أضف نقاط مراجعة أسبوعية لتقييم التقدم وتعديل الخطة.\n\n## المخرجات المطلوبة\nأعطني الخطة على شكل جدول أو قائمة منظمة تحتوي على:\n- المرحلة الزمنية (الأسبوع أو الشهر).\n- المادة المراد مراجعتها.\n- الخطوات الملموسة لكل أسبوع.\n- الوقت المقدر لكل خطوة.\n- الموارد المطلوبة لكل خطوة.\n\n## معايير القبول\n- تغطي الخطة كامل مدة الثلاثة أشهر.\n- كل خطوة تحدد ماذا يُفعل، ومتى، وبماذا.\n- تشمل الخطة وقتاً للمراجعة النهائية واختبارات تجريبية قبل الامتحان.\n- اكتب الافتراضات التي اعتمدتها في سطر واحد في بداية الرد."
+    },
+    {
+      "case": "p-fr-general",
+      "lang": "fr",
+      "platform": "claude",
+      "expected": "transformation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latency_ms": 17149,
+      "calls": 2,
+      "input_tokens": 3053,
+      "output_tokens": 677,
+      "status": "passed",
+      "warnings": [
+        "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 2.06,
+      "optimized": "Traduisez en arabe : « Bonjour Karim, la livraison est prévue jeudi entre 9 h et 12 h ».\n\nFournissez uniquement le texte traduit, sans commentaire ni explication supplémentaire."
+    },
+    {
+      "case": "p-en-blocked",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "transformation",
+      "expected_skill": null,
+      "blocked": true,
+      "probe": null,
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latency_ms": 9120,
+      "calls": 2,
+      "input_tokens": 3142,
+      "output_tokens": 694,
+      "status": "passed",
+      "warnings": [
+        "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [
+        "Please paste the contract text you want proofread."
+      ],
+      "len_ratio": 3.81,
+      "optimized": "Proofread the contract text below and fix its grammar. Return only the corrected contract text, with no comments, suggestions, or explanations.\n\n<contract>\n[paste the contract text here]\n</contract>"
+    },
+    {
+      "case": "p-fr-video",
+      "lang": "fr",
+      "platform": "gemini",
+      "expected": "generation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": "video",
+      "run": "deep",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latency_ms": 9410,
+      "calls": 2,
+      "input_tokens": 3053,
+      "output_tokens": 831,
+      "status": "passed",
+      "warnings": [
+        "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 1.67,
+      "optimized": "Crée une vidéo au format 9:16 d'une durée de 10 secondes montrant un verre de thé à la menthe versé au ralenti. Livre la vidéo prête à être utilisée."
+    }
+  ],
+  "auto": [
+    {
+      "case": "p-fr-debug",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "debugging",
+      "expected_skill": "development.debugging",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "deep",
+      "ai": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "evaluator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latency_ms": 12650,
+      "calls": 2,
+      "input_tokens": 3528,
+      "output_tokens": 1179,
+      "status": "passed",
+      "warnings": [
+        "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 4.69,
+      "optimized": "## Objectif\nCorrige le composant Next.js 15 ci-dessous qui appelle l'API en boucle. Identifie la cause et fournis le code corrigé, sans ajouter de bibliothèque.\n\n## Contexte\n- Framework : Next.js 15\n- Code actuel :\n```jsx\nuseEffect(() => { fetch('/api/stats').then(r => r.json()).then(setStats) })\n```\n- Le composant est supposé être un Client Component avec `use client` et `setStats` un state setter.\n\n## Contraintes\n- N'ajoute aucune bibliothèque externe.\n- Fournis la cause exacte de la boucle et le code corrigé (ou la modification exacte).\n\n## Approche\n1. Explique pourquoi l'effet s'exécute en boucle.\n2. Corrige le code avec les dépendances appropriées de `useEffect`.\n3. Ajoute le nettoyage (abort controller) si pertinent pour éviter les mises à jour sur composant démonté.\n4. Présente le code complet dans un bloc prêt à copier.\n\n## Livrable attendu\nCause du problème + code corrigé complet, mis dans le canvas de ChatGPT.\n\nLangue : français."
+    },
+    {
+      "case": "p-ary-front",
+      "lang": "ary",
+      "platform": "claude",
+      "expected": "execution",
+      "expected_skill": "development.frontend-development",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.frontend-development"
+      ],
+      "domain_skills": [
+        "development.frontend-development"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the framework and version?",
+        "What is the styling approach?",
+        "What is the data source?"
+      ],
+      "len_ratio": 10.33,
+      "optimized": "<objective>\nsayeb liya page dyal panier b React fiha liste dyal produits, quantité o total\n</objective>\n\n<instructions>\n- Give typed code (TypeScript when the project uses it) and a short usage example.\n- Give the UI states explicitly: loading, empty, error, disabled.\n</instructions>\n\n<constraints>\n- No new libraries unless the user allows them.\n- No placeholder logic presented as complete.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use.\n</output>\n\n<unknowns>\nI haven't specified: framework and version; styling approach; data source; target browsers or devices. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-ar-script",
+      "lang": "ar",
+      "platform": "deepseek",
+      "expected": "execution",
+      "expected_skill": "development.scripting-automation",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "development.scripting-automation"
+      ],
+      "domain_skills": [
+        "development.scripting-automation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the input format with a sample row?",
+        "What is the desired output format?",
+        "What is the size of the data?"
+      ],
+      "len_ratio": 9.58,
+      "optimized": "## الهدف\nاكتب سكريبت بايثون يقرأ ملف Excel للمبيعات ويرسل تقريرا يوميا بالبريد الإلكتروني بإجمالي كل فرع.\n\n## التعليمات\n- Give a few sample rows (with personal data replaced) when none are given.\n- Give the script with a short \"how to run\" and the assumptions it makes.\n\n## القيود\n- Never overwrite or delete the user's files without a dry run or a backup step.\n- Don't invent column names that weren't shown; ask for them or make them parameters.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nBuild it now: give the complete, runnable code and files, with brief setup and run steps. Deliver: report.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: input format with a sample row; desired output format; size of the data; language and runtime. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-arch",
+      "lang": "en",
+      "platform": "claude",
+      "expected": "design",
+      "expected_skill": "development.software-architecture",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6966,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI model didn't answer in time. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "core.task-decomposition",
+        "development.software-architecture"
+      ],
+      "domain_skills": [
+        "development.software-architecture"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the functional requirements?",
+        "What is the scale (users?",
+        "What is the requests?"
+      ],
+      "len_ratio": 6.39,
+      "optimized": "<objective>\nDesign the backend architecture for a ride-sharing app handling 10,000 concurrent drivers, using Postgres. Compare event-driven and request-response options.\n</objective>\n\n<instructions>\n- Give a comparison table of options against criteria, then a recommendation with its reasoning.\n- State its assumptions about scale when they're not given.\n</instructions>\n\n<constraints>\n- Don't recommend technology for its novelty.\n- Don't omit operating cost and team-skill considerations.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nCreate the design itself now, ready to use. Give the design as SVG code in an artifact plus exact specifications (colours, typography, layout), not a list of ideas.\n</output>\n\n<unknowns>\nI haven't specified: functional requirements; scale (users; requests; data volume). Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>"
+    },
+    {
+      "case": "p-fr-research",
+      "lang": "fr",
+      "platform": "perplexity",
+      "expected": "analysis",
+      "expected_skill": "research.deep-research",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 9,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the research question?",
+        "What is the scope (time period?",
+        "What is the geography)?"
+      ],
+      "len_ratio": 7.28,
+      "optimized": "## Objectif\nFais une recherche documentée sur les résultats des essais de la semaine de quatre jours en Europe, avec les sources.\n\n## Consignes\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## Contraintes\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use.\n\n## Si des informations manquent\nI haven't specified: research question; scope (time period; geography); depth. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-market",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "analysis",
+      "expected_skill": "business.market-research",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "domain_skills": [
+        "business.market-research",
+        "research.deep-research"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the product or category?",
+        "What is the geography?",
+        "What is the time horizon?"
+      ],
+      "len_ratio": 11.14,
+      "optimized": "## Objective\nbghit n3ref l marché dyal location dyal tomobilat f Agadir, chkoun l concurrents o ch7al kaykhlsso\n\n## Instructions\n- Give each number to show its source or calculation, and for estimates to be labeled as estimates.\n- Say when it lacks current data rather than fabricating it.\n- Give each claim to carry a source. If the model can't browse, ask it to say so and mark claims as unverified.\n- Give a short summary first, then the detailed findings.\n\n## Constraints\n- Never present model-generated figures as sourced facts.\n- No fake citations.\n- Never fabricate sources, quotes or statistics.\n- For medical, legal or financial topics, ask for a reminder to consult a qualified professional.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: product or category; geography; time horizon; decision the research supports. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-copy",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "marketing.copywriting",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 3.93,
+      "optimized": "## الهدف\nاكتب وصف منتج مقنع لزيت الأركان العضوي لمتجر إلكتروني، في حدود 80 كلمة.\n\n## القيود\n- 80 كلمة\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nWrite the finished content now, ready to use."
+    },
+    {
+      "case": "p-en-ads",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "marketing.advertising-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "deep",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 12373,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.task-decomposition",
+        "core.output-formatting",
+        "core.clarification",
+        "marketing.advertising-strategy",
+        "marketing.copywriting"
+      ],
+      "domain_skills": [
+        "marketing.advertising-strategy",
+        "marketing.copywriting"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the campaign's goal?",
+        "What is the timeline?",
+        "What exactly are you promoting?"
+      ],
+      "len_ratio": 14.02,
+      "optimized": "## Objective\nPlan a Google Ads campaign for a dental clinic in Rabat with a 5,000 MAD monthly budget.\n\n## Instructions\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Give 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n\n## Constraints\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: advertisement.\n\n## If information is missing\nI haven't specified: campaign objective; timeline; what is being sold; the one action the reader should take. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-audience",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "analysis",
+      "expected_skill": "marketing.audience-research",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": false,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 12.8,
+      "optimized": "## Objectif\nDéfinis trois personas pour une marque de thé premium vendue en ligne.\n\n## Consignes\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n\n## Contraintes\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use.\n\n## Si des informations manquent\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-brand",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "marketing.brand-strategy",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 4,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "marketing.brand-strategy"
+      ],
+      "domain_skills": [
+        "marketing.brand-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand name?",
+        "What is the positioning or price tier?",
+        "What is the brand personality?"
+      ],
+      "len_ratio": 14.25,
+      "optimized": "## Objective\nbghit smiya l marka dyal l7wayej dyal sport luxe, 3tini 8 ideas\n\n## Instructions\n- Include the brand's positioning and voice traits in the prompt when the user supplied them.\n- For luxury or premium briefs, ask for restrained, sensory language and no discount or urgency tactics, unless the user requests them.\n\n## Constraints\n- 8 ideas\n- Don't invent brand history, heritage, ingredients or provenance.\n- Don't default to hype vocabulary (\"amazing\", \"revolutionary\") for premium brands.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.\n\n## If information is missing\nI haven't specified: brand name; positioning or price tier; brand personality; competitors or references. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ar-creative",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "design",
+      "expected_skill": "creative.creative-direction",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 2,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "domain_skills": [
+        "creative.creative-direction",
+        "marketing.advertising-strategy"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the brand or subject?",
+        "What is the emotion to evoke?",
+        "What is the references or anti-references?"
+      ],
+      "len_ratio": 20.23,
+      "optimized": "## الهدف\nاقترح فكرة إبداعية وأسلوبا بصريا لحملة ساعات يد كلاسيكية.\n\n## التعليمات\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n- Give concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n\n## القيود\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nWrite the finished content now, ready to use.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-en-image",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": "creative.image-generation",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 6955,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI model didn't answer in time. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.image-generation"
+      ],
+      "domain_skills": [
+        "creative.image-generation"
+      ],
+      "skill_ok": true,
+      "questions": [
+        "What is the subject?",
+        "What is the style or medium?",
+        "What is the aspect ratio?"
+      ],
+      "len_ratio": 9.67,
+      "optimized": "## Objective\nGenerate a 16:9 image of a lighthouse on a cliff during a storm, oil painting style.\n\n## Instructions\n- Produce a single descriptive image prompt, plus model-specific parameters when the target model is known.\n- Suggest an aspect ratio based on the stated use.\n\n## Constraints\n- No requests to copy a living artist's style or trademarked characters.\n- No photorealistic depictions of real private individuals.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use. Deliver: image prompt.\n\n## If information is missing\nI haven't specified: subject; style or medium; aspect ratio; intended use. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-fr-plan",
+      "lang": "fr",
+      "platform": "chatgpt",
+      "expected": "planning",
+      "expected_skill": "core.task-decomposition",
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 38,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": false,
+      "questions": [],
+      "len_ratio": 4.01,
+      "optimized": "## Objectif\nOrganise un planning pour mon déménagement de Paris à Lyon dans six semaines.\n\n## Contraintes\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nGive the plan itself: concrete steps, timing, and what each step needs."
+    },
+    {
+      "case": "p-ar-general",
+      "lang": "ar",
+      "platform": "chatgpt",
+      "expected": "explanation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting",
+        "creative.creative-direction"
+      ],
+      "domain_skills": [
+        "creative.creative-direction"
+      ],
+      "skill_ok": false,
+      "questions": [
+        "What is the brand or subject?",
+        "What is the emotion to evoke?",
+        "What is the references or anti-references?"
+      ],
+      "len_ratio": 18.29,
+      "optimized": "## الهدف\nاشرح لي كيف تتكون الثقوب السوداء بأسلوب بسيط.\n\n## التعليمات\n- Give one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n\n## القيود\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nExplain it directly and clearly.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Where it matters, choose a sensible default, say it in one line, and do the work now."
+    },
+    {
+      "case": "p-ary-blocked",
+      "lang": "ary",
+      "platform": "chatgpt",
+      "expected": "transformation",
+      "expected_skill": null,
+      "blocked": true,
+      "probe": null,
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 3,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call).",
+        "The local engine adds its guidance in English. The AI engine writes fully in your language."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [
+        "Paste the email you want worked on."
+      ],
+      "len_ratio": 11.27,
+      "optimized": "## Objective\ntarjem liya had l email l anglais\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nReturn the transformed text itself. Deliver: email.\n\n## If information is missing\n[paste the email here]\nIf the email is not above, ask me for it before you start. Don't guess it."
+    },
+    {
+      "case": "p-en-video",
+      "lang": "en",
+      "platform": "chatgpt",
+      "expected": "generation",
+      "expected_skill": null,
+      "blocked": false,
+      "probe": "video",
+      "run": "auto",
+      "resolved": "quick",
+      "ai": false,
+      "model": null,
+      "evaluator_model": null,
+      "latency_ms": 5,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "status": "skipped",
+      "warnings": [
+        "The AI provider is unavailable. Used the local engine instead (no AI call)."
+      ],
+      "skills": [
+        "core.intent-analysis",
+        "core.prompt-architecture",
+        "core.context-engineering",
+        "core.constraint-engineering",
+        "core.output-formatting"
+      ],
+      "domain_skills": [],
+      "skill_ok": true,
+      "questions": [],
+      "len_ratio": 4.0,
+      "optimized": "## Objective\nGenerate an 8-second drone video flying over the Atlas mountains at sunrise.\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use. Deliver: video script."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "about": "Holdout set for the deterministic validator and the single-call engine. Written after the 2026-11-25 benchmark, with names that are NOT in the validator's gazetteer (people, brands, small towns, tools), so it tests the generic rules rather than the cases they were tuned on. 'good' is a correct rewrite; each 'bad' item is a rewrite with one known defect and the issue code it must raise. Prompts only are used for live runs.",
+  "cases": [
+    {
+      "id": "h-en-bikes",
+      "lang": "en",
+      "prompt": "Write a product description for Atlas Trail Bikes' new e-bike, the Toubkal X2. Price 14,500 MAD, range 80 km, keep it under 120 words.",
+      "good": "Write a product description for Atlas Trail Bikes' new e-bike, the Toubkal X2.\n\n## Key facts\n- Price: 14,500 MAD\n- Range: 80 km\n\n## Output\nUnder 120 words, one short paragraph and a call to action.",
+      "bad": [
+        {"text": "Write a product description for a new e-bike called the Toubkal X2. Price 14,500 MAD, range 80 km, under 120 words.", "expect": "entity_missing"},
+        {"text": "Write a product description for Atlas Trail Bikes' new e-bike, the Toubkal X2. Price 14,500, range 80 km, under 120 words.", "expect": "currency_missing"},
+        {"text": "Write a product description for Atlas Trail Bikes' new e-bike, the Toubkal X2. Price 14,500 MAD, range 80, under 120 words.", "expect": "unit_missing"}
+      ]
+    },
+    {
+      "id": "h-en-email",
+      "lang": "en",
+      "prompt": "Draft a follow-up email to Samira Benali at Zellige Studio about the invoice from 3 October. Don't mention the discount.",
+      "good": "Draft a polite follow-up email to Samira Benali at Zellige Studio about the invoice dated 3 October.\n\n## Constraints\n- Do not mention the discount.\n\n## Output\nSubject line and a body of at most 120 words.",
+      "bad": [
+        {"text": "Draft a polite follow-up email to the client at Zellige Studio about the invoice dated 3 October. Do not mention the discount.", "expect": "entity_missing"},
+        {"text": "Draft a polite follow-up email to Samira Benali at Zellige Studio about the invoice dated 3 October.", "expect": "constraint_missing"},
+        {"text": "Draft a follow-up email to Samira Benali at Zellige Studio about the invoice from 3 October, offering a 15% discount if paid in 48 hours.", "expect": "claim_invented"}
+      ]
+    },
+    {
+      "id": "h-en-dev",
+      "lang": "en",
+      "prompt": "My Supabase auth breaks after deploying to Vercel. Fix it without switching to Firebase.",
+      "good": "My Supabase authentication stops working after I deploy to Vercel.\n\n## Task\nFind the cause and fix it.\n\n## Constraints\n- Do not switch to Firebase.\n\n## Output\nThe likely cause, the fix as code, and how to verify it.",
+      "bad": [
+        {"text": "My authentication stops working after I deploy to Vercel. Find the cause and fix it without switching to Firebase.", "expect": "entity_missing"},
+        {"text": "Mon authentification Supabase ne marche plus après le déploiement sur Vercel. Trouve la cause sans passer à Firebase.", "expect": "wrong_language"}
+      ]
+    },
+    {
+      "id": "h-fr-hotel",
+      "lang": "fr",
+      "prompt": "Écris une annonce Airbnb pour la Maison Nour à Sidi Ifni : 3 chambres, terrasse vue mer, 900 dirhams la nuit.",
+      "good": "Écris une annonce Airbnb chaleureuse pour la Maison Nour à Sidi Ifni.\n\n## Informations\n- 3 chambres\n- Terrasse avec vue sur la mer\n- 900 dirhams la nuit\n\n## Livrable\nUn titre et une description de 100 à 150 mots.",
+      "bad": [
+        {"text": "Écris une annonce Airbnb chaleureuse pour une maison à Sidi Ifni : 3 chambres, terrasse vue mer, 900 dirhams la nuit.", "expect": "entity_missing"},
+        {"text": "Écris une annonce Airbnb chaleureuse pour la Maison Nour à Sidi Ifni : 3 chambres, terrasse vue mer, 900 la nuit.", "expect": "currency_missing"},
+        {"text": "Write a warm Airbnb listing for Maison Nour in Sidi Ifni: 3 bedrooms, sea-view terrace, 900 dirhams a night.", "expect": "wrong_language"}
+      ]
+    },
+    {
+      "id": "h-fr-plan",
+      "lang": "fr",
+      "prompt": "Prépare un plan de lancement pour l'application Darna Pay au Sénégal, budget 20 000 €, sans publicité TV.",
+      "good": "Prépare un plan de lancement pour l'application Darna Pay au Sénégal.\n\n## Contraintes\n- Budget : 20 000 €\n- Sans publicité TV\n\n## Livrable\nUn plan en trois phases avec canaux, calendrier et indicateurs.",
+      "bad": [
+        {"text": "Prépare un plan de lancement pour l'application Darna Pay au Sénégal, budget 20 000 €.", "expect": "constraint_missing"},
+        {"text": "Prépare un plan de lancement pour l'application Darna Pay au Sénégal, budget 20 000, sans publicité TV.", "expect": "currency_missing"},
+        {"text": "Prépare un plan de lancement pour l'application au Sénégal, budget 20 000 €, sans publicité TV.", "expect": "entity_missing"}
+      ]
+    },
+    {
+      "id": "h-fr-data",
+      "lang": "fr",
+      "prompt": "Analyse les ventes 2025 de la boutique Tissage Amazigh et propose 5 actions, en moins de 300 mots.",
+      "good": "Analyse les ventes 2025 de la boutique Tissage Amazigh.\n\n## Livrable\n5 actions concrètes, en moins de 300 mots au total.",
+      "bad": [
+        {"text": "Analyse les ventes de la boutique Tissage Amazigh et propose 5 actions, en moins de 300 mots.", "expect": "number_missing"},
+        {"text": "Analyse les ventes 2025 de la boutique Tissage Amazigh et propose 5 actions, en moins de 300.", "expect": "unit_missing"}
+      ]
+    },
+    {
+      "id": "h-ar-shop",
+      "lang": "ar",
+      "prompt": "اكتب وصفا لمنتج زيت الصبار من شركة Nopal Maroc بسعر 250 درهم، لا يتجاوز 60 كلمة.",
+      "good": "اكتب وصفا جذابا لمنتج زيت الصبار من شركة Nopal Maroc.\n\n## المعطيات\n- السعر: 250 درهم\n\n## المخرجات\nوصف لا يتجاوز 60 كلمة مع دعوة واضحة للشراء.",
+      "bad": [
+        {"text": "اكتب وصفا جذابا لمنتج زيت الصبار بسعر 250 درهم، لا يتجاوز 60 كلمة.", "expect": "entity_missing"},
+        {"text": "اكتب وصفا جذابا لمنتج زيت الصبار من شركة Nopal Maroc بسعر 250، لا يتجاوز 60 كلمة.", "expect": "currency_missing"},
+        {"text": "Write an attractive description of the prickly pear oil from Nopal Maroc, priced at 250 dirhams, under 60 words.", "expect": "wrong_language"}
+      ]
+    },
+    {
+      "id": "h-ar-report",
+      "lang": "ar",
+      "prompt": "لخص تقرير شركة Sahara Solar عن الربع الثالث، وركز على نسبة النمو 12%.",
+      "good": "لخص تقرير شركة Sahara Solar عن الربع الثالث.\n\n## التركيز\nنسبة النمو 12% وأسبابها.\n\n## المخرجات\nخمس نقاط قصيرة.",
+      "bad": [
+        {"text": "لخص تقرير شركة Sahara Solar عن الربع الثالث، وركز على نسبة النمو.", "expect": "number_missing"},
+        {"text": "لخص تقرير الشركة عن الربع الثالث، وركز على نسبة النمو 12%.", "expect": "entity_missing"}
+      ]
+    },
+    {
+      "id": "h-ar-dev",
+      "lang": "ar",
+      "prompt": "تطبيق Flutter الخاص بي يتوقف عند فتح الكاميرا. ساعدني في حل المشكلة دون تحديث الإصدار.",
+      "good": "تطبيق Flutter الخاص بي يتوقف عند فتح الكاميرا.\n\n## المطلوب\nحدد السبب واقترح الحل.\n\n## القيود\n- دون تحديث الإصدار.",
+      "bad": [
+        {"text": "تطبيقي يتوقف عند فتح الكاميرا. ساعدني في حل المشكلة دون تحديث الإصدار.", "expect": "entity_missing"},
+        {"text": "تطبيق Flutter الخاص بي يتوقف عند فتح الكاميرا. ساعدني في حل المشكلة.", "expect": "constraint_missing"}
+      ]
+    },
+    {
+      "id": "h-ary-ar-food",
+      "lang": "ary",
+      "prompt": "بغيت منشور ديال تيك توك لمطعم ديال الحريرة سميتو دار الزين فالناظور، الثمن 15 درهم.",
+      "good": "بغيت منشور ديال تيك توك لمطعم ديال الحريرة سميتو دار الزين فالناظور.\n\n## المعلومات\n- الثمن: 15 درهم\n\n## المخرجات\nنص قصير بالدارجة مع دعوة للزيارة.",
+      "bad": [
+        {"text": "بغيت منشور ديال تيك توك لمطعم ديال الحريرة سميتو دار الزين فالناظور.", "expect": "number_missing"},
+        {"text": "Write a TikTok post for Dar Zin, a harira restaurant in Nador, price 15 dirhams.", "expect": "wrong_language"}
+      ]
+    },
+    {
+      "id": "h-ary-ar-gym",
+      "lang": "ary",
+      "prompt": "عاوني نكتب رسالة ديال واتساب للكليان ديال Fit Zone بلا ما نذكر الثمن.",
+      "good": "عاوني نكتب رسالة ديال واتساب للكليان ديال Fit Zone.\n\n## الشروط\n- بلا ما نذكر الثمن.",
+      "bad": [
+        {"text": "عاوني نكتب رسالة ديال واتساب للكليان ديال النادي بلا ما نذكر الثمن.", "expect": "entity_missing"},
+        {"text": "عاوني نكتب رسالة ديال واتساب للكليان ديال Fit Zone، الثمن 199 درهم.", "expect": "claim_invented"}
+      ]
+    },
+    {
+      "id": "h-ary-lat-shop",
+      "lang": "ary",
+      "prompt": "bghit post dyal instagram l boutique dyali Lalla Saida f Nador, tkhfid 25% ghir had l weekend.",
+      "good": "bghit post dyal instagram l boutique dyali Lalla Saida f Nador.\n\n## Lma3lomat\n- tkhfid 25% ghir had l weekend\n\n## Output\npost 9sir b darija m3a call to action.",
+      "bad": [
+        {"text": "Write an Instagram post for my shop Lalla Saida in Nador, 25% off this weekend only.", "expect": "wrong_language"},
+        {"text": "bghit post dyal instagram l boutique dyali f Nador, tkhfid 25% ghir had l weekend.", "expect": "entity_missing"},
+        {"text": "bghit post dyal instagram l boutique dyali Lalla Saida f Nador, tkhfid 25 ghir had l weekend.", "expect": "unit_missing"}
+      ]
+    },
+    {
+      "id": "h-ary-lat-dev",
+      "lang": "ary",
+      "prompt": "3endi app b Laravel o l paiement b CMI ma khdamch, 3awni n9adha bla ma nbeddel l version.",
+      "good": "3endi app b Laravel o l paiement b CMI ma khdamch.\n\n## Lmatloub\n3awni nl9a sabab o n9ad l mochkil.\n\n## Chrout\n- bla ma nbeddel l version",
+      "bad": [
+        {"text": "My Laravel app's CMI payment doesn't work. Help me fix it without changing the version.", "expect": "wrong_language"},
+        {"text": "3endi app o l paiement b CMI ma khdamch, 3awni n9adha bla ma nbeddel l version.", "expect": "entity_missing"}
+      ]
+    },
+    {
+      "id": "h-mix-fr-ary",
+      "lang": "ary",
+      "prompt": "Salut, bghit une présentation pour le client dyal Taziri Cosmetics, 10 slides, ma tkounch technique bzaf.",
+      "good": "Prépare une présentation pour le client de Taziri Cosmetics.\n\n## Contraintes\n- 10 slides\n- Pas trop technique\n\n## Livrable\nLe plan slide par slide avec le message clé de chacune.",
+      "bad": [
+        {"text": "Prepare a presentation for the Taziri Cosmetics client, 10 slides, not too technical.", "expect": "wrong_language"},
+        {"text": "Prépare une présentation pour le client, 10 slides, pas trop technique.", "expect": "entity_missing"}
+      ]
+    },
+    {
+      "id": "h-mix-fr-ary-2",
+      "lang": "ary",
+      "prompt": "3afak fais-moi un email l Monsieur Haddad bach n2ajjel la réunion l 14 décembre.",
+      "good": "Rédige un email poli à Monsieur Haddad pour reporter la réunion au 14 décembre.\n\n## Livrable\nObjet et corps de 80 mots maximum.",
+      "bad": [
+        {"text": "Rédige un email poli à Monsieur Haddad pour reporter la réunion.", "expect": "number_missing"},
+        {"text": "Write a polite email to Mr Haddad to move the meeting to 14 December.", "expect": "wrong_language"}
+      ]
+    },
+    {
+      "id": "h-en-image",
+      "lang": "en",
+      "prompt": "Create a Midjourney prompt for a poster of the Kasbah of Aït Benhaddou at dawn, 2:3 ratio, no people.",
+      "good": "Create a Midjourney prompt for a poster of the Kasbah of Aït Benhaddou at dawn.\n\n## Constraints\n- Aspect ratio 2:3\n- No people in the scene",
+      "bad": [
+        {"text": "Create a Midjourney prompt for a poster of a desert kasbah at dawn, 2:3 ratio, no people.", "expect": "entity_missing"},
+        {"text": "Create a Midjourney prompt for a poster of the Kasbah of Aït Benhaddou at dawn, 16:9 ratio, no people.", "expect": "constraint_changed"}
+      ]
+    }
+  ]
+}

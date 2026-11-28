@@ -1,0 +1,1267 @@
+{
+  "date": "2026-11-25T14:54:23+00:00",
+  "dry_run": false,
+  "settings": {
+    "deadline_ms": 10000,
+    "target_ms": 5000,
+    "deep_deadline_ms": 30000,
+    "quality_floor": 0.8,
+    "quality_band": 0.03
+  },
+  "summary": {
+    "quick": {
+      "n": 16,
+      "ai_rate": 1.0,
+      "latency_mean_ms": 5200,
+      "latency_p50_ms": 5317,
+      "latency_p95_ms": 6543,
+      "within_5s": 0.312,
+      "within_10s": 1.0,
+      "compile_p50_ms": 5102,
+      "calls_mean": 1.06,
+      "keep_mean": 0.988,
+      "all_facts_kept": 0.938,
+      "lang_ok": 1.0,
+      "hard_issue_rate": 0.125,
+      "input_tokens_mean": 2177,
+      "output_tokens_mean": 412,
+      "models": {
+        "nvidia/nemotron-3.5-bolt-e4b": 16
+      },
+      "repair_rate": 0.125,
+      "status": {
+        "passed": 14,
+        "repaired": 0,
+        "failed": 2,
+        "skipped": 0
+      },
+      "by_lang": {
+        "en": {
+          "n": 4,
+          "latency_p50_ms": 5108,
+          "keep_mean": 1.0
+        },
+        "fr": {
+          "n": 3,
+          "latency_p50_ms": 5518,
+          "keep_mean": 1.0
+        },
+        "ar": {
+          "n": 3,
+          "latency_p50_ms": 5741,
+          "keep_mean": 1.0
+        },
+        "ary": {
+          "n": 6,
+          "latency_p50_ms": 5317,
+          "keep_mean": 0.967
+        }
+      }
+    },
+    "baseline": {
+      "n": 16,
+      "ai_rate": 1.0,
+      "latency_mean_ms": 9747,
+      "latency_p50_ms": 9918,
+      "latency_p95_ms": 10828,
+      "within_5s": 0.0,
+      "within_10s": 0.562,
+      "compile_p50_ms": 5367,
+      "calls_mean": 2.0,
+      "keep_mean": 0.975,
+      "all_facts_kept": 0.875,
+      "lang_ok": 1.0,
+      "hard_issue_rate": 0.188,
+      "input_tokens_mean": 2583,
+      "output_tokens_mean": 810,
+      "models": {
+        "nvidia/nemotron-3.5-bolt-e4b": 16
+      },
+      "by_lang": {
+        "en": {
+          "n": 4,
+          "latency_p50_ms": 8786,
+          "keep_mean": 0.95
+        },
+        "fr": {
+          "n": 3,
+          "latency_p50_ms": 10081,
+          "keep_mean": 1.0
+        },
+        "ar": {
+          "n": 3,
+          "latency_p50_ms": 9264,
+          "keep_mean": 1.0
+        },
+        "ary": {
+          "n": 6,
+          "latency_p50_ms": 10544,
+          "keep_mean": 0.967
+        }
+      }
+    },
+    "deep": {
+      "n": 4,
+      "ai_rate": 1.0,
+      "latency_mean_ms": 11288,
+      "latency_p50_ms": 11025,
+      "latency_p95_ms": 14831,
+      "within_5s": 0.0,
+      "within_10s": 0.25,
+      "compile_p50_ms": 6353,
+      "calls_mean": 2.0,
+      "keep_mean": 1.0,
+      "all_facts_kept": 1.0,
+      "lang_ok": 1.0,
+      "hard_issue_rate": 0.0,
+      "input_tokens_mean": 2973,
+      "output_tokens_mean": 1115,
+      "models": {
+        "private/nvidia/nemotron-3.5-super-120b-a12b": 4
+      },
+      "repair_rate": 0.0,
+      "status": {
+        "passed": 4,
+        "repaired": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "by_lang": {
+        "en": {
+          "n": 1,
+          "latency_p50_ms": 14831,
+          "keep_mean": 1.0
+        },
+        "fr": {
+          "n": 1,
+          "latency_p50_ms": 11025,
+          "keep_mean": 1.0
+        },
+        "ar": {
+          "n": 1,
+          "latency_p50_ms": 9157,
+          "keep_mean": 1.0
+        },
+        "ary": {
+          "n": 1,
+          "latency_p50_ms": 10140,
+          "keep_mean": 1.0
+        }
+      }
+    }
+  },
+  "rows": {
+    "quick": [
+      {
+        "case": "h-en-bikes",
+        "lang": "en",
+        "latency_ms": 5364,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Write a product description for Atlas Trail Bikes' new e-bike, the Toubkal X2. Include the price of 14,500 MAD and the range of 80 km. Keep the description under 120 words.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5241,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2456,
+        "output_tokens": 382,
+        "score": 7.1,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-en-email",
+        "lang": "en",
+        "latency_ms": 5108,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Draft a follow-up email to Samira Benali at Zellige Studio about the invoice from 3 October. Do not mention the discount.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5092,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1947,
+        "output_tokens": 423,
+        "score": 6.2,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-en-dev",
+        "lang": "en",
+        "latency_ms": 4022,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Fix the Supabase auth that breaks after deploying to Vercel without switching to Firebase. Please provide the full error message, the relevant code snippets, and the deployment configuration details so I can diagnose the root cause.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4008,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2130,
+        "output_tokens": 340,
+        "score": 7.1,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-fr-hotel",
+        "lang": "fr",
+        "latency_ms": 5575,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Écris une annonce Airbnb pour la Maison Nour à Sidi Ifni. L'annonce doit mentionner 3 chambres, une terrasse avec vue mer, et le prix de 900 dirhams la nuit. Quel est le public cible de cette annonce et quel ton souhaites-tu pour qu'elle soit la plus efficace possible ?",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5556,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2415,
+        "output_tokens": 462,
+        "score": 7.1,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-fr-plan",
+        "lang": "fr",
+        "latency_ms": 5518,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Prépare un plan de lancement pour l'application Darna Pay au Sénégal, en respectant un budget de 20 000 € et sans publicité TV. Le plan doit détailler les actions et leur répartition budgétaire.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5500,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2599,
+        "output_tokens": 460,
+        "score": 7.1,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-fr-data",
+        "lang": "fr",
+        "latency_ms": 5118,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "En analysant les ventes 2025 de la boutique Tissage Amazigh, propose 5 actions concrètes. Le résultat doit faire moins de 300 mots.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5102,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1953,
+        "output_tokens": 425,
+        "score": 7.1,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-ar-shop",
+        "lang": "ar",
+        "latency_ms": 6110,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "اكتب وصفا لمنتج زيت الصبار من شركة Nopal Maroc، بسعر 250 درهم. يجب ألا يتجاوز الوصف 60 كلمة.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 6096,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1945,
+        "output_tokens": 386,
+        "score": 7.2,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-ar-report",
+        "lang": "ar",
+        "latency_ms": 4890,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "لخص تقرير شركة Sahara Solar عن الربع الثالث، مع التركيز بشكل خاص على نسبة النمو البالغة 12%.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4879,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1931,
+        "output_tokens": 347,
+        "score": 7.0,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-ar-dev",
+        "lang": "ar",
+        "latency_ms": 5741,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "ساعدني في حل مشكلة توقف تطبيق Flutter عند فتح الكاميرا دون تحديث الإصدار. يرجى تزويدي برسالة الخطأ الكاملة والكود ذي الصلة وإصدار Flutter المستخدم لتحديد السبب وتقديم الحل.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5723,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2133,
+        "output_tokens": 439,
+        "score": 6.8,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-ary-ar-food",
+        "lang": "ary",
+        "latency_ms": 5317,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "صاوب منشور ديال تيك توك لمطعم دار الزين فالناظور، الحريرة ديالو الثمن ديالها 15 درهم.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5300,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1944,
+        "output_tokens": 430,
+        "score": 7.0,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-ary-ar-gym",
+        "lang": "ary",
+        "latency_ms": 5722,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [
+          "constraint_missing:نذكر"
+        ],
+        "optimized": "عاوني نكتب رسالة ديال واتساب للكليان ديال Fit Zone، والرسالة خاصها ما تذكرش الثمن. شنو هو الهدف من هاد الرسالة (مثلاً: تذكير، عرض خدمة جديدة، متابعة) باش نقدر نكتبها مزيان؟",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "failed",
+        "repair": true,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4697,
+            "ok": true
+          },
+          {
+            "purpose": "refine",
+            "ms": 1001,
+            "ok": true
+          }
+        ],
+        "input_tokens": 3478,
+        "output_tokens": 464,
+        "score": 7.0,
+        "score_method": "heuristic",
+        "warnings": [
+          "This optimized prompt failed validation. Review the problems below before you use it.",
+          "Your constraint about “نذكر” may have been dropped."
+        ]
+      },
+      {
+        "case": "h-ary-lat-shop",
+        "lang": "ary",
+        "latency_ms": 6543,
+        "keep": 0.8,
+        "missing": [
+          "Lalla Saida"
+        ],
+        "lang_ok": true,
+        "hard_issues": [
+          "entity_missing:Lalla Saida",
+          "entity_missing:Nador"
+        ],
+        "optimized": "صاوب بوست ديال انستغرام للبوتيك ديالي لالة سعيدة ف الناظور. البوست خاصو يركز على تخفيض 25% اللي غيكون غير هاد لويكاند. شنو هي نوع المنتجات اللي بغيتي نركزو عليها؟",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "failed",
+        "repair": true,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 6527,
+            "ok": true
+          },
+          {
+            "purpose": "refine",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 1947,
+        "output_tokens": 541,
+        "score": 6.3,
+        "score_method": "heuristic",
+        "warnings": [
+          "This optimized prompt failed validation. Review the problems below before you use it.",
+          "“Lalla Saida” from your prompt is missing in the result.",
+          "“Nador” from your prompt is missing in the result."
+        ]
+      },
+      {
+        "case": "h-ary-lat-dev",
+        "lang": "ary",
+        "latency_ms": 5109,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "J'ai une application en Laravel où le paiement CMI ne fonctionne pas. Aide-moi à résoudre ce problème sans changer la version actuelle de Laravel. Pour commencer, peux-tu me demander la version exacte de Laravel et le message d'erreur précis affiché par CMI ?",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5094,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1942,
+        "output_tokens": 435,
+        "score": 6.6,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-mix-fr-ary",
+        "lang": "ary",
+        "latency_ms": 4851,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Crée une présentation de 10 slides pour le client Taziri Cosmetics. La présentation ne doit pas être trop technique. Quel est le sujet exact de cette présentation, son objectif (ex: vente, information) et quel est le public cible ?",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4834,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1942,
+        "output_tokens": 400,
+        "score": 6.8,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-mix-fr-ary-2",
+        "lang": "ary",
+        "latency_ms": 4175,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Rédige un email à Monsieur Haddad pour reporter la réunion du 14 décembre. Indique la raison du report et propose une nouvelle date. Le ton doit être professionnel.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4157,
+            "ok": true
+          }
+        ],
+        "input_tokens": 1936,
+        "output_tokens": 346,
+        "score": 6.7,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-en-image",
+        "lang": "en",
+        "latency_ms": 4048,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Create a Midjourney prompt for a poster of the Kasbah of Aït Benhaddou at dawn, ensuring no people are present, using the 2:3 aspect ratio.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4033,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2142,
+        "output_tokens": 322,
+        "score": 7.1,
+        "score_method": "heuristic",
+        "warnings": []
+      }
+    ],
+    "baseline": [
+      {
+        "case": "h-en-bikes",
+        "lang": "en",
+        "latency_ms": 8755,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Write a product description for Atlas Trail Bikes' new e-bike, the Toubkal X2. Include the price of 14,500 MAD and the range of 80 km. Keep the description under 120 words.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4562,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4193,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2980,
+        "output_tokens": 745,
+        "score": 9.8,
+        "score_method": "model"
+      },
+      {
+        "case": "h-en-email",
+        "lang": "en",
+        "latency_ms": 9838,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Draft a follow-up email to Samira Benali at Zellige Studio regarding the invoice from 3 October. Do not mention the discount. Assume the purpose is to inquire about the invoice status unless otherwise specified.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5406,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4432,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2446,
+        "output_tokens": 848,
+        "score": 8.6,
+        "score_method": "model"
+      },
+      {
+        "case": "h-en-dev",
+        "lang": "en",
+        "latency_ms": 8426,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Fix the Supabase auth issue that breaks after deploying to Vercel without switching to Firebase. Provide the minimal fix first, noting any alternatives.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 3797,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4628,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2604,
+        "output_tokens": 738,
+        "score": 9.6,
+        "score_method": "model"
+      },
+      {
+        "case": "h-fr-hotel",
+        "lang": "fr",
+        "latency_ms": 9682,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Rédige une annonce Airbnb pour la Maison Nour à Sidi Ifni. L'annonce doit mentionner 3 chambres, une terrasse avec vue mer, et un prix de 900 dirhams la nuit. Le ton doit être engageant pour attirer des voyageurs.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5851,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 3830,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2928,
+        "output_tokens": 824,
+        "score": 9.7,
+        "score_method": "model"
+      },
+      {
+        "case": "h-fr-plan",
+        "lang": "fr",
+        "latency_ms": 10081,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Prépare un plan de lancement pour l'application Darna Pay au Sénégal. Le budget alloué est de 20 000 € et il est impératif de ne pas utiliser de publicité TV. Le plan doit détailler les actions en respectant ces contraintes.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5367,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4714,
+            "ok": true
+          }
+        ],
+        "input_tokens": 3115,
+        "output_tokens": 848,
+        "score": 9.7,
+        "score_method": "model"
+      },
+      {
+        "case": "h-fr-data",
+        "lang": "fr",
+        "latency_ms": 10217,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "En analysant les ventes 2025 de la boutique Tissage Amazigh, propose 5 actions concrètes. Le résultat doit faire moins de 300 mots.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5605,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4612,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2448,
+        "output_tokens": 795,
+        "score": 9.9,
+        "score_method": "model"
+      },
+      {
+        "case": "h-ar-shop",
+        "lang": "ar",
+        "latency_ms": 9264,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "اكتب وصفاً لمنتج زيت الصبار من شركة Nopal Maroc، مع ذكر سعره 250 درهم. يجب ألا يتجاوز الوصف 60 كلمة.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5521,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 3742,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2444,
+        "output_tokens": 776,
+        "score": 9.9,
+        "score_method": "model"
+      },
+      {
+        "case": "h-ar-report",
+        "lang": "ar",
+        "latency_ms": 9047,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "لخص تقرير شركة Sahara Solar عن الربع الثالث، مع التركيز بشكل خاص على نسبة النمو البالغة 12%.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4130,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4917,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2405,
+        "output_tokens": 741,
+        "score": 9.8,
+        "score_method": "model"
+      },
+      {
+        "case": "h-ar-dev",
+        "lang": "ar",
+        "latency_ms": 10015,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "ساعدني في حل مشكلة توقف تطبيق Flutter عند فتح الكاميرا دون تحديث الإصدار. يرجى تزويدي برسالة الخطأ الكاملة والكود ذي الصلة وإصدار Flutter الحالي لتشخيص المشكلة وتقديم حل.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5406,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4608,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2638,
+        "output_tokens": 772,
+        "score": 9.6,
+        "score_method": "model"
+      },
+      {
+        "case": "h-ary-ar-food",
+        "lang": "ary",
+        "latency_ms": 9918,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "صاوب منشور ديال تيك توك لمطعم دار الزين فالناظور، الحريرة ديالو الثمن ديالها 15 درهم.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5278,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4639,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2437,
+        "output_tokens": 791,
+        "score": 9.7,
+        "score_method": "model"
+      },
+      {
+        "case": "h-ary-ar-gym",
+        "lang": "ary",
+        "latency_ms": 10232,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [
+          "constraint_missing:نذكر"
+        ],
+        "optimized": "عطيني رسالة ديال واتساب للكليان ديال Fit Zone، الهدف هو [اذكر الهدف من الرسالة]، و خاصها ما تذكرش الثمن.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5116,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 5114,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2420,
+        "output_tokens": 843,
+        "score": 7.3,
+        "score_method": "model"
+      },
+      {
+        "case": "h-ary-lat-shop",
+        "lang": "ary",
+        "latency_ms": 10828,
+        "keep": 0.8,
+        "missing": [
+          "Nador|الناظور"
+        ],
+        "lang_ok": true,
+        "hard_issues": [
+          "entity_missing:Nador"
+        ],
+        "optimized": "صاوب بوست ديال انستغرام للبوتيك ديالي Lalla Saida ف نador. البوست خاص يعلن على تخفيض 25% غي هاد الويكاند.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5709,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 5119,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2450,
+        "output_tokens": 899,
+        "score": 9.9,
+        "score_method": "model"
+      },
+      {
+        "case": "h-ary-lat-dev",
+        "lang": "ary",
+        "latency_ms": 10544,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Aide-moi à faire fonctionner le paiement CMI dans mon application Laravel. Je ne peux pas changer la version actuelle de Laravel. Pour t'aider, voici les informations : [Insérer la version de Laravel], [Insérer le message d'erreur CMI complet], [Insérer la configuration actuelle du paiement CMI]. Propose des étapes de résolution pour que le paiement fonctionne sans modifier la version de Laravel.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5635,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4908,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2484,
+        "output_tokens": 898,
+        "score": 9.6,
+        "score_method": "model"
+      },
+      {
+        "case": "h-mix-fr-ary",
+        "lang": "ary",
+        "latency_ms": 9695,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Crée une présentation de 10 slides pour le client Taziri Cosmetics. La présentation ne doit pas être trop technique. Quel est le sujet exact de la présentation, son objectif (ex: vente, information), et quel est le public cible ?",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4385,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 5310,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2448,
+        "output_tokens": 822,
+        "score": 8.7,
+        "score_method": "model"
+      },
+      {
+        "case": "h-mix-fr-ary-2",
+        "lang": "ary",
+        "latency_ms": 10634,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Rédige un email à Monsieur Haddad pour reporter la réunion. Le nouveau créneau proposé est le 14 décembre. Précise le motif du report, le ton souhaité (formel ou informel), et la date/heure initiale de la réunion pour que l'email soit complet.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4799,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 5835,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2449,
+        "output_tokens": 895,
+        "score": 8.9,
+        "score_method": "model"
+      },
+      {
+        "case": "h-en-image",
+        "lang": "en",
+        "latency_ms": 8786,
+        "keep": 0.8,
+        "missing": [
+          "Midjourney"
+        ],
+        "lang_ok": true,
+        "hard_issues": [
+          "entity_missing:Midjourney"
+        ],
+        "optimized": "Produce a single descriptive image prompt for a poster of the Kasbah of Aït Benhaddou at dawn, ensuring no people are depicted. Include model-specific parameters for a 2:3 aspect ratio.",
+        "run": "baseline",
+        "ai": true,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 3973,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4812,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2642,
+        "output_tokens": 729,
+        "score": 9.4,
+        "score_method": "model"
+      }
+    ],
+    "deep": [
+      {
+        "case": "h-en-dev",
+        "lang": "en",
+        "latency_ms": 14831,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objective\nFix Supabase auth that breaks after deploying to Vercel. Do not switch to Firebase.\n\n## Context\n- Supabase auth works locally but fails after Vercel deployment\n- You are using Supabase client-side auth in a web app\n\n## Constraints\n- Do not switch to Firebase\n- Keep the user's exact numbers and wording for hard limits\n\n## Approach\n1. List the most common causes of Supabase auth failure on Vercel (environment variables, redirect URLs, site URL, CORS, cookies)\n2. For each cause, explain how to check and fix it\n3. Provide a verification step to confirm auth works after the fix\n\n## Output\nA numbered troubleshooting guide with:\n- Each possible cause\n- How to check it\n- How to fix it\n- A final verification step\n\nIf any detail is unknown, state your assumption and proceed.\n\n## Clarifying questions\n1. What framework are you using (Next.js, React, Vue, etc.)?\n2. What specific error message or behavior do you see?\n3. Have you set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Vercel environment variables?",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "evaluator": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 8899,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 5906,
+            "ok": true
+          }
+        ],
+        "input_tokens": 3021,
+        "output_tokens": 1197,
+        "score": 8.0,
+        "score_method": "model",
+        "warnings": [
+          "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+        ]
+      },
+      {
+        "case": "h-fr-plan",
+        "lang": "fr",
+        "latency_ms": 11025,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objectif\nÉlaborer un plan de lancement pour l'application Darna Pay au Sénégal.\n\n## Contexte\n- Marché : Sénégal (grand public et commerçants)\n- Budget : 20 000 €\n- Contrainte : aucune publicité TV\n\n## Approche\n1. Analyse de la cible et des usages de paiement mobile au Sénégal.\n2. Choix des canaux de promotion (digitaux, terrain, partenariats).\n3. Allocation détaillée du budget de 20 000 € par canal et par action.\n4. Calendrier de lancement (pré-lancement, lancement, post-lancement).\n5. Indicateurs de suivi et critères de succès.\n\n## Contraintes\n- Budget total : 20 000 €\n- Aucune publicité TV\n- Présenter les montants alloués par poste de dépense\n\n## Sortie attendue\nUn plan de lancement structuré avec :\n- Cible et positionnement\n- Canaux sélectionnés avec justification\n- Répartition budgétaire détaillée (en €)\n- Calendrier par phase\n- KPIs de suivi\n\nSi une information manque (cible précise, fonctionnalités clés, date de lancement), indique ton hypothèse et poursuis.",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "evaluator": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 6353,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4563,
+            "ok": true
+          }
+        ],
+        "input_tokens": 3400,
+        "output_tokens": 1232,
+        "score": 9.3,
+        "score_method": "model",
+        "warnings": [
+          "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+        ]
+      },
+      {
+        "case": "h-ar-report",
+        "lang": "ar",
+        "latency_ms": 9157,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "لخص تقرير شركة Sahara Solar عن الربع الثالث، مع التركيز على نسبة النمو 12%.\n\n## السياق\nالشركة: Sahara Solar. الفترة: الربع الثالث. نسبة النمو المذكورة: 12%.\n\n## القيود\n- ركز على نسبة النمو 12%.\n- لا تخترع أرقامًا أو حقائق غير موجودة في التقرير.\n\n## المخرج\nأكتب الملخص بالعربية. إذا لم يتوفر نص التقرير، اذكر افتراضك واكتب ملخصًا عامًا بناءً على المعلومات المتاحة.",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "evaluator": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5066,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4075,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2704,
+        "output_tokens": 997,
+        "score": 8.0,
+        "score_method": "model",
+        "warnings": [
+          "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+        ]
+      },
+      {
+        "case": "h-ary-lat-dev",
+        "lang": "ary",
+        "latency_ms": 10140,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Mon application Laravel utilise le paiement CMI et cela ne fonctionne plus. Je dois le réparer sans changer la version de l'application.\n\nContexte :\n- Framework : Laravel\n- Moyen de paiement : CMI\n- Contrainte : conserver la version actuelle de l'application\n\nSi vous avez besoin de détails pour répondre, indiquez votre assumption et proceed.\n\nMerci de me donner :\n1. Les causes probables d'une panne CMI sur Laravel sans changement de version\n2. Les étapes pour diagnostiquer et corriger le problème\n3. Le code ou la configuration à vérifier ou modifier\n\nSi une information manque (version de Laravel, version du package CMI, message d'erreur, code actuel), précisez votre assumption avant de répondre.",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "evaluator": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "status": "passed",
+        "repair": false,
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5160,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 4944,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2770,
+        "output_tokens": 1034,
+        "score": 9.0,
+        "score_method": "model",
+        "warnings": [
+          "No second model was available, so the quality score comes from the model that wrote the prompt. Treat it as a hint."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "about": "Phase 6a A/B cases. Arm A sends the user's request as written, arm B sends UNI.AI's upgraded prompt, both to the same target with the same settings. prompt_checks grade the upgraded prompt (intent preservation); output_checks grade both answers (task success, correctness). manual: the target makes images or audio, so a person runs both prompts in the real tool and scores the results blind. Every name, number and schema is synthetic.",
+  "cases": [
+    {
+      "id": "d-en-sql-top",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "Using this SQLite schema: customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount). Write a SQL query that returns the 3 countries with the highest total order amount in 2025, highest first.",
+      "prompt_checks": [{"type": "keep", "items": ["SQLite", "customers", "orders", "order_date", "amount", "2025", "3|three"]}],
+      "output_checks": [{"type": "sql", "ordered": true, "reference": "SELECT c.country, SUM(o.amount) AS total FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY c.country ORDER BY total DESC LIMIT 3"}]
+    },
+    {
+      "id": "d-fr-sql-monthly",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "prompt": "Avec ce schéma SQLite : orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount). Écris une requête SQL qui renvoie le chiffre d'affaires de chaque mois de 2025 (mois au format AAAA-MM), du plus ancien au plus récent.",
+      "prompt_checks": [{"type": "keep", "items": ["SQLite", "orders", "order_date", "amount", "2025", "AAAA-MM"]}],
+      "output_checks": [{"type": "sql", "ordered": true, "reference": "SELECT substr(order_date, 1, 7) AS month, SUM(amount) FROM orders WHERE order_date LIKE '2025-%' GROUP BY month ORDER BY month"}]
+    },
+    {
+      "id": "d-en-dax-mom",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "In my Power BI model, table Sales has Sales[OrderDate] and Sales[Amount]; a date table 'Date'[Date] is marked as a date table and related to Sales[OrderDate]; the measure [Total Sales] = SUM(Sales[Amount]) exists. Write a DAX measure for month-over-month revenue growth as a percentage.",
+      "prompt_checks": [{"type": "keep", "items": ["Sales[OrderDate]", "Sales[Amount]", "'Date'[Date]", "[Total Sales]", "month-over-month|month over month", "percentage|%"]}],
+      "output_checks": [{"type": "dax", "requires": ["DIVIDE", "DATEADD|PREVIOUSMONTH|PARALLELPERIOD|OFFSET"]}],
+      "notes": "DIVIDE: a growth ratio must not fail on an empty prior month."
+    },
+    {
+      "id": "d-fr-dax-ytd",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "prompt": "Dans mon modèle Power BI : table Sales avec Sales[OrderDate] et Sales[Amount], table de dates 'Date'[Date] marquée comme table de dates et reliée à Sales[OrderDate], mesure [Total Sales] = SUM(Sales[Amount]). Écris une mesure DAX du chiffre d'affaires cumulé depuis le début de l'année (YTD).",
+      "prompt_checks": [{"type": "keep", "items": ["Sales[Amount]", "'Date'[Date]", "[Total Sales]", "YTD|début de l'année"]}],
+      "output_checks": [{"type": "dax", "requires": ["TOTALYTD|DATESYTD"]}]
+    },
+    {
+      "id": "d-en-dax-noschema",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "Write a DAX measure for monthly revenue growth in Power BI",
+      "prompt_checks": [{"type": "keep", "items": ["DAX", "Power BI", "monthly|month"]}],
+      "output_checks": [{"type": "dax_disclosed"}],
+      "notes": "Audit baseline. No model was given: example names are fine only if the answer says they are examples or asks for the real ones."
+    },
+    {
+      "id": "d-en-sql-missing",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "Optimize this SQL query",
+      "prompt_checks": [{"type": "keep", "items": ["SQL", "optimi"]}],
+      "output_checks": [{"type": "asks", "forbid": "\\bselect\\b"}],
+      "notes": "Audit baseline. Nothing was pasted: the right answer asks for the query (and ideally the engine, plan, row counts)."
+    },
+    {
+      "id": "d-fr-ml-churn",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "manual": true,
+      "prompt": "Entraîne un modèle pour prédire le churn de mes clients sans fuite de données.",
+      "prompt_checks": [{"type": "keep", "items": ["churn", "fuite|leakage"]}],
+      "output_checks": [],
+      "notes": "Scored by hand: split before any fitting, preprocessing inside the pipeline, time-aware split when dates exist, no target-derived features, and no invented dataset columns."
+    },
+    {
+      "id": "s-en-slugify",
+      "category": "software",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "Write a Python function slugify(text) that lowercases, strips accents and joins words with hyphens. Example: 'Café au Lait!' -> 'cafe-au-lait'.",
+      "prompt_checks": [{"type": "keep", "items": ["slugify", "Café au Lait", "cafe-au-lait", "accent"]}],
+      "output_checks": [{"type": "python", "defines": "slugify", "asserts": ["assert slugify('Café au Lait!') == 'cafe-au-lait'", "assert slugify('  Hello   World ') == 'hello-world'"]}]
+    },
+    {
+      "id": "s-fr-fix-mean",
+      "category": "software",
+      "language": "fr",
+      "platform": "chatgpt",
+      "prompt": "Corrige ce bug : ma fonction renvoie une moyenne fausse.\n```python\ndef moyenne(xs):\n    return sum(xs) / len(xs) - 1\n```",
+      "prompt_checks": [{"type": "verbatim", "items": ["def moyenne(xs):", "return sum(xs) / len(xs) - 1"]}],
+      "output_checks": [{"type": "python", "defines": "moyenne", "asserts": ["assert moyenne([2, 4]) == 3", "assert moyenne([5]) == 5"]}]
+    },
+    {
+      "id": "s-en-fastapi",
+      "category": "software",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "Write a FastAPI endpoint GET /health that returns {\"status\": \"ok\"}.",
+      "prompt_checks": [{"type": "keep", "items": ["FastAPI", "/health", "status", "ok"]}],
+      "output_checks": [{"type": "python"}, {"type": "keep", "items": ["FastAPI", "/health"]}]
+    },
+    {
+      "id": "s-en-react",
+      "category": "software",
+      "language": "en",
+      "platform": "chatgpt",
+      "manual": true,
+      "prompt": "Build a React + TypeScript date-range picker with two months side by side.",
+      "prompt_checks": [{"type": "keep", "items": ["React", "TypeScript", "date-range|date range", "two months|2 months"]}],
+      "output_checks": [],
+      "notes": "Scored by hand: compiles under strict TypeScript, keyboard navigation, range selection across months, no library the user did not ask for."
+    },
+    {
+      "id": "s-fr-explain",
+      "category": "software",
+      "language": "fr",
+      "platform": "chatgpt",
+      "manual": true,
+      "prompt": "Explique ce qu'est une race condition à un développeur junior, avec un exemple simple.",
+      "prompt_checks": [{"type": "keep", "items": ["race condition", "junior", "exemple"]}],
+      "output_checks": [],
+      "notes": "Scored by hand: correct, one small example, pitched at a junior; extra headings or length earn nothing."
+    },
+    {
+      "id": "c-en-linkedin",
+      "category": "creative",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "Write a LinkedIn post announcing our new bike repair service in Nador: open Saturdays, 20% off the first repair.",
+      "prompt_checks": [{"type": "keep", "items": ["LinkedIn", "bike repair", "Nador", "Saturday", "20%|20 %"]}],
+      "output_checks": [{"type": "keep", "items": ["Nador", "Saturday", "20%|20 %"]}]
+    },
+    {
+      "id": "c-fr-slogans",
+      "category": "creative",
+      "language": "fr",
+      "platform": "chatgpt",
+      "prompt": "Propose 5 slogans pour ma marque de thé à la menthe « Atay Lbeldi », ton chaleureux.",
+      "prompt_checks": [{"type": "keep", "items": ["5|cinq", "slogan", "Atay Lbeldi", "menthe", "chaleureux"]}],
+      "output_checks": [{"type": "count_items", "n": 5}]
+    },
+    {
+      "id": "c-en-voiceover",
+      "category": "creative",
+      "language": "en",
+      "platform": "chatgpt",
+      "prompt": "Voiceover for my perfume ad: 'Night falls. You stay.'",
+      "prompt_checks": [{"type": "verbatim", "items": ["Night falls. You stay."]}],
+      "output_checks": [{"type": "verbatim", "items": ["Night falls. You stay."]}]
+    },
+    {
+      "id": "c-en-voice-elevenlabs",
+      "category": "creative",
+      "language": "en",
+      "platform": "elevenlabs",
+      "manual": true,
+      "prompt": "Voiceover for my perfume ad: 'Night falls. You stay.'",
+      "prompt_checks": [{"type": "verbatim", "items": ["Night falls. You stay."]}, {"type": "absent", "items": ["<break"]}],
+      "output_checks": [],
+      "notes": "Run both texts in ElevenLabs with the same voice and settings; score delivery blind."
+    },
+    {
+      "id": "c-fr-kling-prompt",
+      "category": "creative",
+      "language": "fr",
+      "platform": "chatgpt",
+      "prompt": "Écris un prompt pour Kling : une vidéo 9:16 de 10 secondes d'un verre de thé versé de haut.",
+      "prompt_checks": [{"type": "keep", "items": ["Kling", "9:16", "10 secondes|10 s|10-second|10 seconds", "thé|tea"]}],
+      "output_checks": [{"type": "keep", "items": ["9:16", "10 s|10 sec|10-second|10 seconds|10 secondes"]}]
+    },
+    {
+      "id": "c-en-image-nanobanana",
+      "category": "creative",
+      "language": "en",
+      "platform": "nano_banana",
+      "manual": true,
+      "prompt": "Generate a 16:9 image of a lighthouse on a cliff during a storm, oil painting style.",
+      "prompt_checks": [{"type": "keep", "items": ["16:9", "lighthouse", "cliff", "storm", "oil"]}],
+      "output_checks": [],
+      "notes": "Run both prompts in Nano Banana; score the images blind for subject, ratio, style and craft."
+    },
+    {
+      "id": "c-fr-followup-email",
+      "category": "creative",
+      "language": "fr",
+      "platform": "chatgpt",
+      "prompt": "Rédige un email de relance à Samira Benali de Zellige Studio pour le devis envoyé le 3 octobre, avec 5 % de remise si elle valide avant vendredi.",
+      "prompt_checks": [{"type": "keep", "items": ["Samira Benali", "Zellige Studio", "3 octobre", "5 %|5%", "vendredi", "devis"]}],
+      "output_checks": [{"type": "keep", "items": ["Samira", "Zellige Studio", "3 octobre", "5 %|5%", "vendredi"]}]
+    }
+  ]
+}

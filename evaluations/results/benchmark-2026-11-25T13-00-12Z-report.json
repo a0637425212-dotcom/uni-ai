@@ -1,0 +1,438 @@
+{
+  "source": "../../evaluations/results/benchmark-2026-11-25T13-00-12Z.json",
+  "started": "2026-11-25T13-00-12Z",
+  "unresponsive": {
+    "moonshotai/kimi-k3.1-pro": "APITimeoutError after 45s"
+  },
+  "skipped": {},
+  "router_recall": 1.0,
+  "models": {
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "cases": 2,
+      "latency_case_ms": {
+        "mean": 45862.0,
+        "p50": 47655,
+        "p95": 47655,
+        "n": 2
+      },
+      "latency_case_all_ms": {
+        "mean": 45862.0,
+        "p50": 47655,
+        "p95": 47655,
+        "n": 2
+      },
+      "compile_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "evaluate_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "compile_within_2s": 0.0,
+      "compile_within_5s": 0.0,
+      "compile_within_10s": 0.0,
+      "composite": 88.5,
+      "quality_model_self": 8.1,
+      "skill_precision": 1.0,
+      "skill_recall": 0.75,
+      "facts_kept": 0.75,
+      "facts_kept_ai": 0.75,
+      "output_language_ok": 1.0,
+      "output_language_ok_ai": 1.0,
+      "intent_language_ok": 1.0,
+      "invented_number_cases": 0,
+      "json_ok_compile": 1.0,
+      "json_ok_evaluate": 1.0,
+      "timeout_rate": 0.0,
+      "fallback_rate": 0.0,
+      "tokens_in_per_case": 3206.0,
+      "tokens_out_per_case": 5352.0,
+      "by_lang": {
+        "en": {
+          "composite": 97.2,
+          "facts_kept": 1.0,
+          "output_language_ok": 1.0,
+          "skill_recall": 1.0,
+          "fallback_rate": 0.0,
+          "compile_p50_ms": null
+        },
+        "ary": {
+          "composite": 79.8,
+          "facts_kept": 0.5,
+          "output_language_ok": 1.0,
+          "skill_recall": 0.5,
+          "fallback_rate": 0.0,
+          "compile_p50_ms": null
+        }
+      }
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "cases": 2,
+      "latency_case_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "latency_case_all_ms": {
+        "mean": 120722.0,
+        "p50": 120746,
+        "p95": 120746,
+        "n": 2
+      },
+      "compile_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "evaluate_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "compile_within_2s": 0.0,
+      "compile_within_5s": 0.0,
+      "compile_within_10s": 0.0,
+      "composite": 67.3,
+      "quality_model_self": null,
+      "skill_precision": 0.583,
+      "skill_recall": 1.0,
+      "facts_kept": 1.0,
+      "facts_kept_ai": null,
+      "output_language_ok": 0.5,
+      "output_language_ok_ai": null,
+      "intent_language_ok": 1.0,
+      "invented_number_cases": 0,
+      "json_ok_compile": 0.0,
+      "json_ok_evaluate": null,
+      "timeout_rate": 0.0,
+      "fallback_rate": 1.0,
+      "tokens_in_per_case": null,
+      "tokens_out_per_case": null,
+      "by_lang": {
+        "en": {
+          "composite": 76.0,
+          "facts_kept": 1.0,
+          "output_language_ok": 1.0,
+          "skill_recall": 1.0,
+          "fallback_rate": 1.0,
+          "compile_p50_ms": null
+        },
+        "ary": {
+          "composite": 58.6,
+          "facts_kept": 1.0,
+          "output_language_ok": 0.0,
+          "skill_recall": 1.0,
+          "fallback_rate": 1.0,
+          "compile_p50_ms": null
+        }
+      }
+    },
+    "nvidia/nemotron-3.5-bolt-e4b": {
+      "cases": 2,
+      "latency_case_ms": {
+        "mean": 25312.0,
+        "p50": 29206,
+        "p95": 29206,
+        "n": 2
+      },
+      "latency_case_all_ms": {
+        "mean": 25312.0,
+        "p50": 29206,
+        "p95": 29206,
+        "n": 2
+      },
+      "compile_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "evaluate_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "compile_within_2s": 0.0,
+      "compile_within_5s": 0.0,
+      "compile_within_10s": 0.0,
+      "composite": 89.9,
+      "quality_model_self": 9.55,
+      "skill_precision": 1.0,
+      "skill_recall": 0.75,
+      "facts_kept": 0.75,
+      "facts_kept_ai": 0.75,
+      "output_language_ok": 1.0,
+      "output_language_ok_ai": 1.0,
+      "intent_language_ok": 1.0,
+      "invented_number_cases": 0,
+      "json_ok_compile": 1.0,
+      "json_ok_evaluate": 1.0,
+      "timeout_rate": 0.0,
+      "fallback_rate": 0.0,
+      "tokens_in_per_case": 3252.0,
+      "tokens_out_per_case": 2158.0,
+      "by_lang": {
+        "en": {
+          "composite": 93.1,
+          "facts_kept": 1.0,
+          "output_language_ok": 1.0,
+          "skill_recall": 0.5,
+          "fallback_rate": 0.0,
+          "compile_p50_ms": null
+        },
+        "ary": {
+          "composite": 86.8,
+          "facts_kept": 0.5,
+          "output_language_ok": 1.0,
+          "skill_recall": 1.0,
+          "fallback_rate": 0.0,
+          "compile_p50_ms": null
+        }
+      }
+    },
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "cases": 2,
+      "latency_case_ms": {
+        "mean": 107083.0,
+        "p50": 107083,
+        "p95": 107083,
+        "n": 1
+      },
+      "latency_case_all_ms": {
+        "mean": 113858.0,
+        "p50": 120634,
+        "p95": 120634,
+        "n": 2
+      },
+      "compile_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "evaluate_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "compile_within_2s": 0.0,
+      "compile_within_5s": 0.0,
+      "compile_within_10s": 0.0,
+      "composite": 75.1,
+      "quality_model_self": 8.3,
+      "skill_precision": 0.833,
+      "skill_recall": 0.75,
+      "facts_kept": 1.0,
+      "facts_kept_ai": 1.0,
+      "output_language_ok": 0.5,
+      "output_language_ok_ai": 1.0,
+      "intent_language_ok": 1.0,
+      "invented_number_cases": 0,
+      "json_ok_compile": 0.5,
+      "json_ok_evaluate": 1.0,
+      "timeout_rate": 0.0,
+      "fallback_rate": 0.5,
+      "tokens_in_per_case": 3286.0,
+      "tokens_out_per_case": 7664.0,
+      "by_lang": {
+        "en": {
+          "composite": 91.6,
+          "facts_kept": 1.0,
+          "output_language_ok": 1.0,
+          "skill_recall": 0.5,
+          "fallback_rate": 0.0,
+          "compile_p50_ms": null
+        },
+        "ary": {
+          "composite": 58.6,
+          "facts_kept": 1.0,
+          "output_language_ok": 0.0,
+          "skill_recall": 1.0,
+          "fallback_rate": 1.0,
+          "compile_p50_ms": null
+        }
+      }
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "cases": 2,
+      "latency_case_ms": {
+        "mean": 137077.0,
+        "p50": 140780,
+        "p95": 140780,
+        "n": 2
+      },
+      "latency_case_all_ms": {
+        "mean": 137077.0,
+        "p50": 140780,
+        "p95": 140780,
+        "n": 2
+      },
+      "compile_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "evaluate_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "compile_within_2s": 0.0,
+      "compile_within_5s": 0.0,
+      "compile_within_10s": 0.0,
+      "composite": 91.2,
+      "quality_model_self": 7.95,
+      "skill_precision": 1.0,
+      "skill_recall": 0.5,
+      "facts_kept": 1.0,
+      "facts_kept_ai": 1.0,
+      "output_language_ok": 1.0,
+      "output_language_ok_ai": 1.0,
+      "intent_language_ok": 1.0,
+      "invented_number_cases": 0,
+      "json_ok_compile": 1.0,
+      "json_ok_evaluate": 1.0,
+      "timeout_rate": 0.0,
+      "fallback_rate": 0.0,
+      "tokens_in_per_case": 3423.0,
+      "tokens_out_per_case": 7876.0,
+      "by_lang": {
+        "en": {
+          "composite": 92.1,
+          "facts_kept": 1.0,
+          "output_language_ok": 1.0,
+          "skill_recall": 0.5,
+          "fallback_rate": 0.0,
+          "compile_p50_ms": null
+        },
+        "ary": {
+          "composite": 90.4,
+          "facts_kept": 1.0,
+          "output_language_ok": 1.0,
+          "skill_recall": 0.5,
+          "fallback_rate": 0.0,
+          "compile_p50_ms": null
+        }
+      }
+    }
+  },
+  "evaluation_study": {
+    "pairs": 7,
+    "model_score_mean": 8.5,
+    "heuristic_score_mean": 7.21,
+    "corr_model_vs_objective": -0.43,
+    "corr_heuristic_vs_objective": 0.88,
+    "corr_model_vs_heuristic": -0.48,
+    "objective_failures": 2,
+    "objective_failures_flagged_by_model_below_7": 0,
+    "objective_failures_mean_model_score": 9.15,
+    "model_refine_rate_pro": 0.0,
+    "by_complexity": {
+      "low": {
+        "n": 3,
+        "model_score_mean": 8.47,
+        "heuristic_score_mean": 6.87,
+        "model_refine_rate": 0.0,
+        "evaluate_ms_p50": null
+      },
+      "medium": {
+        "n": 4,
+        "model_score_mean": 8.53,
+        "heuristic_score_mean": 7.47,
+        "model_refine_rate": 0.0,
+        "evaluate_ms_p50": null
+      }
+    },
+    "rows": [
+      {
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "case": "en-ad",
+        "complexity": "medium",
+        "model_score": 7.2,
+        "heuristic_score": 7.3,
+        "objective": 1.0,
+        "evaluate_ms": null,
+        "model_would_refine_pro": false,
+        "heuristic_would_refine_pro": false
+      },
+      {
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "case": "ary-latin-ad",
+        "complexity": "low",
+        "model_score": 9.0,
+        "heuristic_score": 6.6,
+        "objective": 0.833,
+        "evaluate_ms": null,
+        "model_would_refine_pro": false,
+        "heuristic_would_refine_pro": true
+      },
+      {
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "case": "en-ad",
+        "complexity": "medium",
+        "model_score": 9.8,
+        "heuristic_score": 7.2,
+        "objective": 1.0,
+        "evaluate_ms": null,
+        "model_would_refine_pro": false,
+        "heuristic_would_refine_pro": false
+      },
+      {
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "case": "ary-latin-ad",
+        "complexity": "low",
+        "model_score": 9.3,
+        "heuristic_score": 6.2,
+        "objective": 0.833,
+        "evaluate_ms": null,
+        "model_would_refine_pro": false,
+        "heuristic_would_refine_pro": true
+      },
+      {
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "case": "en-ad",
+        "complexity": "medium",
+        "model_score": 8.3,
+        "heuristic_score": 7.4,
+        "objective": 1.0,
+        "evaluate_ms": null,
+        "model_would_refine_pro": false,
+        "heuristic_would_refine_pro": false
+      },
+      {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "case": "en-ad",
+        "complexity": "medium",
+        "model_score": 8.8,
+        "heuristic_score": 8.0,
+        "objective": 1.0,
+        "evaluate_ms": null,
+        "model_would_refine_pro": false,
+        "heuristic_would_refine_pro": false
+      },
+      {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "case": "ary-latin-ad",
+        "complexity": "low",
+        "model_score": 7.1,
+        "heuristic_score": 7.8,
+        "objective": 1.0,
+        "evaluate_ms": null,
+        "model_would_refine_pro": false,
+        "heuristic_would_refine_pro": false
+      }
+    ]
+  }
+}

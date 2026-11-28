@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-26T11:46:40+00:00",
+  "tag": "smoke",
+  "judge": "mistralai/mistral-large-4-1t-a52b",
+  "engine_provider": "nvidia",
+  "summary": {
+    "quick": {
+      "n": 2,
+      "scored": 2,
+      "judged": 0,
+      "pass_rate": null,
+      "pass_rate_ai_rows": null,
+      "ai_rows": "0/2",
+      "local_fallbacks": [
+        "p-en-debug",
+        "p-ary-image"
+      ],
+      "judge_errors": [
+        "p-en-debug",
+        "p-ary-image"
+      ],
+      "wrong_class": 0,
+      "downgraded": 0,
+      "asks_first_unblocked": 0,
+      "contradictory": 0,
+      "language_kept": null,
+      "facts_kept": null,
+      "invented_any": 0,
+      "platform_fit": null,
+      "expert_value_mean": null,
+      "skill_routing_ok": 1.0,
+      "latency_p50_ms_ai": null,
+      "latency_p95_ms_ai": null,
+      "calls_mean": 0.0,
+      "input_tokens_mean": 0,
+      "output_tokens_mean": 0,
+      "len_ratio_median": 9.425,
+      "status": {
+        "passed": 0,
+        "repaired": 0,
+        "failed": 0,
+        "skipped": 2
+      },
+      "repair_rate": 0.0,
+      "by_lang": {},
+      "by_class": {},
+      "blocked": {
+        "pass": null,
+        "n": 0
+      },
+      "video_probe": []
+    }
+  },
+  "rows": {
+    "quick": [
+      {
+        "case": "p-en-debug",
+        "lang": "en",
+        "platform": "claude",
+        "expected": "debugging",
+        "expected_skill": "development.debugging",
+        "blocked": false,
+        "probe": null,
+        "run": "quick",
+        "resolved": "quick",
+        "ai": false,
+        "model": null,
+        "evaluator_model": null,
+        "latency_ms": 9968,
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "status": "skipped",
+        "warnings": [
+          "The AI model didn't answer in time. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "core.prompt-architecture",
+          "core.context-engineering",
+          "core.constraint-engineering",
+          "core.output-formatting",
+          "development.debugging"
+        ],
+        "domain_skills": [
+          "development.debugging"
+        ],
+        "skill_ok": true,
+        "questions": [
+          "What is the exact error message?",
+          "What is the expected vs actual behavior?",
+          "What is the environment and versions?"
+        ],
+        "len_ratio": 4.47,
+        "optimized": "<objective>\nMy function average_price raises ZeroDivisionError when the cart is empty. Here it is:\n\ndef average_price(items):\n    return sum(i.price for i in items) / len(items)\n\nFix it for Python 3.12 without changing the function signature.\n</objective>\n\n<instructions>\n- Give the minimal fix first, with alternatives noted separately.\n</instructions>\n\n<constraints>\n- without changing the function signature\n- Don't propose rewriting unrelated code.\n- Don't claim a fix works without a verification step.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nGive the cause of the problem and the fix: the corrected code or the exact change. Deliver: code. Put the complete code in an artifact.\n</output>\n\n<unknowns>\nI haven't specified: exact error message; expected vs actual behavior; environment and versions; what was already tried. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>",
+        "judge": {
+          "deliverable": "judge_error",
+          "reason": "The AI response was cut off."
+        },
+        "judged_ok": false,
+        "pass": false
+      },
+      {
+        "case": "p-ary-image",
+        "lang": "ary",
+        "platform": "claude",
+        "expected": "generation",
+        "expected_skill": "creative.image-generation",
+        "blocked": false,
+        "probe": null,
+        "run": "quick",
+        "resolved": "quick",
+        "ai": false,
+        "model": null,
+        "evaluator_model": null,
+        "latency_ms": 17,
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "status": "skipped",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "core.prompt-architecture",
+          "core.context-engineering",
+          "core.constraint-engineering",
+          "core.output-formatting",
+          "creative.image-generation"
+        ],
+        "domain_skills": [
+          "creative.image-generation"
+        ],
+        "skill_ok": true,
+        "questions": [
+          "What is the subject?",
+          "What is the style or medium?",
+          "What is the aspect ratio?"
+        ],
+        "len_ratio": 14.38,
+        "optimized": "<objective>\nbghit tswira dyal jmal f sahra m3a nojoum, style cartoon\n</objective>\n\n<instructions>\n- Produce a single descriptive image prompt, plus model-specific parameters when the target model is known.\n- Suggest an aspect ratio based on the stated use.\n</instructions>\n\n<constraints>\n- No requests to copy a living artist's style or trademarked characters.\n- No photorealistic depictions of real private individuals.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n</constraints>\n\n<output>\nWrite the finished content now, ready to use.\n</output>\n\n<unknowns>\nI haven't specified: subject; style or medium; aspect ratio; intended use. Where it matters, choose a sensible default, say it in one line, and do the work now.\n</unknowns>",
+        "judge": {
+          "deliverable": "judge_error",
+          "reason": "The AI response was cut off."
+        },
+        "judged_ok": false,
+        "pass": false
+      }
+    ]
+  }
+}

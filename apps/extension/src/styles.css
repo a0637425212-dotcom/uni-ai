@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@uni/design-tokens/theme.css";
+@import "@uni/design-tokens/brand.css";
+
+@source "../../../packages/ui/src";
+
+:host,
+.uni-root {
+  font-family: var(--uni-font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--uni-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--uni-bg);
+  color: var(--uni-fg);
+  font-family: var(--uni-font-sans);
+  margin: 0;
+}
+
+/* Same focus ring as the website and dashboard: the accent, never the browser default. */
+:focus-visible {
+  outline: 2px solid var(--uni-accent);
+  outline-offset: 2px;
+}

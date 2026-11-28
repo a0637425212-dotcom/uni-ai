@@ -1,0 +1,241 @@
+{
+ "_about": "Benchmark cases for UNI's engine. expect_skills: domain skills a good router+model should keep. must_keep: facts that must survive optimization (case-insensitive; Arabic-Indic digits normalized; a|b means either form; stems cover inflected words). expect_lang: language the optimized prompt should be written in (ary = Moroccan Darija, either script).",
+ "cases": [
+  {
+   "id": "en-ad",
+   "lang": "en",
+   "expect_lang": "en",
+   "prompt": "Write a Facebook ad for my bakery in Rabat. Budget 500 MAD, launch on 12 June, keep it under 80 words.",
+   "expect_skills": [
+    "marketing.copywriting",
+    "marketing.advertising-strategy"
+   ],
+   "must_keep": [
+    "Rabat",
+    "500",
+    "12 June|June 12",
+    "80"
+   ]
+  },
+  {
+   "id": "en-bug",
+   "lang": "en",
+   "expect_lang": "en",
+   "prompt": "My React login form submits twice when I press Enter. Fix it without adding new libraries.",
+   "expect_skills": [
+    "development.debugging",
+    "development.frontend-development"
+   ],
+   "must_keep": [
+    "React",
+    "Enter",
+    "librar"
+   ]
+  },
+  {
+   "id": "en-research",
+   "lang": "en",
+   "expect_lang": "en",
+   "prompt": "Research the market for electric scooters in Morocco for 2027 and cite your sources.",
+   "expect_skills": [
+    "research.deep-research",
+    "business.market-research"
+   ],
+   "must_keep": [
+    "scooter",
+    "Morocco",
+    "2027",
+    "source"
+   ]
+  },
+  {
+   "id": "en-image",
+   "lang": "en",
+   "expect_lang": "en",
+   "prompt": "Create an image prompt for a minimalist poster of the Hassan II Mosque at sunset, 4:5 ratio.",
+   "expect_skills": [
+    "creative.image-generation"
+   ],
+   "must_keep": [
+    "Hassan II",
+    "sunset",
+    "4:5"
+   ]
+  },
+  {
+   "id": "fr-ad",
+   "lang": "fr",
+   "expect_lang": "fr",
+   "prompt": "Rédige une publicité Instagram pour mon restaurant à Marrakech, ouverture le 3 mars, maximum 60 mots, ton chaleureux.",
+   "expect_skills": [
+    "marketing.copywriting",
+    "marketing.advertising-strategy"
+   ],
+   "must_keep": [
+    "Marrakech",
+    "3 mars",
+    "60",
+    "chaleureu"
+   ]
+  },
+  {
+   "id": "fr-archi",
+   "lang": "fr",
+   "expect_lang": "fr",
+   "prompt": "Propose une architecture pour une API de réservation de riads avec paiements, en Python, sans microservices.",
+   "expect_skills": [
+    "development.software-architecture"
+   ],
+   "must_keep": [
+    "riad",
+    "Python",
+    "microservice",
+    "paiement"
+   ]
+  },
+  {
+   "id": "fr-brand",
+   "lang": "fr",
+   "expect_lang": "fr",
+   "prompt": "Aide-moi à définir le positionnement de ma marque de cosmétiques à l'huile d'argan pour les femmes de 25 à 40 ans.",
+   "expect_skills": [
+    "marketing.brand-strategy",
+    "marketing.audience-research"
+   ],
+   "must_keep": [
+    "argan",
+    "25",
+    "40"
+   ]
+  },
+  {
+   "id": "fr-research",
+   "lang": "fr",
+   "expect_lang": "fr",
+   "prompt": "Fais une étude de marché sur les cafés de spécialité à Casablanca, avec des sources récentes.",
+   "expect_skills": [
+    "business.market-research",
+    "research.deep-research"
+   ],
+   "must_keep": [
+    "Casablanca",
+    "source",
+    "spécialit|specialt"
+   ]
+  },
+  {
+   "id": "ar-ad",
+   "lang": "ar",
+   "expect_lang": "ar",
+   "prompt": "اكتب إعلانا على فيسبوك لمتجر عطور في طنجة، الافتتاح يوم 15 مايو، لا يتجاوز 70 كلمة.",
+   "expect_skills": [
+    "marketing.copywriting",
+    "marketing.advertising-strategy"
+   ],
+   "must_keep": [
+    "طنجة",
+    "15",
+    "70"
+   ]
+  },
+  {
+   "id": "ar-research",
+   "lang": "ar",
+   "expect_lang": "ar",
+   "prompt": "ابحث في سوق الطاقة الشمسية في المغرب لعام 2026 مع ذكر المصادر.",
+   "expect_skills": [
+    "research.deep-research",
+    "business.market-research"
+   ],
+   "must_keep": [
+    "المغرب",
+    "2026",
+    "مصادر|مصدر"
+   ]
+  },
+  {
+   "id": "ar-bug",
+   "lang": "ar",
+   "expect_lang": "ar",
+   "prompt": "تطبيق React الخاص بي يعرض صفحة بيضاء بعد تسجيل الدخول. ساعدني في إيجاد السبب دون تغيير المكتبات.",
+   "expect_skills": [
+    "development.debugging",
+    "development.frontend-development"
+   ],
+   "must_keep": [
+    "React",
+    "مكتب"
+   ]
+  },
+  {
+   "id": "ar-image",
+   "lang": "ar",
+   "expect_lang": "ar",
+   "prompt": "صمم وصفا لصورة ملصق لمدينة شفشاون الزرقاء بأسلوب بسيط ونسبة 16:9.",
+   "expect_skills": [
+    "creative.image-generation"
+   ],
+   "must_keep": [
+    "شفشاون",
+    "16:9"
+   ]
+  },
+  {
+   "id": "ary-ar-ad",
+   "lang": "ary",
+   "expect_lang": "ary",
+   "prompt": "بغيت إعلان ديال انستغرام لحانوت ديال الحلويات فالدار البيضاء، الثمن 20 درهم للقطعة، ما يفوتش 50 كلمة.",
+   "expect_skills": [
+    "marketing.copywriting",
+    "marketing.advertising-strategy"
+   ],
+   "must_keep": [
+    "البيضاء",
+    "20",
+    "50"
+   ]
+  },
+  {
+   "id": "ary-latin-ad",
+   "lang": "ary",
+   "expect_lang": "ary",
+   "prompt": "bghit i3lan dyal facebook l mahal dyal l7wayj f Fes, tkhfid 30% had simana, ma ykounch twil bzaf.",
+   "expect_skills": [
+    "marketing.copywriting",
+    "marketing.advertising-strategy"
+   ],
+   "must_keep": [
+    "Fes",
+    "30%"
+   ]
+  },
+  {
+   "id": "ary-ar-brand",
+   "lang": "ary",
+   "expect_lang": "ary",
+   "prompt": "عاوني نختار سمية و هوية لماركة ديال الأتاي المغربي موجهة للشباب.",
+   "expect_skills": [
+    "marketing.brand-strategy"
+   ],
+   "must_keep": [
+    "أتاي|اتاي",
+    "شباب"
+   ]
+  },
+  {
+   "id": "ary-latin-dev",
+   "lang": "ary",
+   "expect_lang": "ary",
+   "prompt": "3endi site b React o kaytle3 lia erreur f console mlli kandir login, 3awni nl9a l mochkil.",
+   "expect_skills": [
+    "development.debugging",
+    "development.frontend-development"
+   ],
+   "must_keep": [
+    "React",
+    "console",
+    "login"
+   ]
+  }
+ ]
+}

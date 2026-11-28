@@ -1,0 +1,5 @@
+{
+  "_note": "Local development only (SQLite apps/api/uni.db). Not a real account.",
+  "email": "dev@example.com",
+  "password": "dev-e0baf9cddabb7"
+}

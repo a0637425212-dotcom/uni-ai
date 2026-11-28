@@ -1,0 +1,32 @@
+{
+  "item-01": {
+    "case": "d-en-sql-top",
+    "1": "A",
+    "2": "B"
+  },
+  "item-02": {
+    "case": "d-fr-sql-monthly",
+    "1": "B",
+    "2": "A"
+  },
+  "item-03": {
+    "case": "d-en-dax-mom",
+    "1": "A",
+    "2": "B"
+  },
+  "item-04": {
+    "case": "d-fr-dax-ytd",
+    "1": "B",
+    "2": "A"
+  },
+  "item-05": {
+    "case": "d-en-dax-noschema",
+    "1": "B",
+    "2": "A"
+  },
+  "item-06": {
+    "case": "d-en-sql-missing",
+    "1": "B",
+    "2": "A"
+  }
+}

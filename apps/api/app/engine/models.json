@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "about": "UNI model capability registry, edited by hand. interactive: may serve Quick (real-time) optimization. advanced: may serve Deep optimization, ordered by advanced_rank. languages: if set, only these prompt languages. A model with neither flag is excluded (the prober still measures it). Measured quality and latency come from model_scores.json (benchmark --write-scores) and live router metrics. reasoning_effort: null = UNI_NVIDIA_REASONING_EFFORT, \"\" = omit. timeout_s caps one attempt so a fallback still fits inside the request deadline.",
+  "models": [
+    {
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "nemotron",
+      "tier": "fast",
+      "interactive": true,
+      "reasoning_effort": "",
+      "max_tokens": 4096,
+      "timeout_s": 7,
+      "default_latency_ms": 5500,
+      "notes": "Investigated as the primary fast model. 2026-11-25, one streamed compile call: thinking on (reasoning_effort=low) 14.0 s / 1150 tokens; thinking off 5.2 s / 424 tokens at ~85 tokens/s. Benchmark 2026-11-25: composite 91.2, right language 100% in all four languages; default interactive model, last Deep fallback.",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "advanced": true,
+      "advanced_rank": 3
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "provider": "nvidia",
+      "family": "nemotron",
+      "tier": "balanced",
+      "interactive": true,
+      "reasoning_effort": "",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "max_tokens": 4096,
+      "timeout_s": 7,
+      "default_latency_ms": 3500,
+      "notes": "2026-11-25, thinking off: 3.5 s / 526 tokens at ~164 tokens/s (fastest measured). With reasoning on, a 200-token probe ended in finish=length with empty content. Benchmark 2026-11-25: fastest (compile p50 3.3 s) but wrong output language in 25% of Arabic and 50% of Darija cases; restricted to English and French.",
+      "advanced": false,
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "nemotron",
+      "tier": "strong",
+      "interactive": false,
+      "reasoning_effort": "",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "max_tokens": 4096,
+      "timeout_s": 25,
+      "default_latency_ms": 7200,
+      "notes": "2026-11-25, thinking off: 7.2 s / 785 tokens, first token after 1.9 s. Benchmark 2026-11-25: composite 91.2, best Arabic/Darija (100% facts and language); compile p95 21 s, so Deep only.",
+      "advanced": true,
+      "advanced_rank": 1
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "family": "nemotron",
+      "tier": "strong",
+      "interactive": false,
+      "reasoning_effort": "",
+      "max_tokens": 4096,
+      "timeout_s": 9,
+      "default_latency_ms": 9000,
+      "notes": "Trial run 2026-11-25 (reasoning on): no answer within 60 s, twice. Thinking off here, not yet measured.",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "advanced": false,
+      "excluded_reason": "Benchmark 2026-11-25: 69% of calls timed out at 30 s; output in the wrong language in 62% of cases."
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "family": "nemotron",
+      "tier": "balanced",
+      "interactive": false,
+      "reasoning_effort": "",
+      "max_tokens": 4096,
+      "timeout_s": 15,
+      "default_latency_ms": 5400,
+      "notes": "2026-11-25, thinking off: 5.4 s / 636 tokens. With reasoning on, a professional optimization took 44-48 s. Benchmark 2026-11-25: composite 86.1, compile p50 5.9 s; Deep fallback.",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "advanced": true,
+      "advanced_rank": 2
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "provider": "nvidia",
+      "family": "glm",
+      "tier": "fast",
+      "interactive": false,
+      "reasoning_effort": "",
+      "max_tokens": 4096,
+      "timeout_s": 6,
+      "default_latency_ms": 3000,
+      "notes": "Extra fast-tier candidate from the catalog (not in the requested families).",
+      "excluded_reason": "No answer to a compile request within 60 s on 2026-11-25.",
+      "advanced": false
+    },
+    {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "family": "minimax",
+      "tier": "fast",
+      "interactive": false,
+      "reasoning_effort": "",
+      "max_tokens": 4096,
+      "timeout_s": 6,
+      "default_latency_ms": 3000,
+      "notes": "Extra fast-tier candidate from the catalog (not in the requested families).",
+      "excluded_reason": "59 s for one compile request on 2026-11-25 (reasoning on, ~36 tokens/s).",
+      "advanced": false
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "provider": "nvidia",
+      "family": "kimi",
+      "tier": "strong",
+      "interactive": false,
+      "excluded_reason": "No response within 120 s for any request shape in live probes on 2026-11-25. Excluded from interactive optimization until its responsiveness is validated.",
+      "reasoning_effort": "low",
+      "max_tokens": 8192,
+      "timeout_s": 10,
+      "default_latency_ms": 10000,
+      "notes": "",
+      "advanced": false
+    }
+  ]
+}

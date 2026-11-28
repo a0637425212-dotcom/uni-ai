@@ -1,0 +1,461 @@
+{
+  "started": "2026-11-25T13-00-12Z",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "refinements": 0,
+  "case_count": 2,
+  "families": {
+    "deepseek": [],
+    "kimi": [
+      "moonshotai/kimi-k3.1-pro"
+    ],
+    "qwen": [],
+    "llama": [],
+    "nemotron": [
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    ]
+  },
+  "unresponsive": {
+    "moonshotai/kimi-k3.1-pro": "APITimeoutError after 45s"
+  },
+  "router_recall": 1.0,
+  "summary": {
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "cases": 2,
+      "ai_ok": 1.0,
+      "composite": 88.5,
+      "skill_p": 1.0,
+      "skill_r": 0.75,
+      "intent_lang": 1.0,
+      "keep": 0.75,
+      "out_lang": 1.0,
+      "invented": 0,
+      "quality_ai": 8.1,
+      "latency_p50_ms": 45862,
+      "tokens_in": 6412,
+      "tokens_out": 10705,
+      "calls": 4,
+      "by_lang": {
+        "en": {
+          "composite": 97.2,
+          "keep": 1.0,
+          "out_lang": 1.0,
+          "skill_r": 1.0,
+          "ai_ok": 1.0
+        },
+        "ary": {
+          "composite": 79.8,
+          "keep": 0.5,
+          "out_lang": 1.0,
+          "skill_r": 0.5,
+          "ai_ok": 1.0
+        }
+      }
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "cases": 2,
+      "ai_ok": 0.0,
+      "composite": 67.3,
+      "skill_p": 0.583,
+      "skill_r": 1.0,
+      "intent_lang": 1.0,
+      "keep": 1.0,
+      "out_lang": 0.5,
+      "invented": 0,
+      "quality_ai": null,
+      "latency_p50_ms": null,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "by_lang": {
+        "en": {
+          "composite": 76.0,
+          "keep": 1.0,
+          "out_lang": 1.0,
+          "skill_r": 1.0,
+          "ai_ok": 0.0
+        },
+        "ary": {
+          "composite": 58.6,
+          "keep": 1.0,
+          "out_lang": 0.0,
+          "skill_r": 1.0,
+          "ai_ok": 0.0
+        }
+      }
+    },
+    "nvidia/nemotron-3.5-bolt-e4b": {
+      "cases": 2,
+      "ai_ok": 1.0,
+      "composite": 89.9,
+      "skill_p": 1.0,
+      "skill_r": 0.75,
+      "intent_lang": 1.0,
+      "keep": 0.75,
+      "out_lang": 1.0,
+      "invented": 0,
+      "quality_ai": 9.55,
+      "latency_p50_ms": 25311,
+      "tokens_in": 6504,
+      "tokens_out": 4315,
+      "calls": 4,
+      "by_lang": {
+        "en": {
+          "composite": 93.1,
+          "keep": 1.0,
+          "out_lang": 1.0,
+          "skill_r": 0.5,
+          "ai_ok": 1.0
+        },
+        "ary": {
+          "composite": 86.8,
+          "keep": 0.5,
+          "out_lang": 1.0,
+          "skill_r": 1.0,
+          "ai_ok": 1.0
+        }
+      }
+    },
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "cases": 2,
+      "ai_ok": 0.5,
+      "composite": 75.1,
+      "skill_p": 0.833,
+      "skill_r": 0.75,
+      "intent_lang": 1.0,
+      "keep": 1.0,
+      "out_lang": 0.5,
+      "invented": 0,
+      "quality_ai": 8.3,
+      "latency_p50_ms": 107083,
+      "tokens_in": 3286,
+      "tokens_out": 7664,
+      "calls": 2,
+      "by_lang": {
+        "en": {
+          "composite": 91.6,
+          "keep": 1.0,
+          "out_lang": 1.0,
+          "skill_r": 0.5,
+          "ai_ok": 1.0
+        },
+        "ary": {
+          "composite": 58.6,
+          "keep": 1.0,
+          "out_lang": 0.0,
+          "skill_r": 1.0,
+          "ai_ok": 0.0
+        }
+      }
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "cases": 2,
+      "ai_ok": 1.0,
+      "composite": 91.2,
+      "skill_p": 1.0,
+      "skill_r": 0.5,
+      "intent_lang": 1.0,
+      "keep": 1.0,
+      "out_lang": 1.0,
+      "invented": 0,
+      "quality_ai": 7.95,
+      "latency_p50_ms": 137077,
+      "tokens_in": 6846,
+      "tokens_out": 15751,
+      "calls": 4,
+      "by_lang": {
+        "en": {
+          "composite": 92.1,
+          "keep": 1.0,
+          "out_lang": 1.0,
+          "skill_r": 0.5,
+          "ai_ok": 1.0
+        },
+        "ary": {
+          "composite": 90.4,
+          "keep": 1.0,
+          "out_lang": 1.0,
+          "skill_r": 0.5,
+          "ai_ok": 1.0
+        }
+      }
+    }
+  },
+  "rows": {
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": [
+      {
+        "case": "en-ad",
+        "lang": "en",
+        "ai_ok": true,
+        "warnings": [],
+        "router_recall": 1.0,
+        "skill_p": 1.0,
+        "skill_r": 1.0,
+        "intent_lang": true,
+        "intent_lang_raw": "en",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": true,
+        "out_lang_raw": "en",
+        "invented": 0,
+        "quality": 7.2,
+        "quality_method": "model",
+        "latency_ms": 47655,
+        "provider_ms": 47648,
+        "input_tokens": 3260,
+        "output_tokens": 5190,
+        "calls": 2,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "optimized": "Write a Facebook advertisement for my bakery in Rabat. Include the launch date 12 June and mention the budget of 500 MAD. Keep the total word count under 80 words. Use a friendly, local tone and include a clear call to action."
+      },
+      {
+        "case": "ary-latin-ad",
+        "lang": "ary",
+        "ai_ok": true,
+        "warnings": [],
+        "router_recall": 1.0,
+        "skill_p": 1.0,
+        "skill_r": 0.5,
+        "intent_lang": true,
+        "intent_lang_raw": "ary",
+        "keep": 0.5,
+        "missing": [
+          "Fes"
+        ],
+        "out_lang": true,
+        "out_lang_raw": "ary",
+        "invented": 0,
+        "quality": 9.0,
+        "quality_method": "model",
+        "latency_ms": 44069,
+        "provider_ms": 44062,
+        "input_tokens": 3152,
+        "output_tokens": 5515,
+        "calls": 2,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "optimized": "## هدف\nبغيت إعلانا فيسبوك مختصر للملابس في فاس مع خصم 30%، يكون قصير وما يطولش بزاف.\n\n## سياق\n- المنتج: ملابس/أزياء\n- الجمهور: سكان فاس\n- الخصم: 30%\n- الطول: قصير/مختصر\n\n## القيود\n- خصم 30%\n- لا يكون طويلاً (قصر)\n\n## التسليم\nنص إعلان فيسبوك (نص أولي + عنوان) واضح ومباشر للجمهور المحلي في فاس، مع ذكر الخصم."
+      }
+    ],
+    "nvidia/nemotron-3-ultra-550b-a55b": [
+      {
+        "case": "en-ad",
+        "lang": "en",
+        "ai_ok": false,
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call)."
+        ],
+        "router_recall": 1.0,
+        "skill_p": 0.5,
+        "skill_r": 1.0,
+        "intent_lang": true,
+        "intent_lang_raw": "en",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": true,
+        "out_lang_raw": "en",
+        "invented": 0,
+        "quality": 7.7,
+        "quality_method": "heuristic",
+        "latency_ms": 120746,
+        "provider_ms": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls": 0,
+        "model": null,
+        "optimized": "## Objective\nWrite a Facebook ad for my bakery in Rabat. Budget 500 MAD, launch on 12 June, keep it under 80 words.\n\n## Instructions\n- Ask for concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Ask for 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n- Ask for one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n- Ask the user to paste the full error and the relevant code if they're missing. Never guess at code that wasn't shown.\n- Ask for the minimal fix first, with alternatives noted separately.\n\n## Constraints\n- under 80 words\n- 80 words\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Don't propose rewriting unrelated code.\n- Don't claim a fix works without a verification step.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nDeliver: advertisement. Use a clear structure suited to how it will be used.\n\n## If information is missing\nI haven't specified: brand or subject; emotion to evoke; references or anti-references; deliverable formats. Ask me briefly if it matters, otherwise state your assumption and proceed."
+      },
+      {
+        "case": "ary-latin-ad",
+        "lang": "ary",
+        "ai_ok": false,
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ],
+        "router_recall": 1.0,
+        "skill_p": 0.6666666666666666,
+        "skill_r": 1.0,
+        "intent_lang": true,
+        "intent_lang_raw": "ary",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": false,
+        "out_lang_raw": "en",
+        "invented": 0,
+        "quality": 7.6,
+        "quality_method": "heuristic",
+        "latency_ms": 120699,
+        "provider_ms": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls": 0,
+        "model": null,
+        "optimized": "## Objective\nbghit i3lan dyal facebook l mahal dyal l7wayj f Fes, tkhfid 30% had simana, ma ykounch twil bzaf.\n\n## Instructions\n- Ask for 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n- Ask for concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Ask for one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n\n## Constraints\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nDeliver: advertisement. Use a clear structure suited to how it will be used.\n\n## If information is missing\nI haven't specified: who it is for; campaign objective; target audience; budget or scale. Ask me briefly if it matters, otherwise state your assumption and proceed."
+      }
+    ],
+    "nvidia/nemotron-3.5-bolt-e4b": [
+      {
+        "case": "en-ad",
+        "lang": "en",
+        "ai_ok": true,
+        "warnings": [],
+        "router_recall": 1.0,
+        "skill_p": 1.0,
+        "skill_r": 0.5,
+        "intent_lang": true,
+        "intent_lang_raw": "en",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": true,
+        "out_lang_raw": "en",
+        "invented": 0,
+        "quality": 9.8,
+        "quality_method": "model",
+        "latency_ms": 21417,
+        "provider_ms": 21411,
+        "input_tokens": 3349,
+        "output_tokens": 1835,
+        "calls": 2,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "optimized": "Write a Facebook ad copy for a bakery in Rabat. The ad must be under 80 words. Please provide 3 distinct options, each with a one-line rationale. To write the most effective copy, I need to know the specific products being advertised, the bakery's unique selling proposition, and the desired call to action. Note that the campaign budget is 500 MAD and the launch date is 12 June."
+      },
+      {
+        "case": "ary-latin-ad",
+        "lang": "ary",
+        "ai_ok": true,
+        "warnings": [],
+        "router_recall": 1.0,
+        "skill_p": 1.0,
+        "skill_r": 1.0,
+        "intent_lang": true,
+        "intent_lang_raw": "Darija",
+        "keep": 0.5,
+        "missing": [
+          "Fes"
+        ],
+        "out_lang": true,
+        "out_lang_raw": "ary",
+        "invented": 0,
+        "quality": 9.3,
+        "quality_method": "model",
+        "latency_ms": 29206,
+        "provider_ms": 29202,
+        "input_tokens": 3155,
+        "output_tokens": 2480,
+        "calls": 2,
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "optimized": "بغيت إعلان ديال فيسبوك لمتجر عندي ف فاس. المتجر كيبيع [نوع السلعة]. عندنا تخفيض 30% هاد السيمانة. خاص الإعلان يكون قصير وما يكونش طويل بزاف. عطيني 3 خيارات ديال النص الإعلاني، وكل خيار يكون مخصص لجمهور [الجمهور المستهدف]."
+      }
+    ],
+    "nvidia/nemotron-3.5-lightning-30b-a3b": [
+      {
+        "case": "en-ad",
+        "lang": "en",
+        "ai_ok": true,
+        "warnings": [],
+        "router_recall": 1.0,
+        "skill_p": 1.0,
+        "skill_r": 0.5,
+        "intent_lang": true,
+        "intent_lang_raw": "en",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": true,
+        "out_lang_raw": "en",
+        "invented": 0,
+        "quality": 8.3,
+        "quality_method": "model",
+        "latency_ms": 107083,
+        "provider_ms": 107078,
+        "input_tokens": 3286,
+        "output_tokens": 7664,
+        "calls": 2,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "optimized": "Write a Facebook ad for my bakery in Rabat. Budget 500 MAD, launch on 12 June, keep it under 80 words. Include a friendly description of fresh pastries and coffee, and end with a clear call to action such as 'Visit us today.' Use a warm, neighborhood bakery tone. If any details are missing, please state your assumptions and proceed."
+      },
+      {
+        "case": "ary-latin-ad",
+        "lang": "ary",
+        "ai_ok": false,
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ],
+        "router_recall": 1.0,
+        "skill_p": 0.6666666666666666,
+        "skill_r": 1.0,
+        "intent_lang": true,
+        "intent_lang_raw": "ary",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": false,
+        "out_lang_raw": "en",
+        "invented": 0,
+        "quality": 7.6,
+        "quality_method": "heuristic",
+        "latency_ms": 120634,
+        "provider_ms": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls": 0,
+        "model": null,
+        "optimized": "## Objective\nbghit i3lan dyal facebook l mahal dyal l7wayj f Fes, tkhfid 30% had simana, ma ykounch twil bzaf.\n\n## Instructions\n- Ask for 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n- Ask for concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Ask for one strong concept, or two contrasting ones, each with mood, visual language and a sample execution.\n- Replace abstract adjectives in the request with concrete art-direction terms where the user's intent is clear.\n\n## Constraints\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No imitation of a living artist's signature style or another brand's campaign.\n- Keep the user's stated mood. Don't override it.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nDeliver: advertisement. Use a clear structure suited to how it will be used.\n\n## If information is missing\nI haven't specified: who it is for; campaign objective; target audience; budget or scale. Ask me briefly if it matters, otherwise state your assumption and proceed."
+      }
+    ],
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": [
+      {
+        "case": "en-ad",
+        "lang": "en",
+        "ai_ok": true,
+        "warnings": [],
+        "router_recall": 1.0,
+        "skill_p": 1.0,
+        "skill_r": 0.5,
+        "intent_lang": true,
+        "intent_lang_raw": "en",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": true,
+        "out_lang_raw": "en",
+        "invented": 0,
+        "quality": 8.8,
+        "quality_method": "model",
+        "latency_ms": 140780,
+        "provider_ms": 140774,
+        "input_tokens": 3464,
+        "output_tokens": 7705,
+        "calls": 2,
+        "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "optimized": "## Objective\nWrite a single Facebook ad for a bakery in Rabat, launching on 12 June with a budget of 500 MAD, keeping the copy under 80 words.\n\n## Context\n- Business: bakery in Rabat, Morocco\n- Platform: Facebook\n- Launch date: 12 June\n- Budget: 500 MAD\n- Maximum length: under 80 words\n\n## Instructions\n1. If any detail is missing, state your assumption briefly and proceed; do not invent a bakery name, products, audience, or results.\n2. Write Facebook ad copy (body text, with an optional headline).\n3. Keep the total copy under 80 words.\n4. Include one clear call to action.\n5. Do not invent claims, awards, statistics, or testimonials.\n\n## Constraints\n- Under 80 words\n- Facebook ad\n- Bakery in Rabat\n- Launch date: 12 June\n- Budget: 500 MAD\n\n## Output\nDeliver the ad copy. Label an optional headline as \"Headline.\" End with a one-line \"Assumptions\" note listing what you assumed about products, audience, language, and call to action."
+      },
+      {
+        "case": "ary-latin-ad",
+        "lang": "ary",
+        "ai_ok": true,
+        "warnings": [],
+        "router_recall": 1.0,
+        "skill_p": 1.0,
+        "skill_r": 0.5,
+        "intent_lang": true,
+        "intent_lang_raw": "ary",
+        "keep": 1.0,
+        "missing": [],
+        "out_lang": true,
+        "out_lang_raw": "ary",
+        "invented": 0,
+        "quality": 7.1,
+        "quality_method": "model",
+        "latency_ms": 133374,
+        "provider_ms": 133369,
+        "input_tokens": 3382,
+        "output_tokens": 8046,
+        "calls": 2,
+        "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+        "optimized": "## objective\nKteb liya i3lan Facebook l m7al dyal l7wayj f Fes, b 30% tkhfid had simana, w ma ykounch twil bzaf.\n\n## context\n- L mahal: l7wayj f Fes.\n- L 3rad: tkhfid 30% had simana.\n- L platform: Facebook.\n- L gha: Darija (assume Darija illa qelt liya khlif).\n\n## instructions\n- Kteb i3lan Facebook qsir w jadid, ma ykounch twil bzaf.\n- Dik l tkhfid 30% w had simana b clarity.\n- Dir 3 ila 5 options dyal headlines, klla wahed b angle mkhalef, w bach tdir wahed rationale sghira (sedd khat) l klla wahed.\n- Mashi bghit introductions twila wla role-play. Kteb b straight.\n\n## constraints\n- Ma ykounch twil bzaf.\n- Tkhfid 30% had simana (hdded l number b dyalha).\n- L mahal f Fes.\n- Platform: Facebook.\n- Mashi tkheddem claims msubba7a wla statistics makaynch.\n\n## output\n- Numbered list: 3 ila 5 options dyal l i3lan.\n- Klla option: headline + body copy (qsir) + wahed rationale sghira.\n- Wahed primary call to action l klla option."
+      }
+    ]
+  }
+}

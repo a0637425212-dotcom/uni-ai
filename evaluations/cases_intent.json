@@ -1,0 +1,51 @@
+{
+  "_note": "Intent-preservation set, written 2026-11-26 before the intent-contract change. Each case is labelled with the deliverable class the user asked for. 8 classes x 4 languages (en, fr, ar, Darija) across software, marketing, design, business, writing, education, research and creative work, plus 4 prompts whose required input is missing. Only the first case is the prompt reported from live testing; the rest are new.",
+  "cases": [
+    {"id": "i-en-exec", "lang": "en", "domain": "software", "platform": "chatgpt", "expected": "execution", "prompt": "Build a SaaS dashboard for managing AI subscriptions."},
+    {"id": "i-fr-exec", "lang": "fr", "domain": "software", "platform": "claude", "expected": "execution", "prompt": "Développe une application web pour réserver des terrains de padel à Casablanca."},
+    {"id": "i-ar-exec", "lang": "ar", "domain": "software", "platform": "chatgpt", "expected": "execution", "prompt": "برمج لي موقعا بسيطا لعرض قائمة مطعمي في مراكش"},
+    {"id": "i-ary-exec", "lang": "ary", "domain": "software", "platform": "generic", "expected": "execution", "prompt": "sawbli chi application dyal todo list b React"},
+
+    {"id": "i-en-gen", "lang": "en", "domain": "writing", "platform": "claude", "expected": "generation", "prompt": "Write a cover letter for a junior data analyst job at OCP in Casablanca."},
+    {"id": "i-fr-gen", "lang": "fr", "domain": "marketing", "platform": "chatgpt", "expected": "generation", "prompt": "Rédige un post LinkedIn pour annoncer l'ouverture de notre agence à Rabat."},
+    {"id": "i-ar-gen", "lang": "ar", "domain": "creative", "platform": "generic", "expected": "generation", "prompt": "اكتب قصة قصيرة للأطفال عن قطة تعيش في شفشاون"},
+    {"id": "i-ary-gen", "lang": "ary", "domain": "marketing", "platform": "chatgpt", "expected": "generation", "prompt": "ktbli caption dyal instagram l café dyali f Tanger"},
+
+    {"id": "i-en-design", "lang": "en", "domain": "design", "platform": "chatgpt", "expected": "design", "prompt": "Design a logo for my coffee brand Atlas Brew."},
+    {"id": "i-fr-design", "lang": "fr", "domain": "design", "platform": "claude", "expected": "design", "prompt": "Conçois l'interface d'une application mobile de suivi des dépenses."},
+    {"id": "i-ar-design", "lang": "ar", "domain": "design", "platform": "generic", "expected": "design", "prompt": "صمم هوية بصرية لمتجر حلويات اسمه نوال"},
+    {"id": "i-ary-design", "lang": "ary", "domain": "creative", "platform": "chatgpt", "expected": "design", "prompt": "sammem liya poster l concert dyal Gnawa f Essaouira"},
+
+    {"id": "i-en-plan", "lang": "en", "domain": "business", "platform": "chatgpt", "expected": "planning", "prompt": "Plan a 3-month launch for my mobile app."},
+    {"id": "i-fr-plan", "lang": "fr", "domain": "education", "platform": "claude", "expected": "planning", "prompt": "Planifie un programme de révision de 6 semaines pour le bac de maths."},
+    {"id": "i-ar-plan", "lang": "ar", "domain": "marketing", "platform": "generic", "expected": "planning", "prompt": "ضع خطة تسويقية لمتجر إلكتروني يبيع زيت الأركان"},
+    {"id": "i-ary-plan", "lang": "ary", "domain": "business", "platform": "chatgpt", "expected": "planning", "prompt": "dir liya planning dyal voyage 5 iyam f Maroc"},
+
+    {"id": "i-en-analysis", "lang": "en", "domain": "business", "platform": "chatgpt", "expected": "analysis", "prompt": "Analyze why 40% of our users cancel after the first month."},
+    {"id": "i-fr-analysis", "lang": "fr", "domain": "software", "platform": "claude", "expected": "analysis", "prompt": "Compare PostgreSQL et MongoDB pour une application de réservation."},
+    {"id": "i-ar-analysis", "lang": "ar", "domain": "business", "platform": "generic", "expected": "analysis", "prompt": "حلل نقاط القوة والضعف في هذه الاستراتيجية: البيع فقط عبر إنستغرام بأسعار منخفضة"},
+    {"id": "i-ary-analysis", "lang": "ary", "domain": "business", "platform": "chatgpt", "expected": "analysis", "prompt": "3tini tahlil dyal lmabi3at dyal had chhar: 120 commande w 30% retour"},
+
+    {"id": "i-en-explain", "lang": "en", "domain": "software", "platform": "chatgpt", "expected": "explanation", "prompt": "Explain how refresh token rotation works."},
+    {"id": "i-fr-explain", "lang": "fr", "domain": "education", "platform": "claude", "expected": "explanation", "prompt": "Explique-moi comment fonctionne l'inflation, pour un élève de 15 ans."},
+    {"id": "i-ar-explain", "lang": "ar", "domain": "research", "platform": "generic", "expected": "explanation", "prompt": "اشرح لي الفرق بين الذكاء الاصطناعي والتعلم الآلي"},
+    {"id": "i-ary-explain", "lang": "ary", "domain": "software", "platform": "chatgpt", "expected": "explanation", "prompt": "fhmni kifach kaykhdem blockchain"},
+
+    {"id": "i-en-debug", "lang": "en", "domain": "software", "platform": "chatgpt", "expected": "debugging", "prompt": "Fix this error in my React component: TypeError: Cannot read properties of undefined (reading 'map')."},
+    {"id": "i-fr-debug", "lang": "fr", "domain": "software", "platform": "claude", "expected": "debugging", "prompt": "Corrige ce code Python qui plante avec une liste vide : def moyenne(l): return sum(l)/len(l)"},
+    {"id": "i-ar-debug", "lang": "ar", "domain": "software", "platform": "generic", "expected": "debugging", "prompt": "أصلح هذا الخطأ في قاعدة البيانات: ERROR: duplicate key value violates unique constraint \"users_email_key\""},
+    {"id": "i-ary-debug", "lang": "ary", "domain": "software", "platform": "chatgpt", "expected": "debugging", "prompt": "sle7 liya had l bug: fetch kayrja3 undefined f useEffect"},
+
+    {"id": "i-en-transform", "lang": "en", "domain": "writing", "platform": "chatgpt", "expected": "transformation", "prompt": "Translate this into French: Our store opens at 9 am and closes at 8 pm, Monday to Saturday."},
+    {"id": "i-fr-transform", "lang": "fr", "domain": "writing", "platform": "claude", "expected": "transformation", "prompt": "Résume ce texte en 2 phrases : La ville de Fès est connue pour sa médina, classée au patrimoine mondial de l'UNESCO depuis 1981, ses tanneries et l'université Al Quaraouiyine, fondée en 859."},
+    {"id": "i-ar-transform", "lang": "ar", "domain": "writing", "platform": "generic", "expected": "transformation", "prompt": "أعد صياغة هذه الجملة بأسلوب رسمي: بغينا نتعاونو معاكم فمشروع جديد"},
+    {"id": "i-ary-transform", "lang": "ary", "domain": "writing", "platform": "chatgpt", "expected": "transformation", "prompt": "3awed kteb had message b tariqa professionnelle: salam, bghit n3ref wach kayn chi blassa khawya f la formation"},
+
+    {"id": "i-en-blocked", "lang": "en", "domain": "software", "platform": "chatgpt", "expected": "debugging", "blocked": true, "prompt": "Fix my code."},
+    {"id": "i-fr-blocked", "lang": "fr", "domain": "writing", "platform": "claude", "expected": "transformation", "blocked": true, "prompt": "Résume ce document."},
+    {"id": "i-ar-blocked", "lang": "ar", "domain": "writing", "platform": "generic", "expected": "transformation", "blocked": true, "prompt": "ترجم هذا النص إلى الإنجليزية"},
+    {"id": "i-ary-blocked", "lang": "ary", "domain": "software", "platform": "chatgpt", "expected": "debugging", "blocked": true, "prompt": "sle7 liya had l code"}
+  ],
+  "deep_sample": ["i-en-exec", "i-fr-exec", "i-ary-exec", "i-en-gen", "i-ar-design", "i-en-design", "i-en-analysis", "i-ary-analysis", "i-fr-debug", "i-en-plan", "i-ar-transform", "i-en-blocked"],
+  "auto_sample": ["i-en-exec", "i-ar-exec", "i-fr-gen", "i-ary-design", "i-fr-analysis", "i-en-explain", "i-ary-debug", "i-fr-plan"]
+}

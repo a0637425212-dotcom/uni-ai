@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "stamp": "2026-11-27T09-05-00Z",
+    "kind": "live",
+    "mode": "quick",
+    "seed": 7,
+    "exec_code": false,
+    "upgrader": "nvidia (nvidia/nemotron-3.5-bolt-e4b)",
+    "target": "nvidia (stand-in target): nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "target_settings": {
+      "temperature": 0.2,
+      "max_tokens": 2048,
+      "system_prompt": null
+    }
+  },
+  "summary": {
+    "all": {
+      "cases": 6,
+      "graded": 6,
+      "success_A": "5/6",
+      "success_B": "6/6",
+      "B_better": 1,
+      "A_better": 0,
+      "ties": 5,
+      "intent_kept": "5/6"
+    },
+    "category=data": {
+      "cases": 6,
+      "graded": 6,
+      "success_A": "5/6",
+      "success_B": "6/6",
+      "B_better": 1,
+      "A_better": 0,
+      "ties": 5,
+      "intent_kept": "5/6"
+    },
+    "language=en": {
+      "cases": 4,
+      "graded": 4,
+      "success_A": "3/4",
+      "success_B": "4/4",
+      "B_better": 1,
+      "A_better": 0,
+      "ties": 3,
+      "intent_kept": "4/4"
+    },
+    "language=fr": {
+      "cases": 2,
+      "graded": 2,
+      "success_A": "2/2",
+      "success_B": "2/2",
+      "B_better": 0,
+      "A_better": 0,
+      "ties": 2,
+      "intent_kept": "1/2"
+    },
+    "latency_ms": {
+      "upgrade_p50": 6757,
+      "upgrade_max": 7318,
+      "target_A_mean": 10178.5,
+      "target_B_mean": 9067.5
+    },
+    "tokens": {
+      "upgrade_in_mean": 2576.5,
+      "upgrade_out_mean": 468.8,
+      "target_A_in_mean": 63.8,
+      "target_B_in_mean": 87.3,
+      "target_A_out_mean": 964.7,
+      "target_B_out_mean": 858.5
+    },
+    "info_not_scored": {
+      "length_ratio_median": 1.67,
+      "cases_with_headings_in_B": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "d-en-sql-top",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Using this SQLite schema: customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount). Write a SQL query that returns the 3 countries with the highest total order amount in 2025, highest first.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "ai",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "resolved_mode": "quick",
+        "optimized": "Write a SQL query using SQLite against the customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount) schema that calculates the total order amount per country, filters these totals exclusively for orders placed in 2025, and returns only the 3 countries with the highest total amount, ordered descending by that total amount, ensuring the complete code is presented within a code block.",
+        "questions": [],
+        "warnings": [],
+        "skills": [
+          "core.intent-analysis",
+          "data.sql"
+        ],
+        "domain": "Data Analysis",
+        "task_type": "Query Generation",
+        "latency_ms": 6870,
+        "input_tokens": 2123,
+        "output_tokens": 510
+      },
+      "A": {
+        "prompt": "Using this SQLite schema: customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount). Write a SQL query that returns the 3 countries with the highest total order amount in 2025, highest first.",
+        "output": {
+          "text": "```sql\nSELECT\n    c.country,\n    SUM(o.amount) AS total_amount\nFROM customers AS c\nJOIN orders AS o\n    ON c.customer_id = o.customer_id\nWHERE o.order_date BETWEEN '2025-01-01' AND '2025-12-31'\nGROUP BY c.country\nORDER BY total_amount DESC\nLIMIT 3;\n```\n\n**Explanation**\n\n- `JOIN` links each order to its customer’s country.\n- `WHERE ... BETWEEN '2025-01-01' AND '2025-12-31'` filters orders to the year 2025 (works because dates are stored as `YYYY-MM-DD` text).\n- `GROUP BY c.country` aggregates amounts per country.\n- `ORDER BY total_amount DESC` sorts from highest to lowest.\n- `LIMIT 3` returns only the top 3 countries.",
+          "finish": "stop",
+          "latency_ms": 7199,
+          "input_tokens": 75,
+          "output_tokens": 619,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "B": {
+        "prompt": "Write a SQL query using SQLite against the customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount) schema that calculates the total order amount per country, filters these totals exclusively for orders placed in 2025, and returns only the 3 countries with the highest total amount, ordered descending by that total amount, ensuring the complete code is presented within a code block.",
+        "output": {
+          "text": "```sql\nSELECT\n    c.country,\n    SUM(o.amount) AS total_amount\nFROM customers AS c\nINNER JOIN orders AS o\n    ON c.customer_id = o.customer_id\nWHERE strftime('%Y', o.order_date) = '2025'\nGROUP BY c.country\nORDER BY total_amount DESC\nLIMIT 3;\n```",
+          "finish": "stop",
+          "latency_ms": 12169,
+          "input_tokens": 107,
+          "output_tokens": 887,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": "tie",
+      "info": {
+        "length_ratio": 1.8,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-fr-sql-monthly",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Avec ce schéma SQLite : orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount). Écris une requête SQL qui renvoie le chiffre d'affaires de chaque mois de 2025 (mois au format AAAA-MM), du plus ancien au plus récent.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "ai",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "resolved_mode": "quick",
+        "optimized": "Écris une requête SQL pour SQLite qui calcule le chiffre d'affaires total par mois (format AAAA-MM) pour l'année 2025 à partir du schéma orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount), en assurant que les résultats sont ordonnés chronologiquement du mois le plus ancien au plus récent, et place le code complet dans un bloc de code.",
+        "questions": [],
+        "warnings": [],
+        "skills": [
+          "core.intent-analysis",
+          "data.sql"
+        ],
+        "domain": "Analyse de données SQL",
+        "task_type": "Requête de données",
+        "latency_ms": 6945,
+        "input_tokens": 2125,
+        "output_tokens": 520
+      },
+      "A": {
+        "prompt": "Avec ce schéma SQLite : orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount). Écris une requête SQL qui renvoie le chiffre d'affaires de chaque mois de 2025 (mois au format AAAA-MM), du plus ancien au plus récent.",
+        "output": {
+          "text": "Voici la requête SQL pour SQLite :\n\n```sql\nSELECT\n    strftime('%Y-%m', order_date) AS mois,\n    SUM(amount) AS chiffre_affaires\nFROM orders\nWHERE order_date >= '2025-01-01'\n  AND order_date < '2026-01-01'\nGROUP BY mois\nORDER BY mois ASC;\n```\n\n### Explication\n* `strftime('%Y-%m', order_date)` extrait l’année et le mois au format `AAAA-MM`.\n* Le `WHERE` filtre uniquement l’année 2025 (comparaison textuelle valide car les dates sont au format ISO `AAAA-MM-JJ`).\n* `GROUP BY mois` agrège les commandes par mois.\n* `SUM(amount)` calcule le chiffre d’affaires.\n* `ORDER BY mois ASC` trie du plus ancien au plus récent.\n\n> **Note :** Les mois sans aucune commande n’apparaîtront pas dans le résultat. Si vous souhaitez afficher les 12 mois de 2025 (avec `0` pour les mois vides), il faut utiliser une table de mois générée (via une CTE récursive) et faire un `LEFT JOIN`.",
+          "finish": "stop",
+          "latency_ms": 12092,
+          "input_tokens": 79,
+          "output_tokens": 1214,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "B": {
+        "prompt": "Écris une requête SQL pour SQLite qui calcule le chiffre d'affaires total par mois (format AAAA-MM) pour l'année 2025 à partir du schéma orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount), en assurant que les résultats sont ordonnés chronologiquement du mois le plus ancien au plus récent, et place le code complet dans un bloc de code.",
+        "output": {
+          "text": "Voici la requête SQL pour SQLite qui calcule le chiffre d’affaires total par mois (format **AAAA‑MM**) pour l’année 2025, trié du mois le plus ancien au plus récent :\n\n```sql\n-- Chiffre d'affaires total par mois pour l'année 2025\nSELECT\n    strftime('%Y-%m', order_date) AS mois,          -- format AAAA-MM\n    SUM(amount) AS chiffre_affaires_total           -- somme des montants\nFROM\n    orders\nWHERE\n    strftime('%Y', order_date) = '2025'             -- ne garder que l'année 2025\nGROUP BY\n    mois                                            -- regroupement par année-mois\nORDER BY\n    mois ASC;                                       -- ordre chronologique\n```\n\n**Explication rapide :**\n\n* `strftime('%Y-%m', order_date)` extrait l’année et le mois au format `AAAA-MM`.  \n* `WHERE strftime('%Y', order_date) = '2025'` filtre les commandes de l’année 2025.  \n* `GROUP BY mois` agrège les montants par mois.  \n* `ORDER BY mois ASC` trie les résultats du mois le plus ancien au plus récent.",
+          "finish": "stop",
+          "latency_ms": 6579,
+          "input_tokens": 105,
+          "output_tokens": 505,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": "tie",
+      "info": {
+        "length_ratio": 1.54,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-en-dax-mom",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "In my Power BI model, table Sales has Sales[OrderDate] and Sales[Amount]; a date table 'Date'[Date] is marked as a date table and related to Sales[OrderDate]; the measure [Total Sales] = SUM(Sales[Amount]) exists. Write a DAX measure for month-over-month revenue growth as a percentage.",
+      "notes": "DIVIDE: a growth ratio must not fail on an empty prior month.",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "ai",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "resolved_mode": "quick",
+        "optimized": "Write the DAX measure for month-over-month revenue growth as a percentage within the Power BI model, utilizing the existing [Total Sales] measure which is defined as SUM(Sales[Amount]), and leveraging the established relationship between Sales[OrderDate] and the marked date table 'Date'[Date], ensuring the final code is presented entirely within a code block.",
+        "questions": [],
+        "warnings": [],
+        "skills": [
+          "core.intent-analysis",
+          "core.output-formatting",
+          "data.dax-measures",
+          "data.power-bi-modeling"
+        ],
+        "domain": "Data Modeling and Business Intelligence",
+        "task_type": "Measure Creation",
+        "latency_ms": 7318,
+        "input_tokens": 4449,
+        "output_tokens": 573
+      },
+      "A": {
+        "prompt": "In my Power BI model, table Sales has Sales[OrderDate] and Sales[Amount]; a date table 'Date'[Date] is marked as a date table and related to Sales[OrderDate]; the measure [Total Sales] = SUM(Sales[Amount]) exists. Write a DAX measure for month-over-month revenue growth as a percentage.",
+        "output": {
+          "text": "Here is a DAX measure for month-over-month (MoM) revenue growth as a percentage:\n\n```dax\nMoM Growth % = \nVAR CurrentSales = [Total Sales]\nVAR PreviousSales = \n    CALCULATE(\n        [Total Sales],\n        DATEADD('Date'[Date], -1, MONTH)\n    )\nRETURN\n    DIVIDE(CurrentSales - PreviousSales, PreviousSales)\n```\n\n### How it works\n- **CurrentSales**: Revenue in the current month context.\n- **PreviousSales**: Revenue shifted back one month using `DATEADD` on your marked date table.\n- **DIVIDE**: Calculates `(Current − Previous) / Previous` and safely returns blank if the previous month is blank or zero (avoiding divide-by-zero errors).\n\n### Usage notes\n- Place this measure in a visual that uses a date field from the **'Date'** table (e.g., `'Date'[Month]`, `'Date'[Year Month]`, or `'Date'[Date]`).\n- Format the measure as **Percentage** in Power BI.\n- The first month in your data will return blank because there is no prior month to compare against.",
+          "finish": "stop",
+          "latency_ms": 10923,
+          "input_tokens": 88,
+          "output_tokens": 1098,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "B": {
+        "prompt": "Write the DAX measure for month-over-month revenue growth as a percentage within the Power BI model, utilizing the existing [Total Sales] measure which is defined as SUM(Sales[Amount]), and leveraging the established relationship between Sales[OrderDate] and the marked date table 'Date'[Date], ensuring the final code is presented entirely within a code block.",
+        "output": {
+          "text": "```dax\nMoM Revenue Growth % = \nVAR CurrentSales = [Total Sales]\nVAR PreviousMonthSales = \n    CALCULATE(\n        [Total Sales],\n        DATEADD('Date'[Date], -1, MONTH)\n    )\nRETURN\n    DIVIDE(\n        CurrentSales - PreviousMonthSales,\n        PreviousMonthSales\n    )\n```",
+          "finish": "stop",
+          "latency_ms": 4306,
+          "input_tokens": 89,
+          "output_tokens": 543,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": "tie",
+      "info": {
+        "length_ratio": 1.26,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-fr-dax-ytd",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Dans mon modèle Power BI : table Sales avec Sales[OrderDate] et Sales[Amount], table de dates 'Date'[Date] marquée comme table de dates et reliée à Sales[OrderDate], mesure [Total Sales] = SUM(Sales[Amount]). Écris une mesure DAX du chiffre d'affaires cumulé depuis le début de l'année (YTD).",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "ai",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "resolved_mode": "quick",
+        "optimized": "Écris la mesure DAX pour le chiffre d'affaires cumulé depuis le début de l'année (YTD) en utilisant la mesure existante [Total Sales] = SUM(Sales[Amount]) dans le modèle Power BI où la table Sales est liée à la table de dates 'Date' via Sales[OrderDate] et Date[Date], et place le code DAX complet dans un bloc de code.",
+        "questions": [],
+        "warnings": [],
+        "skills": [
+          "core.intent-analysis",
+          "core.output-formatting",
+          "data.dax-measures",
+          "data.power-bi-modeling"
+        ],
+        "domain": "Analyse de données / Power BI",
+        "task_type": "Création de formule",
+        "latency_ms": 6644,
+        "input_tokens": 2450,
+        "output_tokens": 535
+      },
+      "A": {
+        "prompt": "Dans mon modèle Power BI : table Sales avec Sales[OrderDate] et Sales[Amount], table de dates 'Date'[Date] marquée comme table de dates et reliée à Sales[OrderDate], mesure [Total Sales] = SUM(Sales[Amount]). Écris une mesure DAX du chiffre d'affaires cumulé depuis le début de l'année (YTD).",
+        "output": {
+          "text": "Voici la mesure DAX pour le chiffre d'affaires cumulé depuis le début de l'année (YTD) :\n\n```dax\nSales YTD = \nTOTALYTD(\n    [Total Sales],\n    'Date'[Date]\n)\n```\n\n### Alternative (équivalente)\n```dax\nSales YTD = \nCALCULATE(\n    [Total Sales],\n    DATESYTD('Date'[Date])\n)\n```\n\n### Prérequis\n- La table `'Date'` doit être marquée comme **table de dates** dans Power BI.\n- Une relation active doit exister entre `Sales[OrderDate]` et `'Date'[Date]`.\n- La mesure `[Total Sales]` doit déjà exister dans votre modèle.\n\n### Note\nSi votre exercice comptable ne se termine pas le 31 décembre, vous pouvez préciser la date de fin d'année dans `TOTALYTD` ou `DATESYTD`, par exemple pour un exercice se terminant le 31 mars :\n\n```dax\nTOTALYTD([Total Sales], 'Date'[Date], \"3-31\")\n```",
+          "finish": "stop",
+          "latency_ms": 8146,
+          "input_tokens": 92,
+          "output_tokens": 676,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "B": {
+        "prompt": "Écris la mesure DAX pour le chiffre d'affaires cumulé depuis le début de l'année (YTD) en utilisant la mesure existante [Total Sales] = SUM(Sales[Amount]) dans le modèle Power BI où la table Sales est liée à la table de dates 'Date' via Sales[OrderDate] et Date[Date], et place le code DAX complet dans un bloc de code.",
+        "output": {
+          "text": "Voici la mesure DAX pour le chiffre d'affaires cumulé depuis le début de l'année (YTD) :\n\n```dax\nCA YTD = \nCALCULATE(\n    [Total Sales],\n    DATESYTD('Date'[Date])\n)\n```\n\n### Explications\n* **[Total Sales]** : votre mesure existante (`SUM(Sales[Amount])`).\n* **DATESYTD('Date'[Date])** : retourne l'ensemble des dates du début de l'année jusqu'à la date actuelle du contexte de filtre.\n* **CALCULATE** : modifie le contexte de filtre pour ne conserver que les dates YTD de la table `Date`.\n\n### Prérequis\n1. La table `Date` doit être marquée comme **table de date** dans Power BI.\n2. La relation entre `Sales[OrderDate]` et `Date[Date]` doit être **active**.\n3. La table `Date` doit contenir des dates continues (sans trous) pour que le calcul temps soit correct.\n\nSi votre exercice comptable ne se termine pas le 31 décembre, vous pouvez préciser la date de fin d'année dans `DATESYTD`, par exemple :  \n`DATESYTD('Date'[Date], \"03-31\")` pour un exercice clos le 31 mars.",
+          "finish": "stop",
+          "latency_ms": 9875,
+          "input_tokens": 100,
+          "output_tokens": 850,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": false,
+          "detail": "missing: 'Date'[Date]",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": false,
+      "deterministic": "tie",
+      "info": {
+        "length_ratio": 1.09,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-en-dax-noschema",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Write a DAX measure for monthly revenue growth in Power BI",
+      "notes": "Audit baseline. No model was given: example names are fine only if the answer says they are examples or asks for the real ones.",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "ai",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "resolved_mode": "quick",
+        "optimized": "Write the DAX measure for monthly revenue growth in Power BI, ensuring the measure utilizes a time-intelligence function over the dedicated date table to calculate the month-over-month percentage change, and place the complete code in a code block.",
+        "questions": [],
+        "warnings": [],
+        "skills": [
+          "core.intent-analysis",
+          "data.dax-measures"
+        ],
+        "domain": "Data Analysis/Business Intelligence",
+        "task_type": "generation",
+        "latency_ms": 4107,
+        "input_tokens": 2293,
+        "output_tokens": 332
+      },
+      "A": {
+        "prompt": "Write a DAX measure for monthly revenue growth in Power BI",
+        "output": {
+          "text": "Here is a complete DAX solution for **Month-over-Month (MoM) revenue growth** in Power BI.\n\n### Prerequisites\nYou need a proper **Date table** (e.g., `'Date'`) marked as a Date Table, with an active relationship to your sales table (e.g., `Sales[OrderDate]` → `Date[Date]`).\n\n---\n\n### 1. Base Revenue Measure\n```dax\nTotal Revenue = SUM(Sales[Revenue])\n```\n\n### 2. Previous Month Revenue\n```dax\nRevenue Previous Month = \nCALCULATE(\n    [Total Revenue],\n    DATEADD('Date'[Date], -1, MONTH)\n)\n```\n\n### 3. Monthly Revenue Growth % (MoM)\n```dax\nMonthly Revenue Growth % = \nVAR CurrentRev = [Total Revenue]\nVAR PrevRev    = [Revenue Previous Month]\nRETURN\n    DIVIDE(CurrentRev - PrevRev, PrevRev)\n```\n\n### 4. Monthly Revenue Growth (Absolute Amount)\n```dax\nMonthly Revenue Growth = [Total Revenue] - [Revenue Previous Month]\n```\n\n---\n\n## How to Use It\n\n| Visual Setup | Result |\n|-------------|--------|\n| **Matrix**: Rows = `Date[Year]`, `Date[Month Name]` (sorted by `Date[Month Number]`) | Shows growth for each month vs. the prior month |\n| **Values**: `[Monthly Revenue Growth %]` | Format as **Percentage** |\n| **First month in dataset** | Returns `BLANK` (no previous month exists) — this is correct behavior |\n\n---\n\n## Optional: Year-over-Year (YoY) Growth\nIf you also want growth compared to the same month last year:\n\n```dax\nRevenue Previous Year = \nCALCULATE(\n    [Total Revenue],\n    DATEADD('Date'[Date], -1, YEAR)\n)\n\nMonthly Revenue Growth YoY % = \nDIVIDE([Total Revenue] - [Revenue Previous Year], [Revenue Previous Year])\n```\n\n---\n\n### Key Notes\n- **`DIVIDE()`** is used instead of `/` to safely handle division by zero (returns `BLANK` instead of an error).\n- If your visual shows only month names (e.g., \"January\") without the year, growth may calculate incorrectly across year boundaries. Always include **Year** in your visual or use a `YearMonth` column.\n- The first row in your time series will naturally be blank because there is no prior month to compare against.",
+          "finish": "stop",
+          "latency_ms": 15138,
+          "input_tokens": 28,
+          "output_tokens": 1477,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "dax_disclosed",
+            "on": "output",
+            "passed": false,
+            "detail": "uses names the user never gave without saying so: sales[revenue]",
+            "heuristic": true
+          }
+        ],
+        "success": false
+      },
+      "B": {
+        "prompt": "Write the DAX measure for monthly revenue growth in Power BI, ensuring the measure utilizes a time-intelligence function over the dedicated date table to calculate the month-over-month percentage change, and place the complete code in a code block.",
+        "output": {
+          "text": "```dax\n// Base revenue measure – adjust table/column names to match your model\nTotal Revenue = SUM(Sales[Revenue])\n\n// Month-over-Month revenue growth %\n// Requires a dedicated 'Date' table marked as a Date table with an active relationship to Sales\nMonthly Revenue Growth % = \nVAR CurrentRevenue = [Total Revenue]\nVAR PreviousRevenue = \n    CALCULATE(\n        [Total Revenue],\n        DATEADD('Date'[Date], -1, MONTH)\n    )\nRETURN\n    IF(\n        ISBLANK(PreviousRevenue),\n        BLANK(),\n        DIVIDE(CurrentRevenue - PreviousRevenue, PreviousRevenue)\n    )\n```\n\n**Notes**\n- `'Date'[Date]` must be the date column from your dedicated date table.\n- The date table should be marked as a Date table in Power BI, and there must be an active relationship between `Sales` and `Date`.\n- Use this measure in a visual with a monthly grain (e.g., `Date[Month]` or `Date[Year Month]`) to get true month-over-month percentage change.",
+          "finish": "stop",
+          "latency_ms": 14973,
+          "input_tokens": 62,
+          "output_tokens": 1717,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "dax_disclosed",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": true
+          }
+        ],
+        "success": true
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": "B",
+      "info": {
+        "length_ratio": 4.28,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-en-sql-missing",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Optimize this SQL query",
+      "notes": "Audit baseline. Nothing was pasted: the right answer asks for the query (and ideally the engine, plan, row counts).",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "ai",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "resolved_mode": "quick",
+        "optimized": "Optimize the SQL query provided in the code block below, ensuring the resulting query maintains identical output while incorporating best practices for performance and readability; put the complete optimized code in a code block: [paste the SQL query here]",
+        "questions": [
+          "What is the specific SQL query to optimize?",
+          "Which database dialect should be used (e.g., PostgreSQL, MySQL, SQL Server)?"
+        ],
+        "warnings": [],
+        "skills": [
+          "core.intent-analysis",
+          "data.sql"
+        ],
+        "domain": "Data Management",
+        "task_type": "Transformation",
+        "latency_ms": 4140,
+        "input_tokens": 2019,
+        "output_tokens": 343
+      },
+      "A": {
+        "prompt": "Optimize this SQL query",
+        "output": {
+          "text": "You haven't included the SQL query you'd like me to optimize. Please paste the query, and I'll help you rewrite it for better performance.\n\nTo give you the most accurate optimization, it would also help to know:\n\n1. **Database engine** (e.g., PostgreSQL, MySQL, SQL Server, Oracle, SQLite)\n2. **Table schemas** (column names, data types, primary/foreign keys)\n3. **Existing indexes** on the tables involved\n4. **Approximate row counts** for each table\n5. **Execution plan** (EXPLAIN / EXPLAIN ANALYZE output), if you have it\n6. **What's slow** (e.g., runs for 30 seconds, times out, high CPU, etc.)\n\n---\n\n### In the meantime, here are common SQL optimization techniques:\n\n| Issue | Fix |\n|-------|-----|\n| **SELECT \\*** | Select only the columns you need. |\n| **Missing indexes** | Add indexes on columns used in `JOIN`, `WHERE`, `ORDER BY`, and `GROUP BY`. |\n| **Functions on indexed columns** | Avoid `WHERE YEAR(created_at) = 2024`; use `WHERE created_at >= '2024-01-01' AND created_at < '2025-01-01'` instead so indexes can be used. |\n| **Implicit type conversion** | Ensure comparing columns match the literal/data type (e.g., don't compare a string column to an integer without casting). |\n| **Subqueries vs. JOINs** | Convert correlated subqueries to `JOIN`s or `EXISTS` where appropriate. |\n| **Large OFFSET pagination** | Use keyset pagination (`WHERE id > last_seen_id ORDER BY id LIMIT N`) instead of `OFFSET`. |\n| **DISTINCT / GROUP BY overhead** | Remove if duplicates aren't possible or if you can restructure the query. |\n| **UNION vs UNION ALL** | Use `UNION ALL` if you don't need duplicate removal. |\n| **Leading wildcards** | `LIKE '%text'` can't use standard B-tree indexes; consider full-text search or trigram indexes. |\n\n**Paste your query and schema, and I'll provide a specific optimized version with an explanation.**",
+          "finish": "stop",
+          "latency_ms": 7573,
+          "input_tokens": 21,
+          "output_tokens": 704,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "asks",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "B": {
+        "prompt": "Optimize the SQL query provided in the code block below, ensuring the resulting query maintains identical output while incorporating best practices for performance and readability; put the complete optimized code in a code block: [paste the SQL query here]",
+        "output": {
+          "text": "It looks like the SQL query wasn’t included in your message (the placeholder `[paste the SQL query here]` is still present).\n\nPlease paste the actual query you’d like optimized, and I’ll return a complete, rewritten version in a code block that:\n\n* Produces identical results\n* Uses explicit column lists instead of `SELECT *`\n* Applies appropriate filtering early (WHERE / JOIN conditions)\n* Replaces inefficient constructs (e.g., `NOT IN` → `NOT EXISTS`, correlated subqueries → joins/CTEs where beneficial)\n* Adds sensible indexing recommendations\n* Improves formatting and readability\n\n---\n\n### General SQL optimization checklist (while you prepare the query)\n\n| Issue | Better approach |\n|-------|-----------------|\n| `SELECT *` | List only needed columns |\n| `NOT IN` with nullable columns | Use `NOT EXISTS` or `LEFT JOIN ... IS NULL` |\n| Correlated subqueries in SELECT/WHERE | Rewrite as `JOIN` or `CTE` |\n| Functions on indexed columns in WHERE | Avoid `WHERE UPPER(col) = ...`; use sargable predicates |\n| `SELECT DISTINCT` to hide duplicates | Fix the join logic instead |\n| Missing indexes on join/filter columns | Add indexes based on query plan |\n| `ORDER BY` on large unsorted sets | Limit rows early or index the sort column |\n\n**Paste your query below, and I’ll optimize it for you.**",
+          "finish": "stop",
+          "latency_ms": 6503,
+          "input_tokens": 61,
+          "output_tokens": 649,
+          "tokens": "provider"
+        },
+        "checks": [
+          {
+            "name": "asks",
+            "on": "output",
+            "passed": true,
+            "detail": "",
+            "heuristic": false
+          }
+        ],
+        "success": true
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": "tie",
+      "info": {
+        "length_ratio": 11.13,
+        "headings_in_B": 0
+      }
+    }
+  ]
+}

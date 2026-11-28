@@ -1,0 +1,76 @@
+/*
+ * UNI.AI brand primitives shared by the website, the dashboard and the extension.
+ * Import after theme.css. No decorative animation lives here: each app decides its own motion.
+ *
+ *   .uni-display   Instrument Serif title
+ *   .uni-eyebrow   Geist Mono technical label ("01 / Pipeline")
+ *   .uni-hairline  1px rule in the border colour
+ *   .uni-grid-bg   faint architectural grid (64px squares)
+ *   .uni-tag       small square-cornered mono tag
+ *   .uni-focus     accent focus ring (also applied to :focus-visible by each app)
+ */
+
+:root,
+:host {
+  --uni-focus-ring: 0 0 0 2px var(--uni-bg), 0 0 0 4px var(--uni-accent);
+  --uni-grid-line: rgba(255, 255, 255, 0.045);
+  --uni-grid-size: 64px;
+}
+
+.uni-display {
+  font-family: var(--uni-font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.uni-eyebrow {
+  font-family: var(--uni-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--uni-fg-subtle);
+}
+
+.uni-hairline {
+  border-color: var(--uni-border);
+}
+
+.uni-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--uni-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--uni-grid-line) 1px, transparent 1px);
+  background-size: var(--uni-grid-size) var(--uni-grid-size);
+}
+
+.uni-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--uni-border-strong);
+  border-radius: var(--uni-radius-xs);
+  font-family: var(--uni-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--uni-fg-muted);
+  white-space: nowrap;
+}
+
+.uni-tag[data-tone="accent"] {
+  border-color: color-mix(in oklab, var(--uni-accent), transparent 55%);
+  color: var(--uni-accent-soft);
+}
+
+.uni-tag[data-tone="success"] {
+  border-color: color-mix(in oklab, var(--uni-success), transparent 65%);
+  color: var(--uni-success);
+}
+
+.uni-focus:focus-visible {
+  outline: none;
+  box-shadow: var(--uni-focus-ring);
+}

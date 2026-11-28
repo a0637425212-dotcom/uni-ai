@@ -1,0 +1,46 @@
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+.turbo/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-journal
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Design checker state
+.taste-skill/
+
+# Model router live metrics (apps/api)
+.cache/
+
+# Local Community Preview (setup.bat / start.bat)
+/logs/
+/.run/
+/extension/
+/release/

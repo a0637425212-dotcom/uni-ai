@@ -1,0 +1,822 @@
+{
+  "date": "2026-11-26T10:26:20+00:00",
+  "dry_run": false,
+  "settings": {
+    "deadline_ms": 10000,
+    "target_ms": 5000,
+    "deep_deadline_ms": 30000,
+    "quality_floor": 0.8,
+    "quality_band": 0.03
+  },
+  "summary": {
+    "quick": {
+      "n": 16,
+      "ai_rate": 0.25,
+      "latency_mean_ms": 2146,
+      "latency_p50_ms": 5,
+      "latency_p95_ms": 7097,
+      "within_5s": 0.812,
+      "within_10s": 1.0,
+      "compile_p50_ms": 4675,
+      "calls_mean": 0.38,
+      "keep_mean": 1.0,
+      "all_facts_kept": 1.0,
+      "lang_ok": 0.75,
+      "hard_issue_rate": 0.25,
+      "input_tokens_mean": 861,
+      "output_tokens_mean": 116,
+      "models": {
+        "nvidia/nemotron-3.5-bolt-e4b": 3,
+        "nvidia/nemotron-3.5-lightning-30b-a3b": 1,
+        "null": 12
+      },
+      "repair_rate": 0.125,
+      "status": {
+        "passed": 2,
+        "repaired": 2,
+        "failed": 0,
+        "skipped": 12
+      },
+      "by_lang": {
+        "en": {
+          "n": 4,
+          "latency_p50_ms": 4773,
+          "keep_mean": 1.0
+        },
+        "fr": {
+          "n": 3,
+          "latency_p50_ms": 6968,
+          "keep_mean": 1.0
+        },
+        "ar": {
+          "n": 3,
+          "latency_p50_ms": 5,
+          "keep_mean": 1.0
+        },
+        "ary": {
+          "n": 6,
+          "latency_p50_ms": 5,
+          "keep_mean": 1.0
+        }
+      }
+    },
+    "deep": {
+      "n": 4,
+      "ai_rate": 1.0,
+      "latency_mean_ms": 15508,
+      "latency_p50_ms": 14659,
+      "latency_p95_ms": 20946,
+      "within_5s": 0.0,
+      "within_10s": 0.0,
+      "compile_p50_ms": 7065,
+      "calls_mean": 2.5,
+      "keep_mean": 0.917,
+      "all_facts_kept": 0.75,
+      "lang_ok": 1.0,
+      "hard_issue_rate": 0.0,
+      "input_tokens_mean": 4543,
+      "output_tokens_mean": 1288,
+      "models": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 4
+      },
+      "repair_rate": 0.5,
+      "status": {
+        "passed": 2,
+        "repaired": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "by_lang": {
+        "en": {
+          "n": 1,
+          "latency_p50_ms": 12917,
+          "keep_mean": 1.0
+        },
+        "fr": {
+          "n": 1,
+          "latency_p50_ms": 14659,
+          "keep_mean": 1.0
+        },
+        "ar": {
+          "n": 1,
+          "latency_p50_ms": 13510,
+          "keep_mean": 0.667
+        },
+        "ary": {
+          "n": 1,
+          "latency_p50_ms": 20946,
+          "keep_mean": 1.0
+        }
+      }
+    }
+  },
+  "rows": {
+    "quick": [
+      {
+        "case": "h-en-bikes",
+        "lang": "en",
+        "latency_ms": 7097,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Write a product description for Atlas Trail Bikes' new e-bike, the Toubkal X2. Include the price of 14,500 MAD and the range of 80 km. Keep the description under 120 words.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "repaired",
+        "repair": true,
+        "fixed": [
+          "entity_missing"
+        ],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4675,
+            "ok": true
+          },
+          {
+            "purpose": "refine",
+            "ms": 2296,
+            "ok": true
+          }
+        ],
+        "input_tokens": 4685,
+        "output_tokens": 516,
+        "score": 7.2,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-en-email",
+        "lang": "en",
+        "latency_ms": 4773,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Draft a follow-up email to Samira Benali at Zellige Studio regarding the invoice from 3 October. Do not mention the discount. Choose sensible defaults for the specific invoice number and the reason for the follow-up, and deliver the finished content now.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4756,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2254,
+        "output_tokens": 376,
+        "score": 6.0,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-en-dev",
+        "lang": "en",
+        "latency_ms": 3837,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "Fix the Supabase auth issue that breaks after deploying to Vercel. Provide the cause of the problem and the fix: corrected code or the exact change. Do not switch to Firebase.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "evaluator": null,
+        "status": "passed",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 3815,
+            "ok": true
+          }
+        ],
+        "input_tokens": 2432,
+        "output_tokens": 306,
+        "score": 5.9,
+        "score_method": "heuristic",
+        "warnings": []
+      },
+      {
+        "case": "h-fr-hotel",
+        "lang": "fr",
+        "latency_ms": 6969,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": false,
+        "hard_issues": [
+          "wrong_language:fr->en"
+        ],
+        "optimized": "## Objectif\nÉcris une annonce Airbnb pour la Maison Nour à Sidi Ifni : 3 chambres, terrasse vue mer, 900 dirhams la nuit.\n\n## Consignes\n- Ask for 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n- Ask for typed code (TypeScript when the project uses it) and a short usage example.\n- Ask for the UI states explicitly: loading, empty, error, disabled.\n\n## Contraintes\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- No new libraries unless the user allows them.\n- No placeholder logic presented as complete.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use.\n\n## Si des informations manquent\nI haven't specified: where it will run; the one action the reader should take; framework and version; styling approach. Where it matters, choose a sensible default, say it in one line, and do the work now.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 6949,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.8,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI model didn't answer in time. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-fr-plan",
+        "lang": "fr",
+        "latency_ms": 6968,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": false,
+        "hard_issues": [
+          "wrong_language:fr->en"
+        ],
+        "optimized": "## Objectif\nPrépare un plan de lancement pour l'application Darna Pay au Sénégal, budget 20 000 €, sans publicité TV.\n\n## Consignes\n- Ask for concepts, each with: the idea in one line, why it fits the audience, a sample execution for the main channel, and the format specs.\n- State the funnel objective explicitly in the prompt.\n- Ask for 3 to 5 headline options that each take a distinct angle, with a one-line rationale for each.\n- Match length to the channel. If the channel is unknown, give a short and a long variant.\n\n## Contraintes\n- sans publicité TV\n- Don't invent budgets, performance figures or benchmarks.\n- Don't recommend channels without a stated reason.\n- No invented claims, awards, statistics or testimonials.\n- No superlatives that need substantiation (\"the best\", \"#1\") unless the user supplies proof.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nGive the plan itself: concrete steps, timing, and what each step needs. Deliver: advertisement.\n\n## Si des informations manquent\nI haven't specified: campaign objective; channels; timeline; where it will run. Where it matters, choose a sensible default, say it in one line, and do the work now.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 6958,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.8,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI model didn't answer in time. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-fr-data",
+        "lang": "fr",
+        "latency_ms": 5,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": false,
+        "hard_issues": [
+          "wrong_language:fr->en"
+        ],
+        "optimized": "## Objectif\nAnalyse les ventes 2025 de la boutique Tissage Amazigh et propose 5 actions, en moins de 300 mots.\n\n## Contraintes\n- moins de 300 mots\n- 300 mots\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nGive the analysis itself: findings, conclusions and recommendations from the information above.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-ar-shop",
+        "lang": "ar",
+        "latency_ms": 5,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## الهدف\nاكتب وصفا لمنتج زيت الصبار من شركة Nopal Maroc بسعر 250 درهم، لا يتجاوز 60 كلمة.\n\n## القيود\n- 60 كلمة\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nWrite the finished content now, ready to use.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-ar-report",
+        "lang": "ar",
+        "latency_ms": 4,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## الهدف\nلخص تقرير شركة Sahara Solar عن الربع الثالث، وركز على نسبة النمو 12%.\n\n## القيود\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nReturn the transformed text itself. Deliver: report.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-ar-dev",
+        "lang": "ar",
+        "latency_ms": 5,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## الهدف\nتطبيق Flutter الخاص بي يتوقف عند فتح الكاميرا. ساعدني في حل المشكلة دون تحديث الإصدار.\n\n## التعليمات\n- Ask for the minimal fix first, with alternatives noted separately.\n\n## القيود\n- Don't propose rewriting unrelated code.\n- Don't claim a fix works without a verification step.\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## المخرجات\nGive the cause of the problem and the fix: the corrected code or the exact change.\n\n## إذا كانت هناك معلومات ناقصة\nI haven't specified: exact error message; relevant code; expected vs actual behavior; environment and versions. Where it matters, choose a sensible default, say it in one line, and do the work now.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.6,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-ary-ar-food",
+        "lang": "ary",
+        "latency_ms": 25,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objective\nبغيت منشور ديال تيك توك لمطعم ديال الحريرة سميتو دار الزين فالناظور، الثمن 15 درهم.\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished content now, ready to use.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-ary-ar-gym",
+        "lang": "ary",
+        "latency_ms": 4,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objective\nعاوني نكتب رسالة ديال واتساب للكليان ديال Fit Zone بلا ما نذكر الثمن.\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished رسالة now, ready to use.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-ary-lat-shop",
+        "lang": "ary",
+        "latency_ms": 5,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objective\nbghit post dyal instagram l boutique dyali Lalla Saida f Nador, tkhfid 25% ghir had l weekend.\n\n## Constraints\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Output\nWrite the finished post now, ready to use. Deliver: social media post.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-ary-lat-dev",
+        "lang": "ary",
+        "latency_ms": 5,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": false,
+        "hard_issues": [
+          "wrong_language:fr->en"
+        ],
+        "optimized": "## Objectif\n3endi app b Laravel o l paiement b CMI ma khdamch, 3awni n9adha bla ma nbeddel l version.\n\n## Contraintes\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nGive the cause of the problem and the fix: the corrected code or the exact change.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-mix-fr-ary",
+        "lang": "ary",
+        "latency_ms": 5,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objectif\nSalut, bghit une présentation pour le client dyal Taziri Cosmetics, 10 slides, ma tkounch technique bzaf.\n\n## Contraintes\n- 10 slides\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished content now, ready to use.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-mix-fr-ary-2",
+        "lang": "ary",
+        "latency_ms": 4,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objectif\n3afak fais-moi un email l Monsieur Haddad bach n2ajjel la réunion l 14 décembre.\n\n## Contraintes\n- Never invent brand names, numbers, dates, audiences or results.\n- Don't invent numeric limits the user didn't imply.\n\n## Livrable\nWrite the finished email now, ready to use. Deliver: email.",
+        "run": "quick",
+        "ai": false,
+        "resolved": "quick",
+        "model": null,
+        "evaluator": null,
+        "status": "skipped",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "score": 7.7,
+        "score_method": "heuristic",
+        "warnings": [
+          "The AI provider is unavailable. Used the local engine instead (no AI call).",
+          "The local engine adds its guidance in English. The AI engine writes fully in your language."
+        ]
+      },
+      {
+        "case": "h-en-image",
+        "lang": "en",
+        "latency_ms": 4634,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Objective\nCreate a Midjourney prompt for a poster of the Kasbah of Aït Benhaddou at dawn, 2:3 ratio, no people.\n\n## Context\nThe Kasbah of Aït Benhaddou at dawn, travel/poster aesthetic, golden hour lighting, no people.\n\n## Instructions\n--ar 2:3\n\n## Output\nA single Midjourney prompt describing the subject, composition, lighting, style and palette, formatted for the --ar 2:3 parameter.",
+        "run": "quick",
+        "ai": true,
+        "resolved": "quick",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "evaluator": null,
+        "status": "repaired",
+        "repair": true,
+        "fixed": [
+          "number_invented"
+        ],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 3419,
+            "ok": true
+          },
+          {
+            "purpose": "refine",
+            "ms": 1171,
+            "ok": true
+          }
+        ],
+        "input_tokens": 4406,
+        "output_tokens": 672,
+        "score": 7.9,
+        "score_method": "heuristic",
+        "warnings": []
+      }
+    ],
+    "deep": [
+      {
+        "case": "h-en-dev",
+        "lang": "en",
+        "latency_ms": 12917,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Context\n- Supabase auth breaks after deploying to Vercel.\n\n## Constraints\n- Fix without switching to Firebase.\n\n## Approach\n1. Identify the exact error and stack trace.\n2. Provide the minimal code that reproduces the issue.\n3. State expected vs. actual behavior.\n4. Apply the fix and include a verification step.\n\n## Output\nProvide the corrected code or exact change with a brief verification method.",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "evaluator": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "status": "passed",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 7169,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 5733,
+            "ok": true
+          }
+        ],
+        "input_tokens": 3254,
+        "output_tokens": 1022,
+        "score": 8.6,
+        "score_method": "model",
+        "warnings": []
+      },
+      {
+        "case": "h-fr-plan",
+        "lang": "fr",
+        "latency_ms": 14659,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Plan de lancement Darna Pay\n\n### Contexte\n- Application Darna Pay disponible au Sénégal.\n- Budget alloué : 20 000 €.\n- Interdiction de publicité TV.\n\n### Objectif\nÉlaborer un plan de lancement détaillé comprenant les étapes clés, le timing et les besoins (personnels, outils, partenaires) pour chaque étape.\n\n### Contraintes\n- Budget total limité à 20 000 €.\n- Aucune diffusion TV.\n\n### Approach\n1. **Analyse du marché et ciblage** : identifier le public cible et ses attentes.\n2. **Définition des canaux** : sélectionner les canaux de communication adaptés (réseaux sociaux, presse locale, influenceurs).\n3. **Élaboration du calendrier** : établir les étapes chronologiques avec dates et durées.\n4. **Répartition du budget** : affecter les fonds aux différents postes (création, diffusion, partenariats).\n5. **Validation des besoins** : préciser les ressources humaines et techniques requises.\n\n### Livrable\nPlan structuré en 5 étapes avec timing, besoins associés et répartition budgétaire.\n\n### Format\nListe numérotée des étapes, chaque étape décrite en 1 à 2 phrases, budget alloué indiqué en €.",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "evaluator": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "status": "repaired",
+        "repair": true,
+        "fixed": [
+          "entity_missing"
+        ],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 7065,
+            "ok": true
+          },
+          {
+            "purpose": "refine",
+            "ms": 4092,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 3443,
+            "ok": true
+          }
+        ],
+        "input_tokens": 6543,
+        "output_tokens": 1758,
+        "score": 9.0,
+        "score_method": "model",
+        "warnings": []
+      },
+      {
+        "case": "h-ar-report",
+        "lang": "ar",
+        "latency_ms": 13510,
+        "keep": 0.667,
+        "missing": [
+          "الربع الثالث|Q3"
+        ],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Context\n- تقرير شركة Sahara Solar للربع الثالث.\n- التركيز على نسبة النمو 12%.\n\n## Constraints\n- يلخص النص بالكامل.\n- يبرز نسبة النمو 12% كعنصر رئيسي.\n\n## Approach\n1. قراءة التقرير بالكامل.\n2. استخراج نسبة النمو 12% وأرقامها الداعمة.\n3. صياغة ملخص مختصر يركز على هذا الرقم.\n\n## Output\nنص مختصر (لا يتجاوز 150 كلمة) يوضح نسبة النمو 12% مع ذكر أهم البيانات الداعمة.",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "evaluator": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "status": "passed",
+        "repair": false,
+        "fixed": [],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 4089,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 9405,
+            "ok": true
+          }
+        ],
+        "input_tokens": 3086,
+        "output_tokens": 977,
+        "score": 8.2,
+        "score_method": "model",
+        "warnings": [
+          "The result suggests a length or format you didn't ask for (150)."
+        ]
+      },
+      {
+        "case": "h-ary-lat-dev",
+        "lang": "ary",
+        "latency_ms": 20946,
+        "keep": 1.0,
+        "missing": [],
+        "lang_ok": true,
+        "hard_issues": [],
+        "optimized": "## Intent\nDebuguer l'application Laravel pour identifier la cause du problème de paiement CMI et fournir la correction exacte.\n\n## Context\nL'application Laravel utilise l'intégration de paiement CMI et ne fonctionne pas ; aucun message d'erreur spécifique, version Laravel ou détails de code n'ont été fournis.\n\n## Approach\n1. Reproduire le problème en suivant les symptômes décrits.\n2. Examiner les modifications récentes du code ou la configuration liée au paiement CMI.\n3. Identifier la cause racine et proposer le changement exact du code ou la correction.\n\n## Constraints\n- Fournir le changement exact nécessaire pour résoudre le problème.\n- Ne pas donner de conseils de débogage généraux ; livrer la correction spécifique.\n\n## Output\nIndiquer la cause du problème et la correction précise (code corrigé ou modification exacte).",
+        "run": "deep",
+        "ai": true,
+        "resolved": "deep",
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "evaluator": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "status": "repaired",
+        "repair": true,
+        "fixed": [
+          "wrong_language"
+        ],
+        "calls": [
+          {
+            "purpose": "compile",
+            "ms": 5582,
+            "ok": true
+          },
+          {
+            "purpose": "refine",
+            "ms": 5103,
+            "ok": true
+          },
+          {
+            "purpose": "evaluate",
+            "ms": 10217,
+            "ok": true
+          },
+          {
+            "purpose": "refine",
+            "ms": 0,
+            "ok": false
+          }
+        ],
+        "input_tokens": 5290,
+        "output_tokens": 1396,
+        "score": 6.9,
+        "score_method": "model",
+        "warnings": [
+          "The AI quality check didn't complete. Showing rule-based checks instead."
+        ]
+      }
+    ]
+  }
+}

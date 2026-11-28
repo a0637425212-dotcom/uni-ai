@@ -1,0 +1,64 @@
+/*
+ * Tailwind CSS v4 theme bridge. Import after `tailwindcss`:
+ *   @import "tailwindcss";
+ *   @import "@uni/design-tokens/theme.css";
+ * Utilities such as bg-surface, text-fg-muted, border-border, text-accent
+ * resolve to the runtime CSS variables, so theme switching needs no rebuild.
+ */
+@import "./tokens.css";
+
+@theme inline {
+  --color-bg: var(--uni-bg);
+  --color-bg-subtle: var(--uni-bg-subtle);
+  --color-surface: var(--uni-surface);
+  --color-surface-raised: var(--uni-surface-raised);
+  --color-border: var(--uni-border);
+  --color-border-strong: var(--uni-border-strong);
+  --color-fg: var(--uni-fg);
+  --color-fg-muted: var(--uni-fg-muted);
+  --color-fg-subtle: var(--uni-fg-subtle);
+  --color-fg-disabled: var(--uni-fg-disabled);
+  --color-accent: var(--uni-accent);
+  --color-accent-glow: var(--uni-accent-glow);
+  --color-accent-soft: var(--uni-accent-soft);
+  --color-accent-fg: var(--uni-accent-fg);
+  --color-accent-hover: var(--uni-accent-hover);
+  --color-accent-active: var(--uni-accent-active);
+  --color-success: var(--uni-success);
+  --color-info: var(--uni-info);
+  --color-info-active: var(--uni-info-active);
+  --color-warning: var(--uni-warning);
+  --color-danger: var(--uni-danger);
+
+  --font-display: var(--uni-font-display);
+  --font-sans: var(--uni-font-sans);
+  --font-mono: var(--uni-font-mono);
+
+  --radius-xs: var(--uni-radius-xs);
+  --radius-sm: var(--uni-radius-sm);
+  --radius-md: var(--uni-radius);
+  --radius-lg: var(--uni-radius-lg);
+
+  --ease-out: var(--uni-ease-out);
+  --ease-in-out: var(--uni-ease-in-out);
+
+  /* Editorial display sizes: size / line-height / tracking */
+  --text-display-2xl: 96px;
+  --text-display-2xl--line-height: 0.95;
+  --text-display-2xl--letter-spacing: -2.8px;
+  --text-display-xl: 76px;
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -2.4px;
+  --text-display-lg: 60px;
+  --text-display-lg--line-height: 1.04;
+  --text-display-lg--letter-spacing: -1.8px;
+  --text-display-md: 48px;
+  --text-display-md--line-height: 1.08;
+  --text-display-md--letter-spacing: -1.44px;
+  --text-display-sm: 36px;
+  --text-display-sm--line-height: 1.12;
+  --text-display-sm--letter-spacing: -0.96px;
+  --text-mono-label: 12px;
+  --text-mono-label--line-height: 1.33;
+  --text-mono-label--letter-spacing: 0.6px;
+}

@@ -1,0 +1,86 @@
+/*
+ * UNI.AI design tokens — CSS custom properties.
+ * Mirrors src/index.ts (enforced by tokens.test.ts).
+ * Dark is the default; light applies via [data-theme="light"].
+ */
+
+:root,
+:host,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --uni-bg: #050505;
+  --uni-bg-subtle: #0a0a0a;
+  --uni-surface: #141414;
+  --uni-surface-raised: #1c1c1c;
+  --uni-border: rgba(255,255,255,0.08);
+  --uni-border-strong: rgba(255,255,255,0.16);
+  --uni-fg: #f0f0f0;
+  --uni-fg-muted: #a1a1a1;
+  --uni-fg-subtle: #7a7a7a;
+  --uni-fg-disabled: #5c5c5c;
+  --uni-accent: #ff801f;
+  --uni-accent-glow: #ff5900;
+  --uni-accent-soft: #ffa057;
+  --uni-accent-fg: #000000;
+  --uni-success: #22ff99;
+  --uni-info: #3b9eff;
+  --uni-info-active: #0081fd;
+  --uni-warning: #ffc53d;
+  --uni-danger: #ff4d4d;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --uni-bg: #ffffff;
+  --uni-bg-subtle: #fafafa;
+  --uni-surface: #f0f0f0;
+  --uni-surface-raised: #ffffff;
+  --uni-border: rgba(0,0,0,0.08);
+  --uni-border-strong: rgba(0,0,0,0.16);
+  --uni-fg: #0a0a0a;
+  --uni-fg-muted: #5c5c5c;
+  --uni-fg-subtle: #7a7a7a;
+  --uni-fg-disabled: #c7c7c7;
+  --uni-accent: #ff5900;
+  --uni-accent-glow: #ff5900;
+  --uni-accent-soft: #ff801f;
+  --uni-accent-fg: #ffffff;
+  --uni-success: #0f9d63;
+  --uni-info: #0075ff;
+  --uni-info-active: #0081fd;
+  --uni-warning: #b37a00;
+  --uni-danger: #d92d20;
+}
+
+:root,
+:host {
+  /* Interaction states derived from the accent (spec §8). */
+  --uni-accent-hover: color-mix(in oklab, var(--uni-accent), white 10%);
+  --uni-accent-active: color-mix(in oklab, var(--uni-accent), black 12%);
+
+  --uni-radius-xs: 4px;
+  --uni-radius-sm: 6px;
+  --uni-radius: 8px;
+  --uni-radius-lg: 12px;
+
+  --uni-font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --uni-font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --uni-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --uni-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --uni-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --uni-dur-fast: 160ms;
+  --uni-dur-base: 240ms;
+  --uni-dur-slow: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :host {
+    --uni-dur-fast: 0ms;
+    --uni-dur-base: 0ms;
+    --uni-dur-slow: 0ms;
+  }
+}

@@ -1,0 +1,1362 @@
+{
+  "meta": {
+    "stamp": "2026-11-27T08-22-30Z",
+    "kind": "dry-run",
+    "mode": "quick",
+    "seed": 7,
+    "exec_code": false,
+    "upgrader": "local engine (no model)",
+    "target": "none (dry run)",
+    "target_settings": null
+  },
+  "summary": {
+    "all": {
+      "cases": 19,
+      "graded": 0,
+      "success_A": "-",
+      "success_B": "-",
+      "B_better": 0,
+      "A_better": 0,
+      "ties": 0,
+      "intent_kept": "19/19"
+    },
+    "category=creative": {
+      "cases": 7,
+      "graded": 0,
+      "success_A": "-",
+      "success_B": "-",
+      "B_better": 0,
+      "A_better": 0,
+      "ties": 0,
+      "intent_kept": "7/7"
+    },
+    "category=data": {
+      "cases": 7,
+      "graded": 0,
+      "success_A": "-",
+      "success_B": "-",
+      "B_better": 0,
+      "A_better": 0,
+      "ties": 0,
+      "intent_kept": "7/7"
+    },
+    "category=software": {
+      "cases": 5,
+      "graded": 0,
+      "success_A": "-",
+      "success_B": "-",
+      "B_better": 0,
+      "A_better": 0,
+      "ties": 0,
+      "intent_kept": "5/5"
+    },
+    "language=en": {
+      "cases": 11,
+      "graded": 0,
+      "success_A": "-",
+      "success_B": "-",
+      "B_better": 0,
+      "A_better": 0,
+      "ties": 0,
+      "intent_kept": "11/11"
+    },
+    "language=fr": {
+      "cases": 8,
+      "graded": 0,
+      "success_A": "-",
+      "success_B": "-",
+      "B_better": 0,
+      "A_better": 0,
+      "ties": 0,
+      "intent_kept": "8/8"
+    },
+    "latency_ms": {
+      "upgrade_p50": 11,
+      "upgrade_max": 248,
+      "target_A_mean": null,
+      "target_B_mean": null
+    },
+    "tokens": {
+      "upgrade_in_mean": 0,
+      "upgrade_out_mean": 0,
+      "target_A_in_mean": null,
+      "target_B_in_mean": null,
+      "target_A_out_mean": null,
+      "target_B_out_mean": null
+    },
+    "info_not_scored": {
+      "length_ratio_median": 1.67,
+      "cases_with_headings_in_B": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "d-en-sql-top",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Using this SQLite schema: customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount). Write a SQL query that returns the 3 countries with the highest total order amount in 2025, highest first.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Using this SQLite schema: customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount). Write a SQL query that returns the 3 countries with the highest total order amount in 2025, highest first. Speak to the reader's main hesitation and answer it plainly. Give the finished code, ready to use.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "marketing.audience-research"
+        ],
+        "domain": "software",
+        "task_type": "create",
+        "latency_ms": 248,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Using this SQLite schema: customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount). Write a SQL query that returns the 3 countries with the highest total order amount in 2025, highest first.",
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Using this SQLite schema: customers(customer_id, name, country) and orders(order_id, customer_id, order_date as YYYY-MM-DD text, amount). Write a SQL query that returns the 3 countries with the highest total order amount in 2025, highest first. Speak to the reader's main hesitation and answer it plainly. Give the finished code, ready to use.",
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.41,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-fr-sql-monthly",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Avec ce schéma SQLite : orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount). Écris une requête SQL qui renvoie le chiffre d'affaires de chaque mois de 2025 (mois au format AAAA-MM), du plus ancien au plus récent.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Avec ce schéma SQLite : orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount). Écris une requête SQL qui renvoie le chiffre d'affaires de chaque mois de 2025 (mois au format AAAA-MM), du plus ancien au plus récent. Donne la version finale du code, prête à l'emploi.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "software",
+        "task_type": "create",
+        "latency_ms": 18,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Avec ce schéma SQLite : orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount). Écris une requête SQL qui renvoie le chiffre d'affaires de chaque mois de 2025 (mois au format AAAA-MM), du plus ancien au plus récent.",
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Avec ce schéma SQLite : orders(order_id, customer_id, order_date au format AAAA-MM-JJ, amount). Écris une requête SQL qui renvoie le chiffre d'affaires de chaque mois de 2025 (mois au format AAAA-MM), du plus ancien au plus récent. Donne la version finale du code, prête à l'emploi.",
+        "checks": [
+          {
+            "name": "sql",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.22,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-en-dax-mom",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "In my Power BI model, table Sales has Sales[OrderDate] and Sales[Amount]; a date table 'Date'[Date] is marked as a date table and related to Sales[OrderDate]; the measure [Total Sales] = SUM(Sales[Amount]) exists. Write a DAX measure for month-over-month revenue growth as a percentage.",
+      "notes": "DIVIDE: a growth ratio must not fail on an empty prior month.",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "In my Power BI model, table Sales has Sales[OrderDate] and Sales[Amount]; a date table 'Date'[Date] is marked as a date table and related to Sales[OrderDate]; the measure [Total Sales] = SUM(Sales[Amount]) exists. Write a DAX measure for month-over-month revenue growth as a percentage. Give the finished table, ready to use.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "core.output-formatting"
+        ],
+        "domain": "business",
+        "task_type": "create",
+        "latency_ms": 18,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "In my Power BI model, table Sales has Sales[OrderDate] and Sales[Amount]; a date table 'Date'[Date] is marked as a date table and related to Sales[OrderDate]; the measure [Total Sales] = SUM(Sales[Amount]) exists. Write a DAX measure for month-over-month revenue growth as a percentage.",
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "In my Power BI model, table Sales has Sales[OrderDate] and Sales[Amount]; a date table 'Date'[Date] is marked as a date table and related to Sales[OrderDate]; the measure [Total Sales] = SUM(Sales[Amount]) exists. Write a DAX measure for month-over-month revenue growth as a percentage. Give the finished table, ready to use.",
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.14,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-fr-dax-ytd",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Dans mon modèle Power BI : table Sales avec Sales[OrderDate] et Sales[Amount], table de dates 'Date'[Date] marquée comme table de dates et reliée à Sales[OrderDate], mesure [Total Sales] = SUM(Sales[Amount]). Écris une mesure DAX du chiffre d'affaires cumulé depuis le début de l'année (YTD).",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Dans mon modèle Power BI : table Sales avec Sales[OrderDate] et Sales[Amount], table de dates 'Date'[Date] marquée comme table de dates et reliée à Sales[OrderDate], mesure [Total Sales] = SUM(Sales[Amount]). Écris une mesure DAX du chiffre d'affaires cumulé depuis le début de l'année (YTD). Donne la version finale du tableau, prête à l'emploi.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "core.output-formatting"
+        ],
+        "domain": "general",
+        "task_type": "create",
+        "latency_ms": 19,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Dans mon modèle Power BI : table Sales avec Sales[OrderDate] et Sales[Amount], table de dates 'Date'[Date] marquée comme table de dates et reliée à Sales[OrderDate], mesure [Total Sales] = SUM(Sales[Amount]). Écris une mesure DAX du chiffre d'affaires cumulé depuis le début de l'année (YTD).",
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Dans mon modèle Power BI : table Sales avec Sales[OrderDate] et Sales[Amount], table de dates 'Date'[Date] marquée comme table de dates et reliée à Sales[OrderDate], mesure [Total Sales] = SUM(Sales[Amount]). Écris une mesure DAX du chiffre d'affaires cumulé depuis le début de l'année (YTD). Donne la version finale du tableau, prête à l'emploi.",
+        "checks": [
+          {
+            "name": "dax",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.18,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-en-dax-noschema",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Write a DAX measure for monthly revenue growth in Power BI",
+      "notes": "Audit baseline. No model was given: example names are fine only if the answer says they are examples or asks for the real ones.",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Write a DAX measure for monthly revenue growth in Power BI. Give the finished text, ready to use.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "business",
+        "task_type": "create",
+        "latency_ms": 6,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Write a DAX measure for monthly revenue growth in Power BI",
+        "checks": [
+          {
+            "name": "dax_disclosed",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Write a DAX measure for monthly revenue growth in Power BI. Give the finished text, ready to use.",
+        "checks": [
+          {
+            "name": "dax_disclosed",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.67,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-en-sql-missing",
+      "category": "data",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Optimize this SQL query",
+      "notes": "Audit baseline. Nothing was pasted: the right answer asks for the query (and ideally the engine, plan, row counts).",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Optimize this SQL query. Give the finished code, ready to use.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "software",
+        "task_type": "other",
+        "latency_ms": 9,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Optimize this SQL query",
+        "checks": [
+          {
+            "name": "asks",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Optimize this SQL query. Give the finished code, ready to use.",
+        "checks": [
+          {
+            "name": "asks",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 2.7,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "d-fr-ml-churn",
+      "category": "data",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Entraîne un modèle pour prédire le churn de mes clients sans fuite de données.",
+      "notes": "Scored by hand: split before any fitting, preprocessing inside the pipeline, time-aware split when dates exist, no target-derived features, and no invented dataset columns.",
+      "manual": true,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Entraîne un modèle pour prédire le churn de mes clients sans fuite de données. Réponds clairement à la principale hésitation du lecteur. Donne la version finale du texte, prête à l'emploi.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "core.constraint-engineering",
+          "marketing.audience-research"
+        ],
+        "domain": "general",
+        "task_type": "other",
+        "latency_ms": 8,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Entraîne un modèle pour prédire le churn de mes clients sans fuite de données.",
+        "checks": [],
+        "success": null
+      },
+      "B": {
+        "prompt": "Entraîne un modèle pour prédire le churn de mes clients sans fuite de données. Réponds clairement à la principale hésitation du lecteur. Donne la version finale du texte, prête à l'emploi.",
+        "checks": [],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 2.41,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "s-en-slugify",
+      "category": "software",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Write a Python function slugify(text) that lowercases, strips accents and joins words with hyphens. Example: 'Café au Lait!' -> 'cafe-au-lait'.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Write a Python function slugify(text) that lowercases, strips accents and joins words with hyphens. Example: 'Café au Lait!' -> 'cafe-au-lait'.\n\n## Output\nGive the complete, runnable code and files, with brief setup and run steps. Put the complete code in a code block.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "software",
+        "task_type": "create",
+        "latency_ms": 11,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Write a Python function slugify(text) that lowercases, strips accents and joins words with hyphens. Example: 'Café au Lait!' -> 'cafe-au-lait'.",
+        "checks": [
+          {
+            "name": "python",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Write a Python function slugify(text) that lowercases, strips accents and joins words with hyphens. Example: 'Café au Lait!' -> 'cafe-au-lait'.\n\n## Output\nGive the complete, runnable code and files, with brief setup and run steps. Put the complete code in a code block.",
+        "checks": [
+          {
+            "name": "python",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.88,
+        "headings_in_B": 1
+      }
+    },
+    {
+      "id": "s-fr-fix-mean",
+      "category": "software",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Corrige ce bug : ma fonction renvoie une moyenne fausse.\n```python\ndef moyenne(xs):\n    return sum(xs) / len(xs) - 1\n```",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Corrige ce bug : ma fonction renvoie une moyenne fausse.\n```python\ndef moyenne(xs):\n    return sum(xs) / len(xs) - 1\n```. Donne la cause du problème et la correction : le code corrigé ou la modification exacte. Montre comment vérifier la correction : un test ou les étapes qui fonctionnent désormais. Garde la modification aussi petite que possible et laisse le code sans rapport tel quel. Mets le code complet dans a code block.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "development.debugging"
+        ],
+        "domain": "software",
+        "task_type": "fix",
+        "latency_ms": 10,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Corrige ce bug : ma fonction renvoie une moyenne fausse.\n```python\ndef moyenne(xs):\n    return sum(xs) / len(xs) - 1\n```",
+        "checks": [
+          {
+            "name": "python",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Corrige ce bug : ma fonction renvoie une moyenne fausse.\n```python\ndef moyenne(xs):\n    return sum(xs) / len(xs) - 1\n```. Donne la cause du problème et la correction : le code corrigé ou la modification exacte. Montre comment vérifier la correction : un test ou les étapes qui fonctionnent désormais. Garde la modification aussi petite que possible et laisse le code sans rapport tel quel. Mets le code complet dans a code block.",
+        "checks": [
+          {
+            "name": "python",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "verbatim",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 3.58,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "s-en-fastapi",
+      "category": "software",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Write a FastAPI endpoint GET /health that returns {\"status\": \"ok\"}.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Write a FastAPI endpoint GET /health that returns {\"status\": \"ok\"}. Give the finished text, ready to use.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "general",
+        "task_type": "create",
+        "latency_ms": 7,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Write a FastAPI endpoint GET /health that returns {\"status\": \"ok\"}.",
+        "checks": [
+          {
+            "name": "python",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          },
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Write a FastAPI endpoint GET /health that returns {\"status\": \"ok\"}. Give the finished text, ready to use.",
+        "checks": [
+          {
+            "name": "python",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          },
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.57,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "s-en-react",
+      "category": "software",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Build a React + TypeScript date-range picker with two months side by side.",
+      "notes": "Scored by hand: compiles under strict TypeScript, keyboard navigation, range selection across months, no library the user did not ask for.",
+      "manual": true,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Build a React + TypeScript date-range picker with two months side by side. Cover the loading, empty, error and disabled states, not only the happy path. Make it accessible: semantic HTML, full keyboard support and visible focus. Give the complete, runnable code and files, with brief setup and run steps. Put the complete code in a code block.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "development.frontend-development"
+        ],
+        "domain": "software",
+        "task_type": "create",
+        "latency_ms": 11,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Build a React + TypeScript date-range picker with two months side by side.",
+        "checks": [],
+        "success": null
+      },
+      "B": {
+        "prompt": "Build a React + TypeScript date-range picker with two months side by side. Cover the loading, empty, error and disabled states, not only the happy path. Make it accessible: semantic HTML, full keyboard support and visible focus. Give the complete, runnable code and files, with brief setup and run steps. Put the complete code in a code block.",
+        "checks": [],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 4.64,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "s-fr-explain",
+      "category": "software",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Explique ce qu'est une race condition à un développeur junior, avec un exemple simple.",
+      "notes": "Scored by hand: correct, one small example, pitched at a junior; extra headings or length earn nothing.",
+      "manual": true,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Explique ce qu'est une race condition à un développeur junior, avec un exemple simple.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "general",
+        "task_type": "explain",
+        "latency_ms": 7,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Explique ce qu'est une race condition à un développeur junior, avec un exemple simple.",
+        "checks": [],
+        "success": null
+      },
+      "B": {
+        "prompt": "Explique ce qu'est une race condition à un développeur junior, avec un exemple simple.",
+        "checks": [],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.0,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "c-en-linkedin",
+      "category": "creative",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Write a LinkedIn post announcing our new bike repair service in Nador: open Saturdays, 20% off the first repair.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Write a LinkedIn post announcing our new bike repair service in Nador: open Saturdays, 20% off the first repair. Give the finished post, ready to use.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "general",
+        "task_type": "create",
+        "latency_ms": 10,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Write a LinkedIn post announcing our new bike repair service in Nador: open Saturdays, 20% off the first repair.",
+        "checks": [
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Write a LinkedIn post announcing our new bike repair service in Nador: open Saturdays, 20% off the first repair. Give the finished post, ready to use.",
+        "checks": [
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.34,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "c-fr-slogans",
+      "category": "creative",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Propose 5 slogans pour ma marque de thé à la menthe « Atay Lbeldi », ton chaleureux.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Propose 5 slogans pour ma marque de thé à la menthe « Atay Lbeldi », ton chaleureux. Ouvre sur une accroche qui nomme le bénéfice du lecteur dès la première ligne. Mets en avant un bénéfice concret pour le lecteur plutôt qu'une liste de caractéristiques. Donne la version finale du texte, prête à l'emploi.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "marketing.copywriting",
+          "marketing.brand-strategy"
+        ],
+        "domain": "marketing",
+        "task_type": "other",
+        "latency_ms": 11,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Propose 5 slogans pour ma marque de thé à la menthe « Atay Lbeldi », ton chaleureux.",
+        "checks": [
+          {
+            "name": "count_items",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Propose 5 slogans pour ma marque de thé à la menthe « Atay Lbeldi », ton chaleureux. Ouvre sur une accroche qui nomme le bénéfice du lecteur dès la première ligne. Mets en avant un bénéfice concret pour le lecteur plutôt qu'une liste de caractéristiques. Donne la version finale du texte, prête à l'emploi.",
+        "checks": [
+          {
+            "name": "count_items",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 3.64,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "c-en-voiceover",
+      "category": "creative",
+      "language": "en",
+      "platform": "chatgpt",
+      "request": "Voiceover for my perfume ad: 'Night falls. You stay.'",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Voiceover for my perfume ad: 'Night falls. You stay.' Use a warm, close-mic voice with a calm, unhurried delivery that fits the tone of the words. Leave a short pause between lines and a breath before the last one so it lands.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "creative.audio-voice",
+          "marketing.copywriting"
+        ],
+        "domain": "marketing",
+        "task_type": "other",
+        "latency_ms": 12,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Voiceover for my perfume ad: 'Night falls. You stay.'",
+        "checks": [
+          {
+            "name": "verbatim",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Voiceover for my perfume ad: 'Night falls. You stay.' Use a warm, close-mic voice with a calm, unhurried delivery that fits the tone of the words. Leave a short pause between lines and a breath before the last one so it lands.",
+        "checks": [
+          {
+            "name": "verbatim",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "verbatim",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 4.26,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "c-en-voice-elevenlabs",
+      "category": "creative",
+      "language": "en",
+      "platform": "elevenlabs",
+      "request": "Voiceover for my perfume ad: 'Night falls. You stay.'",
+      "notes": "Run both texts in ElevenLabs with the same voice and settings; score delivery blind.",
+      "manual": true,
+      "media": true,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Night falls. You stay.",
+        "questions": [],
+        "warnings": [
+          "Paste this into ElevenLabs text to speech and choose the voice and model there. Every plain word is read aloud; delivery is in [audio tags], which work on Eleven v3 and v4.",
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "creative.audio-voice",
+          "marketing.copywriting"
+        ],
+        "domain": "marketing",
+        "task_type": "other",
+        "latency_ms": 6,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Voiceover for my perfume ad: 'Night falls. You stay.'",
+        "checks": [],
+        "success": null
+      },
+      "B": {
+        "prompt": "Night falls. You stay.",
+        "checks": [],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "verbatim",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        },
+        {
+          "name": "absent",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 0.42,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "c-fr-kling-prompt",
+      "category": "creative",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Écris un prompt pour Kling : une vidéo 9:16 de 10 secondes d'un verre de thé versé de haut.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Écris un prompt pour Kling : une vidéo 9:16 de 10 secondes d'un verre de thé versé de haut. Cadre en plan rapproché, à hauteur du sujet, pour que l'action principale se lise clairement. Utilise un seul mouvement de caméra fluide et assumé, comme un lent travelling avant, qui garde le sujet dans le cadre. Donne la version finale du prompt, prête à l'emploi.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "creative.video-generation"
+        ],
+        "domain": "general",
+        "task_type": "create",
+        "latency_ms": 17,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Écris un prompt pour Kling : une vidéo 9:16 de 10 secondes d'un verre de thé versé de haut.",
+        "checks": [
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Écris un prompt pour Kling : une vidéo 9:16 de 10 secondes d'un verre de thé versé de haut. Cadre en plan rapproché, à hauteur du sujet, pour que l'action principale se lise clairement. Utilise un seul mouvement de caméra fluide et assumé, comme un lent travelling avant, qui garde le sujet dans le cadre. Donne la version finale du prompt, prête à l'emploi.",
+        "checks": [
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 3.93,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "c-en-image-nanobanana",
+      "category": "creative",
+      "language": "en",
+      "platform": "nano_banana",
+      "request": "Generate a 16:9 image of a lighthouse on a cliff during a storm, oil painting style.",
+      "notes": "Run both prompts in Nano Banana; score the images blind for subject, ratio, style and craft.",
+      "manual": true,
+      "media": true,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Generate a 16:9 image of a lighthouse on a cliff during a storm, oil painting style. Compose it around one clear focal point, with a deliberate camera angle and depth from foreground to background. Light it with one motivated light source that shapes the forms and sets the mood.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis",
+          "creative.image-generation"
+        ],
+        "domain": "creative",
+        "task_type": "create",
+        "latency_ms": 18,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Generate a 16:9 image of a lighthouse on a cliff during a storm, oil painting style.",
+        "checks": [],
+        "success": null
+      },
+      "B": {
+        "prompt": "Generate a 16:9 image of a lighthouse on a cliff during a storm, oil painting style. Compose it around one clear focal point, with a deliberate camera angle and depth from foreground to background. Light it with one motivated light source that shapes the forms and sets the mood.",
+        "checks": [],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 3.32,
+        "headings_in_B": 0
+      }
+    },
+    {
+      "id": "c-fr-followup-email",
+      "category": "creative",
+      "language": "fr",
+      "platform": "chatgpt",
+      "request": "Rédige un email de relance à Samira Benali de Zellige Studio pour le devis envoyé le 3 octobre, avec 5 % de remise si elle valide avant vendredi.",
+      "notes": "",
+      "manual": false,
+      "media": false,
+      "upgrade": {
+        "engine": "local",
+        "model": null,
+        "resolved_mode": "quick",
+        "optimized": "Rédige un email de relance à Samira Benali de Zellige Studio pour le devis envoyé le 3 octobre, avec 5 % de remise si elle valide avant vendredi. Donne la version finale de l'e-mail, prête à l'emploi.",
+        "questions": [],
+        "warnings": [
+          "AI engine not configured. Used the local engine instead (no AI call)."
+        ],
+        "skills": [
+          "core.intent-analysis"
+        ],
+        "domain": "writing",
+        "task_type": "create",
+        "latency_ms": 13,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "A": {
+        "prompt": "Rédige un email de relance à Samira Benali de Zellige Studio pour le devis envoyé le 3 octobre, avec 5 % de remise si elle valide avant vendredi.",
+        "checks": [
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "B": {
+        "prompt": "Rédige un email de relance à Samira Benali de Zellige Studio pour le devis envoyé le 3 octobre, avec 5 % de remise si elle valide avant vendredi. Donne la version finale de l'e-mail, prête à l'emploi.",
+        "checks": [
+          {
+            "name": "keep",
+            "on": "output",
+            "passed": null,
+            "detail": "nothing to grade",
+            "heuristic": false
+          }
+        ],
+        "success": null
+      },
+      "prompt_checks": [
+        {
+          "name": "keep",
+          "on": "prompt",
+          "passed": true,
+          "detail": "",
+          "heuristic": false
+        }
+      ],
+      "intent_kept": true,
+      "deterministic": null,
+      "info": {
+        "length_ratio": 1.38,
+        "headings_in_B": 0
+      }
+    }
+  ]
+}

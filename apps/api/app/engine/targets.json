@@ -1,0 +1,1593 @@
+{
+  "schema": 1,
+  "verified_on": "2026-11-26",
+  "method": "Official vendor docs and help centres, read by automated fetch on the date above. Wording is paraphrased. Unknown values are null with basis not_found or blocked.",
+  "basis_values": {
+    "page": "Stated on the cited page.",
+    "page_summary": "Taken from a summary of the unread part of a long page. Treat as likely, re-check before use.",
+    "examples": "Inferred from the vendor's own example prompts; no formal rule on the page.",
+    "not_found": "Looked for on the cited pages and not found.",
+    "blocked": "The page could not be fetched.",
+    "not_applicable": "Does not apply to this target."
+  },
+  "targets": {
+    "chatgpt": {
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "kind": "chat",
+      "outputs": {
+        "text": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "image": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Feature is called ChatGPT Images; available on all tiers."
+        },
+        "video": {
+          "value": false,
+          "basis": "page",
+          "source": [
+            "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+            "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Sora web and app were discontinued; no video generation listed."
+        },
+        "audio_file": {
+          "value": null,
+          "basis": "not_found",
+          "source": [
+            "https://help.openai.com/en/articles/20001274-chatgpt-voice",
+            "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Voice is documented as spoken conversation only."
+        }
+      },
+      "image_editing": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Edit by selecting an area or by describing the change."
+      },
+      "aspect_ratios": {
+        "value": "any",
+        "basis": "page",
+        "source": [
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Picker or stated in the prompt; no fixed list documented."
+      },
+      "web_search_citations": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Answers that use search may cite sources; plan limits apply."
+      },
+      "code_workspace": {
+        "value": "inline code blocks",
+        "basis": "page",
+        "source": [
+          "https://help.openai.com/en/articles/20001246-working-with-writing-blocks-and-code-blocks-in-chatgpt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Python runs in a sandbox; HTML, React, SVG and Mermaid can preview. A side panel named Canvas was not found."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "page",
+        "source": [
+          "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompting_notes": {
+        "value": [
+          "Be clear and specific about the details that matter.",
+          "For an image edit, name the area to change.",
+          "For an image, give subject, colours and style."
+        ],
+        "basis": "page",
+        "source": [
+          "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "plan_notes": {
+        "value": [
+          "Images with thinking needs Plus, Pro or Business."
+        ],
+        "basis": "page",
+        "source": [
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "claude": {
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "kind": "chat",
+      "outputs": {
+        "text": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "image": {
+          "value": false,
+          "basis": "page",
+          "source": [
+            "https://support.claude.com/en/articles/9002504-can-claude-produce-images",
+            "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "No photos or illustrations. Diagrams and charts as SVG/HTML, and PNG charts via code, are possible."
+        },
+        "video": {
+          "value": false,
+          "basis": "page",
+          "source": [
+            "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "No text-to-video. A beta Motion template exports animations as MP4 (Team and Enterprise)."
+        },
+        "audio_file": {
+          "value": null,
+          "basis": "not_found",
+          "source": [
+            "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+            "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "image_editing": {
+        "value": false,
+        "basis": "page",
+        "source": [
+          "https://support.claude.com/en/articles/9002504-can-claude-produce-images"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Claude can read uploaded images; it does not edit photos."
+      },
+      "web_search_citations": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Team/Enterprise owners must enable it; Free has usage limits."
+      },
+      "code_workspace": {
+        "value": "artifacts",
+        "basis": "page",
+        "source": [
+          "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+          "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Documents, code, single-page sites, React/HTML, SVG, Mermaid, small tools. Needs the file-creation setting on."
+      },
+      "prompt_format": {
+        "value": "xml_tags",
+        "basis": "page",
+        "source": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Anthropic recommends XML tags to separate parts of complex prompts."
+      },
+      "prompting_notes": {
+        "value": [
+          "Wrap distinct inputs in XML tags (documents, examples).",
+          "Be explicit about the desired output."
+        ],
+        "basis": "page",
+        "source": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "gemini": {
+      "name": "Gemini",
+      "vendor": "Google",
+      "kind": "chat",
+      "outputs": {
+        "text": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://support.google.com/gemini/answer/16047321?hl=en"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "image": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://support.google.com/gemini/answer/14286560?hl=en"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Uses Nano Banana models; Nano Banana Pro via 'Redo with Pro' on a Google AI plan."
+        },
+        "video": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://support.google.com/gemini/answer/16126339?hl=en"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Model in the app is Gemini Omni, not Veo. Needs a Google AI plan; 18+ only."
+        },
+        "audio_file": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://support.google.com/gemini/answer/16126339?hl=en"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Audio can be requested inside generated videos; standalone audio not checked."
+        }
+      },
+      "image_editing": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://support.google.com/gemini/answer/14286560?hl=en"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Edit generated or uploaded images; combine several uploads into a new one."
+      },
+      "durations_s": {
+        "value": {
+          "min": 3,
+          "max": 10,
+          "max_ultra_plan": 15
+        },
+        "basis": "page",
+        "source": [
+          "https://support.google.com/gemini/answer/16126339?hl=en"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "aspect_ratios": {
+        "value": "selectable, default landscape",
+        "basis": "page",
+        "source": [
+          "https://support.google.com/gemini/answer/16126339?hl=en"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Exact list not stated for the app."
+      },
+      "native_audio": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://support.google.com/gemini/answer/16126339?hl=en"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "web_search_citations": {
+        "value": "links_sometimes",
+        "basis": "page",
+        "source": [
+          "https://support.google.com/gemini/answer/14143489?hl=en",
+          "https://support.google.com/gemini/answer/15719111?hl=en"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "App may show source links, not always. Deep Research uses Google Search by default."
+      },
+      "code_workspace": {
+        "value": "Canvas",
+        "basis": "page",
+        "source": [
+          "https://support.google.com/gemini/answer/16047321?hl=en"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Docs, apps with a code view, slides and code."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "page",
+        "source": [
+          "https://support.google.com/gemini/answer/14286560?hl=en",
+          "https://support.google.com/gemini/answer/16126339?hl=en"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "nano_banana": {
+      "name": "Nano Banana",
+      "vendor": "Google",
+      "kind": "image",
+      "models": {
+        "value": {
+          "gemini-nano-banana-2.1": "Nano Banana 2.1",
+          "gemini-3.1-flash-image": "Nano Banana 2",
+          "gemini-3.1-flash-lite-image": "Nano Banana 2 Lite",
+          "gemini-3-pro-image": "Nano Banana Pro",
+          "gemini-2.5-flash-image": "Nano Banana (legacy)"
+        },
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "outputs": {
+        "image": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://aistudio.google.com/docs/image-generation"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "image_editing": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Text-plus-image and multi-turn editing."
+      },
+      "reference_images_max": {
+        "value": 14,
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Per-model object/character/style limits differ."
+      },
+      "aspect_ratios": {
+        "value": [
+          "1:1",
+          "5:4",
+          "16:9",
+          "1:4",
+          "4:1",
+          "1:8",
+          "8:1"
+        ],
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Partial list: only about a third of the page was read. 1:4/4:1/1:8/8:1 are for 2.1 and 3.1 Flash."
+      },
+      "resolutions": {
+        "value": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Uppercase K required; 512px only on 3.1 Flash Image."
+      },
+      "text_rendering": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Give the exact text, a font style and the overall design."
+      },
+      "negative_prompt": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "No parameter found in the part read; the summary of the rest reported none."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompting_notes": {
+        "value": [
+          "Describe the scene in full sentences, not keyword lists.",
+          "Cover subject, setting, style and medium.",
+          "Use photography terms: shot type, angle, lens, lighting.",
+          "For text in the image, name the words, font and colours.",
+          "For negative-space layouts, say where the subject sits and the background colour."
+        ],
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/image-generation"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "midjourney": {
+      "name": "Midjourney",
+      "vendor": "Midjourney",
+      "kind": "image",
+      "status": {
+        "value": null,
+        "basis": "blocked",
+        "source": [
+          "https://docs.midjourney.com/"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "docs.midjourney.com refused the automated fetch (HTTP 403). Nothing verified. Needs a manual read."
+      },
+      "outputs": {
+        "image": {
+          "value": null,
+          "basis": "blocked",
+          "source": [
+            "https://docs.midjourney.com/"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "video": {
+          "value": null,
+          "basis": "blocked",
+          "source": [
+            "https://docs.midjourney.com/"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "default_version": {
+        "value": null,
+        "basis": "blocked",
+        "source": [
+          "https://docs.midjourney.com/"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "parameters": {
+        "value": null,
+        "basis": "blocked",
+        "source": [
+          "https://docs.midjourney.com/"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "--ar, --no, --stylize and the rest are unverified; do not emit them yet."
+      },
+      "aspect_ratios": {
+        "value": null,
+        "basis": "blocked",
+        "source": [
+          "https://docs.midjourney.com/"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "negative_prompt": {
+        "value": null,
+        "basis": "blocked",
+        "source": [
+          "https://docs.midjourney.com/"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "text_rendering": {
+        "value": null,
+        "basis": "blocked",
+        "source": [
+          "https://docs.midjourney.com/"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompt_format": {
+        "value": null,
+        "basis": "blocked",
+        "source": [
+          "https://docs.midjourney.com/"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "higgsfield": {
+      "name": "Higgsfield",
+      "vendor": "Higgsfield",
+      "kind": "platform",
+      "hosted_models": {
+        "value": {
+          "video": [
+            "Seedance 2.5",
+            "Seedance 2.0",
+            "Kling 4.0",
+            "Kling 4.0 Flash",
+            "Wan 3.0",
+            "MiniMax H3",
+            "LTX 2.5",
+            "MAGI-2",
+            "Cinema Studio 4.0"
+          ],
+          "image": [
+            "Seedream 5.0 Pro",
+            "Kling Image 4.0",
+            "Grok Imagine 2.0",
+            "Ideogram 4.0",
+            "Recraft 4.1",
+            "Qwen Image 3",
+            "Soul"
+          ]
+        },
+        "basis": "page",
+        "source": [
+          "https://higgsfield.ai/",
+          "https://higgsfield.ai/cinematic-video-generator",
+          "https://open.higgsfield.ai/"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Veo 3.1 appears only as a link; Sora not found."
+      },
+      "outputs": {
+        "image": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://open.higgsfield.ai/"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "video": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://open.higgsfield.ai/"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "image_to_video": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://open.higgsfield.ai/",
+          "https://open.higgsfield.ai/models/sand/magi-2/text-to-video/playground"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "At least MAGI-2 and Seedance 2.5."
+      },
+      "durations_s": {
+        "value": {
+          "MAGI-2": [
+            4,
+            30
+          ],
+          "Kling 4.0 Flash": [
+            3,
+            20
+          ],
+          "MiniMax H3": [
+            4,
+            15
+          ],
+          "Seedance 2.5": [
+            null,
+            30
+          ],
+          "Seedance 2.0": [
+            null,
+            15
+          ],
+          "Cinema Studio 4.0": [
+            null,
+            60
+          ]
+        },
+        "basis": "page",
+        "source": [
+          "https://open.higgsfield.ai/",
+          "https://higgsfield.ai/cinematic-video-generator"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Per hosted model, as listed by Higgsfield."
+      },
+      "camera_presets": {
+        "value": "about 80 named moves (dolly, crane, whip pan, crash zoom, orbit, handheld, static...)",
+        "basis": "page",
+        "source": [
+          "https://higgsfield.ai/camera-controls",
+          "https://higgsfield.ai/cinematic-video-generator"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Cinema Studio says a move can be typed in the prompt or picked from a library; exact tags not documented."
+      },
+      "negative_prompt": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://open.higgsfield.ai/",
+          "https://open.higgsfield.ai/models/sand/magi-2/text-to-video/playground"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "page",
+        "source": [
+          "https://open.higgsfield.ai/models/sand/magi-2/text-to-video/playground"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Describe the scene and the motion, then pick a duration."
+      },
+      "prompting_notes": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://higgsfield.ai/academy"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Academy lessons exist but were not read."
+      },
+      "api": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://open.higgsfield.ai/"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Public API; endpoints and parameter names not found."
+      }
+    },
+    "kling": {
+      "name": "Kling",
+      "vendor": "Kuaishou",
+      "kind": "video",
+      "models": {
+        "value": [
+          "Kling 4.0",
+          "Kling Image 4.0",
+          "Video 3.0",
+          "Video 3.0 Omni",
+          "Image 3.0",
+          "Image 3.0 Omni"
+        ],
+        "basis": "page",
+        "source": [
+          "https://kling.ai/",
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Only the 3.0 guide has detailed specs; no 4.0 spec page was found."
+      },
+      "outputs": {
+        "video": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "image": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://kling.ai/"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "image_to_video": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "first_last_frame": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "reference_images": {
+        "value": "2-4 images per element; video references also accepted",
+        "basis": "page",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "durations_s": {
+        "value": {
+          "min": 3,
+          "max": 15
+        },
+        "basis": "page",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Video 3.0."
+      },
+      "resolutions": {
+        "value": [
+          "720p",
+          "1080p"
+        ],
+        "basis": "page",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "aspect_ratios": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+          "https://kling.ai/document-api"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "API reference page did not render as text."
+      },
+      "native_audio": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Dialogue in Chinese, English, Japanese, Korean, Spanish."
+      },
+      "negative_prompt": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+          "https://kling.ai/document-api"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "camera_control_params": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+          "https://kling.ai/document-api"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Camera moves appear only as prompt text in examples."
+      },
+      "multi_shot": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Numbered shots in one prompt."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "examples",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompting_notes": {
+        "value": [
+          "Scene first, then actions in order, then camera, then lighting and mood.",
+          "Dialogue: speaker name, tone in parentheses, line in quotes.",
+          "Multi-shot: number the shots (Shot 1, Shot 2)."
+        ],
+        "basis": "examples",
+        "source": [
+          "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "veo": {
+      "name": "Veo",
+      "vendor": "Google",
+      "kind": "video",
+      "availability": {
+        "value": "Vertex AI / Agent Platform only",
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/video",
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Veo 3.1 Preview in the Gemini API is shut down; the Gemini app and API now use Gemini Omni for video."
+      },
+      "models": {
+        "value": [
+          "veo-3.1-generate-001",
+          "veo-3.1-fast-generate-001",
+          "veo-3.1-lite-generate-001 (preview)"
+        ],
+        "basis": "page",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "outputs": {
+        "video": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "durations_s": {
+        "value": [
+          4,
+          6,
+          8
+        ],
+        "basis": "page_summary",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Default 8."
+      },
+      "aspect_ratios": {
+        "value": [
+          "16:9",
+          "9:16"
+        ],
+        "basis": "page_summary",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "resolutions": {
+        "value": [
+          "720p",
+          "1080p",
+          "4k"
+        ],
+        "basis": "page_summary",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "4k availability unclear."
+      },
+      "image_to_video": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Linked Veo image-to-video page was not read."
+      },
+      "first_last_frame": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Linked page was not read."
+      },
+      "native_audio": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt",
+          "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "The prompt guide says to state audio explicitly; the Veo audio parameter was not found."
+      },
+      "negative_prompt": {
+        "value": true,
+        "basis": "page_summary",
+        "source": [
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text.md.txt"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "negativePrompt parameter."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "page",
+        "source": [
+          "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompting_notes": {
+        "value": [
+          "Elements: subject, action, scene, camera angle and movement, lens, visual style, pacing, audio.",
+          "Not every element is needed in every prompt.",
+          "Say clearly if you want audio; write sound in its own sentences; dialogue as 'the man says: ...'.",
+          "Describe what should not appear instead of writing 'no' or 'don't'."
+        ],
+        "basis": "page",
+        "source": [
+          "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "related": {
+        "value": {
+          "model": "gemini-omni-1.2-flash",
+          "durations_s": [
+            3,
+            15
+          ],
+          "aspect_ratios": [
+            "16:9",
+            "9:16"
+          ],
+          "reference_images_max": 6,
+          "negative_prompt": "no parameter; write exclusions in the prompt"
+        },
+        "basis": "page",
+        "source": [
+          "https://aistudio.google.com/docs/omni",
+          "https://aistudio.google.com/docs/video"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Gemini Omni is what Gemini users actually get. Audio-by-default came from a page summary."
+      }
+    },
+    "seedance": {
+      "name": "Seedance",
+      "vendor": "ByteDance",
+      "kind": "video",
+      "models": {
+        "value": [
+          "Seedance 2.5",
+          "Seedance 2.0"
+        ],
+        "basis": "page",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+          "https://seed.bytedance.com/seedance2_5"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Seedance 1.0 Pro/Lite not found."
+      },
+      "availability": {
+        "value": "Jimeng and Doubao Pro; API on BytePlus ModelArk announced as coming soon",
+        "basis": "page",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Blog date and homepage date disagree (2026-07-31 vs 2026-11-16)."
+      },
+      "outputs": {
+        "video": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "durations_s": {
+        "value": {
+          "max": 30,
+          "extensions": 2
+        },
+        "basis": "page",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+          "https://seed.bytedance.com/seedance2_5"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "reference_inputs": {
+        "value": {
+          "images": 30,
+          "videos": 10,
+          "audio": 10,
+          "syntax": "@Image 1, @Video 1"
+        },
+        "basis": "page",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "image_to_video": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "References are documented; plain image-to-video is not stated as a feature."
+      },
+      "first_last_frame": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "aspect_ratios": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+          "https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "16:9 appears only inside example prompts."
+      },
+      "resolutions": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+          "https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "inline_parameters": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "--ratio/--duration/--camerafixed not found; the BytePlus API page did not render. Do not emit them."
+      },
+      "native_audio": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://seed.bytedance.com/seedance2_5",
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Joint audio-video generation."
+      },
+      "multi_shot": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "timestamps": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Segments such as '0-5s:'."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "examples",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompting_notes": {
+        "value": [
+          "Split the clip into timed segments for shot-by-shot pacing.",
+          "Name each reference by index and give it a role (character, scene, camera move).",
+          "State the camera move and the subject's path explicitly.",
+          "Add lighting, colour and style, plus a continuity note."
+        ],
+        "basis": "examples",
+        "source": [
+          "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs",
+      "vendor": "ElevenLabs",
+      "kind": "audio",
+      "workflows": {
+        "value": {
+          "text_to_speech": "text plus a chosen voice",
+          "voice_design": "a voice description (20-1000 chars) plus optional preview text (100-1000 chars)",
+          "sound_effects": "a text description, optional duration",
+          "music": "a natural-language prompt, optional lyrics",
+          "voice_changer": "source audio plus a target voice",
+          "dubbing": "audio/video plus source and target languages"
+        },
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+          "https://elevenlabs.io/docs/overview/capabilities/voices",
+          "https://elevenlabs.io/docs/overview/capabilities/sound-effects",
+          "https://elevenlabs.io/docs/overview/capabilities/music",
+          "https://elevenlabs.io/docs/overview/capabilities/voice-changer",
+          "https://elevenlabs.io/docs/overview/capabilities/dubbing"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Music API is for paid subscribers. Voice-design and speech-to-speech pages returned 403."
+      },
+      "outputs": {
+        "audio_file": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://elevenlabs.io/docs/overview/capabilities/text-to-speech"
+          ],
+          "verified_on": "2026-11-26"
+        }
+      },
+      "models": {
+        "value": {
+          "eleven_v4": "90+ languages",
+          "eleven_v4_turbo": "90+ languages, low latency",
+          "eleven_v3": "70+ languages",
+          "eleven_v3_conversational": "70+ languages",
+          "eleven_multilingual_v2": "29 languages",
+          "eleven_flash_v2_5": "32 languages",
+          "eleven_flash_v2": "English only"
+        },
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/models"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "audio_tags": {
+        "value": {
+          "syntax": "[tag]",
+          "models": [
+            "eleven_v4",
+            "eleven_v4_turbo",
+            "eleven_v3",
+            "eleven_v3_conversational"
+          ],
+          "examples": [
+            "[whispers]",
+            "[laughs]",
+            "[sighs]",
+            "[excited]",
+            "[sarcastic]",
+            "[curious]"
+          ]
+        },
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+          "https://elevenlabs.io/docs/overview/models"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Tags can be read as sound effects; describe voice quality. Plain descriptive text is spoken aloud."
+      },
+      "ssml_break": {
+        "value": {
+          "syntax": "<break time=\"1.5s\" />",
+          "max_s": 3,
+          "unsupported_on": [
+            "eleven_v4",
+            "eleven_v3"
+          ]
+        },
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Support on multilingual v2 / Flash not stated explicitly."
+      },
+      "emphasis": {
+        "value": "ellipses add pauses; capitals add emphasis",
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "voice_settings": {
+        "value": {
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0,
+          "speed": {
+            "default": 1,
+            "min": 0.7,
+            "max": 1.2
+          }
+        },
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Defaults shown; min/max not documented except speed. v4 exposes only stability and similarity."
+      },
+      "sound_effect_duration_s": {
+        "value": {
+          "min": 0.1,
+          "max": 30
+        },
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/sound-effects"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "music_duration_s": {
+        "value": {
+          "min": 3,
+          "max": 300
+        },
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/music"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "languages_include_french": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/voices",
+          "https://elevenlabs.io/docs/overview/capabilities/dubbing"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompt_format": {
+        "value": "text_with_audio_tags",
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompting_notes": {
+        "value": [
+          "Voice design: state age, gender, accent and tone.",
+          "Sound effects: describe the action, setting, atmosphere and performance.",
+          "For delivery, use audio tags on v3/v4; never stage directions in plain text."
+        ],
+        "basis": "page",
+        "source": [
+          "https://elevenlabs.io/docs/overview/capabilities/voices",
+          "https://elevenlabs.io/docs/overview/capabilities/sound-effects",
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+          "https://elevenlabs.io/docs/overview/capabilities/text-to-speech"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "vendor": "Perplexity",
+      "kind": "search",
+      "outputs": {
+        "text": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "image": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://www.perplexity.ai/help-center/en/articles/10354781-generating-images-with-perplexity.md"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "All plans, limits scale by plan. Model chosen in settings."
+        },
+        "video": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://www.perplexity.ai/help-center/en/articles/11985060-generating-videos-with-perplexity.md",
+            "https://www.perplexity.ai/help-center/en/articles/13645819-tips-for-getting-better-answers-from-perplexity.md"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Paid plans only; up to 8 s; model not selectable."
+        }
+      },
+      "web_search_citations": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity.md"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Every answer cites sources."
+      },
+      "image_editing": {
+        "value": false,
+        "basis": "page",
+        "source": [
+          "https://www.perplexity.ai/help-center/en/articles/10354781-generating-images-with-perplexity.md"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Only regenerate or re-prompt."
+      },
+      "image_to_video": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://www.perplexity.ai/help-center/en/articles/11985060-generating-videos-with-perplexity.md"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "One image as the first frame."
+      },
+      "durations_s": {
+        "value": {
+          "max": 8
+        },
+        "basis": "page",
+        "source": [
+          "https://www.perplexity.ai/help-center/en/articles/11985060-generating-videos-with-perplexity.md"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "aspect_ratios": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://www.perplexity.ai/help-center/en/articles/10354781-generating-images-with-perplexity.md"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "search_controls_in_app": {
+        "value": "source selector (Web, Org Files, both, none); Deep Research on paid plans",
+        "basis": "page",
+        "source": [
+          "https://www.perplexity.ai/help-center/en/articles/10354759-why-can-t-i-see-focus-mode-on-my-search-bar.md"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Date or domain filters typed in a consumer prompt: not documented. Named focus modes: not found."
+      },
+      "search_controls_api": {
+        "value": [
+          "search_domain_filter",
+          "search_recency_filter",
+          "search_after_date_filter",
+          "search_before_date_filter"
+        ],
+        "basis": "page",
+        "source": [
+          "https://docs.perplexity.ai/docs/search/filters/domain-filter.md",
+          "https://docs.perplexity.ai/docs/search/filters/date-time-filters.md"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "API only; not something a pasted prompt can set."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "page",
+        "source": [
+          "https://www.perplexity.ai/help-center/en/articles/13645819-tips-for-getting-better-answers-from-perplexity.md"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    },
+    "grok": {
+      "name": "Grok",
+      "vendor": "xAI",
+      "kind": "chat",
+      "app_docs": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://grok.com"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "grok.com shows only a sign-in shell; everything below is API docs."
+      },
+      "outputs": {
+        "text": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://docs.x.ai/developers/tools/web-search"
+          ],
+          "verified_on": "2026-11-26"
+        },
+        "image": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://docs.x.ai/developers/model-capabilities/images/generation",
+            "https://docs.x.ai/developers/tools/image-generation"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "Models grok-imagine-image-2.0 and grok-imagine-image."
+        },
+        "video": {
+          "value": true,
+          "basis": "page",
+          "source": [
+            "https://docs.x.ai/developers/model-capabilities/video/generation"
+          ],
+          "verified_on": "2026-11-26",
+          "note": "grok-imagine-video-1.5, -1.5-lite, grok-imagine-video."
+        }
+      },
+      "image_editing": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/images/editing"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Single and multi-image editing."
+      },
+      "image_to_video": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/video/generation"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "first_last_frame": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/video/generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Also keyframes (up to 4) and reference-to-video."
+      },
+      "durations_s": {
+        "value": {
+          "min": 1,
+          "max": 15,
+          "default": 8
+        },
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/video/generation"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "aspect_ratios": {
+        "value": {
+          "image": "auto by default",
+          "video": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "5:2"
+          ]
+        },
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/images/generation",
+          "https://docs.x.ai/developers/model-capabilities/video/generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Image-to-video follows the input image. The in-chat image tool takes the ratio from the prompt text."
+      },
+      "resolutions": {
+        "value": {
+          "image": [
+            "1k",
+            "2k"
+          ],
+          "video": [
+            "480p",
+            "720p",
+            "1080p"
+          ]
+        },
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/images/generation",
+          "https://docs.x.ai/developers/model-capabilities/video/generation"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "native_audio": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/video/generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "On by default for 1.5 and 1.5-lite, with lip-synced speech."
+      },
+      "web_search_citations": {
+        "value": true,
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/tools/web-search",
+          "https://docs.x.ai/developers/tools/x-search",
+          "https://docs.x.ai/developers/tools/citations"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Web search and X search, both with citations."
+      },
+      "negative_prompt": {
+        "value": null,
+        "basis": "not_found",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/images/generation",
+          "https://docs.x.ai/developers/model-capabilities/images/prompting-guide",
+          "https://docs.x.ai/developers/model-capabilities/video/generation"
+        ],
+        "verified_on": "2026-11-26",
+        "note": "Guide advises against long avoid-lists."
+      },
+      "prompt_format": {
+        "value": "natural_language",
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/images/prompting-guide"
+        ],
+        "verified_on": "2026-11-26"
+      },
+      "prompting_notes": {
+        "value": [
+          "Put the subject first.",
+          "Avoid long lists of things to avoid."
+        ],
+        "basis": "page",
+        "source": [
+          "https://docs.x.ai/developers/model-capabilities/images/prompting-guide"
+        ],
+        "verified_on": "2026-11-26"
+      }
+    }
+  }
+}

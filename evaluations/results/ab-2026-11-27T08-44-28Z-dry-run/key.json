@@ -1,0 +1,12 @@
+{
+  "item-01": {
+    "case": "c-en-voice-elevenlabs",
+    "1": "A",
+    "2": "B"
+  },
+  "item-02": {
+    "case": "c-en-image-nanobanana",
+    "1": "B",
+    "2": "A"
+  }
+}

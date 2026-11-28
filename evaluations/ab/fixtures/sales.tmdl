@@ -1,0 +1,40 @@
+/// Synthetic semantic model for the A/B harness's DAX grader. Every name is invented.
+/// Simplified TMDL: tables, columns, measures and one relationship; enough to check names, not to load in Power BI.
+
+table Sales
+	column OrderID
+		dataType: int64
+	column OrderDate
+		dataType: dateTime
+	column CustomerID
+		dataType: int64
+	column Amount
+		dataType: decimal
+	measure 'Total Sales' = SUM(Sales[Amount])
+		formatString: #,0.00
+
+table 'Date'
+	column Date
+		dataType: dateTime
+	column Year
+		dataType: int64
+	column Month
+		dataType: int64
+	column 'Year Month'
+		dataType: string
+
+table Customers
+	column CustomerID
+		dataType: int64
+	column Name
+		dataType: string
+	column Country
+		dataType: string
+
+relationship Sales_Date
+	fromColumn: Sales.OrderDate
+	toColumn: 'Date'.Date
+
+relationship Sales_Customers
+	fromColumn: Sales.CustomerID
+	toColumn: Customers.CustomerID

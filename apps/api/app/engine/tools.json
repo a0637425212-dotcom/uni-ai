@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "about": "Professional tools a request can name (applications, languages, formats, libraries, databases). Separate from targets.json, which lists the AI assistants and media tools a prompt is sent to. A capability, integration or constraint is a claim only with basis 'page', a vendor source and the date it was read; anything not checked is left out or null. Tools with no checked facts are here for detection and naming only.",
+  "tools": {
+    "power_bi": {
+      "name": "Power BI",
+      "kind": "application",
+      "vendor": "Microsoft",
+      "aliases": ["power bi", "powerbi", "power bi desktop", "power bi service"],
+      "languages": ["dax", "power_query_m"],
+      "formats": ["pbip", "tmdl"],
+      "capabilities": {
+        "desktop_engine": {
+          "value": "Power BI Desktop runs a local Analysis Services instance on a random port, passed to registered external tools as %server% and %database%.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/es-mx/power-bi/transform-model/desktop-external-tools",
+          "checked": "2026-11-26",
+          "note": "Read only in a localized version of the page."
+        },
+        "xmla_endpoint": {
+          "value": "Read-only by default on Premium, PPU and Fabric capacity; admins can switch it to read-write or off.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools",
+          "checked": "2026-11-26"
+        }
+      },
+      "integrations": {
+        "authoring_mcp_hosted": {
+          "value": "Power BI Authoring MCP server, hosted (Streamable HTTP): preview. Entra ID OAuth as the signed-in user, no dynamic client registration. Creates and changes semantic models; can't edit report pages.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp",
+          "checked": "2026-11-26"
+        },
+        "authoring_mcp_local": {
+          "value": "Power BI Authoring MCP server, local (stdio): generally available. Works with a model open in Desktop and with PBIP/TMDL folders; not supported on macOS.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp",
+          "checked": "2026-11-26"
+        },
+        "consumption_mcp": {
+          "value": "Consumption endpoint (preview) with Execute Query, Get Semantic Model Schema, Get Report Metadata and Generate Query (needs Copilot). Microsoft now points consumption to the Fabric IQ MCP server.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/remote-mcp-server-get-started",
+          "checked": "2026-11-26"
+        },
+        "execute_dax_queries_api": {
+          "value": "REST executeDaxQueries: scope Dataset.Read.All or Dataset.ReadWrite.All; needs the tenant setting 'Dataset Execute Queries REST API' and read and build permission; DAX and INFO functions only; query errors come back as HTTP 200 with an error rowset (Apache Arrow).",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-dax-queries",
+          "checked": "2026-11-26"
+        }
+      },
+      "constraints": {
+        "execute_dax_queries_rate": {
+          "value": "120 requests per minute per user; 40 per minute on Pro and PPU.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-dax-queries",
+          "checked": "2026-11-26"
+        },
+        "authoring_mcp_permissions": {
+          "value": "Needs Write or Build permission on the model; with Build only it can only run DAX queries. No read-only mode or write confirmation is documented.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp",
+          "checked": "2026-11-26"
+        }
+      },
+      "version_notes": null
+    },
+    "dax": {
+      "name": "DAX",
+      "kind": "language",
+      "vendor": "Microsoft",
+      "aliases": ["dax"],
+      "code_fence": "dax",
+      "capabilities": {},
+      "integrations": {},
+      "constraints": {},
+      "version_notes": null
+    },
+    "power_query_m": {
+      "name": "Power Query (M)",
+      "kind": "language",
+      "vendor": "Microsoft",
+      "aliases": ["power query", "m query", "m language"],
+      "code_fence": "powerquery",
+      "capabilities": {},
+      "integrations": {},
+      "constraints": {},
+      "version_notes": null
+    },
+    "tmdl": {
+      "name": "TMDL",
+      "kind": "format",
+      "vendor": "Microsoft",
+      "aliases": ["tmdl", "tabular model definition language"],
+      "capabilities": {
+        "definition": {
+          "value": "A text, indentation-based definition of tabular models at compatibility level 1200 or higher, one file per table, role and culture.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview?view=sql-analysis-services-2025",
+          "checked": "2026-11-26"
+        }
+      },
+      "integrations": {},
+      "constraints": {},
+      "version_notes": null
+    },
+    "pbip": {
+      "name": "Power BI Project (PBIP)",
+      "kind": "format",
+      "vendor": "Microsoft",
+      "aliases": ["pbip", "power bi project"],
+      "capabilities": {
+        "semantic_model_as_tmdl": {
+          "value": "A PBIP can store its semantic model as TMDL.",
+          "basis": "page",
+          "source": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset",
+          "checked": "2026-11-26"
+        }
+      },
+      "integrations": {},
+      "constraints": {},
+      "version_notes": null
+    },
+    "sql": {
+      "name": "SQL",
+      "kind": "language",
+      "vendor": null,
+      "aliases": ["sql", "requête sql", "استعلام"],
+      "code_fence": "sql",
+      "capabilities": {},
+      "integrations": {},
+      "constraints": {},
+      "version_notes": null
+    },
+    "sqlite": {"name": "SQLite", "kind": "database", "vendor": null, "aliases": ["sqlite"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "postgresql": {"name": "PostgreSQL", "kind": "database", "vendor": null, "aliases": ["postgresql", "postgres", "psql"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "sql_server": {"name": "SQL Server", "kind": "database", "vendor": "Microsoft", "aliases": ["sql server", "t-sql", "tsql", "mssql", "azure sql"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "mysql": {"name": "MySQL", "kind": "database", "vendor": "Oracle", "aliases": ["mysql"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "mariadb": {"name": "MariaDB", "kind": "database", "vendor": null, "aliases": ["mariadb"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "bigquery": {"name": "BigQuery", "kind": "database", "vendor": "Google", "aliases": ["bigquery", "big query"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "snowflake": {"name": "Snowflake", "kind": "database", "vendor": "Snowflake", "aliases": ["snowflake sql", "snowflake warehouse"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "duckdb": {"name": "DuckDB", "kind": "database", "vendor": null, "aliases": ["duckdb"], "languages": ["sql"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null},
+    "pandas": {"name": "pandas", "kind": "library", "vendor": null, "aliases": ["pandas", "dataframe"], "languages": ["python"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": "Detection only; a pandas skill is planned after Power BI and SQL."},
+    "scikit_learn": {"name": "scikit-learn", "kind": "library", "vendor": null, "aliases": ["scikit-learn", "sklearn", "scikit learn"], "languages": ["python"], "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": "Detection only; an ML skill is planned later."},
+    "python": {"name": "Python", "kind": "language", "vendor": null, "aliases": ["python"], "code_fence": "python", "capabilities": {}, "integrations": {}, "constraints": {}, "version_notes": null}
+  }
+}
