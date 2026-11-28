@@ -2,7 +2,7 @@
 
 ## 0.1.0 Community Preview (unreleased, 27 November 2026)
 
-First public, local-first release. UNI.AI runs on your computer; there is no hosted service.
+First public, local-first release. UNI.AI runs on your computer; there is no hosted service. Licensed under MIT.
 
 ### Product
 

@@ -19,7 +19,7 @@ Nothing on this list has been published. Each step that is public or hard to und
      This rewrites every commit and needs a force-push.
    - **C.** Publish as it is, accepting both.
 
-2. **Licence.** Choose one ([license-proposal.md](license-proposal.md)) and add `LICENSE`.
+2. **Licence.** Chosen on 28 November 2026: MIT ([LICENSE](../LICENSE)).
 3. **Repository name and URL.** Chosen on 28 November 2026: `github.com/a0637425212-dotcom/uni-ai`, the default of
    `NEXT_PUBLIC_REPO_URL`. Set that variable and rebuild the website if the repository moves.
 4. **Set the GitHub no-reply email** for future commits (`git config user.email`), if you choose A or B.

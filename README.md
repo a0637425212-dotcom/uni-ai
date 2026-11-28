@@ -148,8 +148,8 @@ reload. Checks: `npm test`, `npm run typecheck`, `npm run build`, `npm run test:
 
 ## Licence
 
-Not chosen yet: see [docs/license-proposal.md](docs/license-proposal.md). Until a licence is added, the code is
-published for reading and evaluation only.
+[MIT](LICENSE). Third-party packages, fonts and icons keep their own licences: see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ChatGPT, Claude and the other names shown are trademarks of their owners. UNI.AI is independent and not affiliated
 with or endorsed by them.

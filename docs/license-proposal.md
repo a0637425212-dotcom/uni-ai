@@ -1,5 +1,8 @@
 # Licence proposal (for the owner's decision)
 
+> **Decided on 28 November 2026: MIT.** The text is in [LICENSE](../LICENSE). This page is kept as the record of
+> the comparison.
+
 No licence file has been added. Without one, a public repository is "all rights reserved": people can read the
 code on GitHub but have no right to use, copy or modify it. This page compares the options for a free, local-first
 portfolio project and recommends one. **Nothing changes until you choose.**
